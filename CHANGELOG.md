@@ -9,6 +9,11 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-01
+
+- fix(deps): resolve cross-spawn critical and msal-node high advisories via npm audit fix (#17)
+- fix(deps): resolve all 8 npm audit vulnerabilities in site/ (lockfile-only) (#18)
+
 ## [1.4.0] - 2026-08-22
 
 Live progress and an honest Cancel. Both close items that were verified against
