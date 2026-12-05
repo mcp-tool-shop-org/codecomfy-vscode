@@ -9,7 +9,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "b593923c0d59ae1d920e1c243b81824b931366e8f08c6499eed87ee4ef7cf712",
+          "hash": "c48ec2ad78b2caccab977009d2396bc86089eebd3829a092a47839410938405e",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -132,7 +132,7 @@
           "path": ".vscodeignore"
         },
         {
-          "hash": "9e96df39e920cb1c7184161f60042ce164f0ad9f8a5005bd4226711e7dd067fc",
+          "hash": "4adf4a44fde1520292dc4323168ebc9dd98b120741105ff2e6a618b460c49dcb",
           "path": "CHANGELOG.md"
         },
         {
@@ -193,14 +193,34 @@
         },
         {
           "hash": "9f91bbba79017a6500b410151b274281dc5875b2bd6aacd0653ddc56c8df60e9",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/typescript-eslint",
+              "specifier": "typescript-eslint",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/typescript-eslint"
+            }
+          ],
           "path": "eslint.config.mjs"
         },
         {
-          "hash": "09654d212cb62cbc9a70425d268054c11edf0afb05d22321c8b06b0c49c32bb4",
+          "hash": "3a202187cb80d3358fd969e1403828af0c82863ffef4957a39639be06bce3875",
           "path": "package-lock.json"
         },
         {
-          "hash": "cdb598215c5b7d47d99bebf396655ec45f562ee46f8ce6005298ea4a1976e530",
+          "hash": "28b17e86f985ddbabf13173699640a0fbecf7f5a0cad76190ceda8b9ad335814",
           "path": "package.json"
         },
         {
@@ -295,10 +315,62 @@
       "files": [
         {
           "hash": "614cc03d6360af7f6af25aef51fefdd5c1b6c44d5758f9499c0d4992bd7d5eaf",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "defineConfig"
+                }
+              ],
+              "purl": "pkg:npm/astro",
+              "specifier": "astro/config",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40tailwindcss/vite",
+              "specifier": "@tailwindcss/vite",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40astrojs/starlight"
+            },
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40tailwindcss/vite"
+            },
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/astro"
+            }
+          ],
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "0607a19c4f60b635244a906c7ad2424359b50e20c4a83bc140f202abce4a941e",
+          "hash": "c7c4430187f65ae5492eb9b95e4662ad80a1ec0e0a07c487461e14e709a3d466",
           "path": "site/package-lock.json"
         },
         {
@@ -312,6 +384,38 @@
         {
           "constantOnly": true,
           "hash": "203a4c1cfc342717e02b2c6652ac3d9ed91677e9ede6350271ab8af5b133165a",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "docsLoader"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight/loaders",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "docsSchema"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight/schema",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40astrojs/starlight"
+            }
+          ],
           "path": "site/src/content.config.ts"
         },
         {
@@ -352,6 +456,92 @@
         },
         {
           "hash": "391533713539035d3c92282579d43de0f137067867fdb502d7eaea3c74601d2a",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/BaseLayout.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/Hero.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/Section.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 6,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/FeatureGrid.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 7,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/DataTable.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 8,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/CodeCardGrid.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 9,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/ApiList.astro",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "site/src/styles/global.css",
             "site/src/site-config.ts"
@@ -360,11 +550,38 @@
             "site/src/site-config.ts",
             "site/src/styles/global.css"
           ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/site-theme"
+            }
+          ],
           "path": "site/src/pages/index.astro"
         },
         {
           "constantOnly": true,
           "hash": "05efbf07534c96cfe692323be822d17b3b52e166af183d59211dfbae7dabf289",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "SiteConfig",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme",
+              "typeOnly": true
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/site-theme"
+            }
+          ],
           "path": "site/src/site-config.ts"
         },
         {
@@ -411,10 +628,30 @@
             "getConfig"
           ],
           "hash": "ecbc3f66bac99374ed8010a37afd64e9ea64ff20d5f8c431e6c8e440a60f2d64",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 9,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40types/vscode",
+              "specifier": "vscode",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "src/types/index.ts",
             "src/validation/paths.ts",
             "src/validation/url.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/%40types/vscode"
+            }
           ],
           "path": "src/config.ts",
           "sequences": [
@@ -859,6 +1096,20 @@
             }
           ],
           "hash": "85289552392140c06e07dde82f1b1315fe6da2cf362ab4e6e174d5e7a0104e4c",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40types/vscode",
+              "specifier": "vscode",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "src/config.ts",
             "src/engines/comfyServerEngine.ts",
@@ -872,6 +1123,12 @@
             "src/types/index.ts",
             "src/validation/inputs.ts",
             "src/validation/video.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/%40types/vscode"
+            }
           ],
           "path": "src/extension.ts",
           "sequences": [
@@ -1728,8 +1985,28 @@
             }
           ],
           "hash": "9cd122f53b42a782ce5d6a83efa3ad53449f1fa6dce4bada229f8e120f47287c",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 22,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40types/vscode",
+              "specifier": "vscode",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "src/types/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/%40types/vscode"
+            }
           ],
           "path": "src/runHistoryProvider.ts"
         },
@@ -1862,9 +2139,29 @@
         },
         {
           "hash": "c0558b5d3baabb4f1f05b96c9e10d44fe0fc0c20dc4bb6574bf1f51a95ad0631",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 10,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/sinon",
+              "specifier": "sinon",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "src/engines/comfyEvents.ts",
             "src/engines/comfyServerEngine.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/sinon"
+            }
           ],
           "path": "test/unit/comfy-events.test.ts"
         },
@@ -1897,9 +2194,29 @@
         },
         {
           "hash": "0be768d6bd45121e7c7e6f408ad9aec411ba1455aaade03f5be51f019842e987",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 13,
+              "names": [
+                {
+                  "name": "workspace"
+                }
+              ],
+              "purl": "pkg:npm/%40types/vscode",
+              "specifier": "vscode",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "src/config.ts",
             "test/helpers.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/%40types/vscode"
+            }
           ],
           "path": "test/unit/config.test.ts"
         },
@@ -1912,6 +2229,20 @@
         },
         {
           "hash": "442c0f7cd6d4237dd408fa41d31315b7d0ddfd92fcc2dd904cd2b2c7c494b6b1",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 18,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40types/vscode",
+              "specifier": "vscode",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "test/helpers.ts",
             "src/extension.ts"
@@ -1919,6 +2250,12 @@
           "importsFiles": [
             "src/extension.ts",
             "test/helpers.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/%40types/vscode"
+            }
           ],
           "path": "test/unit/extension.test.ts"
         },
@@ -1939,6 +2276,20 @@
         },
         {
           "hash": "bc82cc3bd534857195d719f69a4e760972f6f94c8ebfa3164c65225cf4f299ae",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 21,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/sinon",
+              "specifier": "sinon",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "src/router/jobRouter.ts",
             "src/logging/logger.ts",
@@ -1953,6 +2304,12 @@
             "src/types/index.ts",
             "test/helpers.ts"
           ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/sinon"
+            }
+          ],
           "path": "test/unit/job-router.test.ts"
         },
         {
@@ -1964,6 +2321,20 @@
         },
         {
           "hash": "f29d71864efa0338cdaf1a0f804555e1e4dce74284230425465967c9fee633bd",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 19,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40types/vscode",
+              "specifier": "vscode",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "test/helpers.ts",
             "src/extension.ts"
@@ -1972,10 +2343,30 @@
             "src/extension.ts",
             "test/helpers.ts"
           ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/%40types/vscode"
+            }
+          ],
           "path": "test/unit/new-preset-command.test.ts"
         },
         {
           "hash": "15f565fe2f5f937c16213abaa907320e7c2b801cb826765a909d27ff22003640",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 12,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/sinon",
+              "specifier": "sinon",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "src/presets/registry.ts",
             "src/logging/logger.ts",
@@ -1985,6 +2376,12 @@
             "src/logging/logger.ts",
             "src/presets/registry.ts",
             "test/helpers.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/sinon"
+            }
           ],
           "path": "test/unit/presets-registry.test.ts"
         },
@@ -2059,8 +2456,31 @@
         },
         {
           "hash": "c7c211be8477717e234eb0af7d17fd4be2f08e9be0d744f07910177e98e53749",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 26,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/mocha",
+              "specifier": "mocha",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "src/validation/url.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/mocha"
+            }
           ],
           "path": "test/unit/validation-url.test.ts",
           "testFramework": "mocha"
@@ -2927,9 +3347,9 @@
       "to": "src"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "ae5d8dcfdd273a28d85302f5703d9640a57811e5",
+    "commit": "ded0014e7043733e99c959566596d361852c4d8b",
     "tracked": 113
   },
   "landings": [
@@ -3053,7 +3473,178 @@
       "writers": []
     }
   ],
+  "manifests": [
+    {
+      "name": "codecomfy-vscode",
+      "path": "package.json",
+      "role": "root",
+      "roleFrom": "the root manifest",
+      "version": "1.4.1"
+    },
+    {
+      "name": "site",
+      "path": "site/package.json",
+      "private": true,
+      "role": "installed",
+      "roleFrom": "door Deploy site to GitHub Pages, job build, step Install site dependencies: npm ci in site",
+      "version": "0.0.1"
+    }
+  ],
   "overlaps": [],
+  "packageDependencies": [
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "@types/mocha",
+      "purl": "pkg:npm/%40types/mocha",
+      "range": "^10.0.0",
+      "version": "10.0.10",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "@types/node",
+      "purl": "pkg:npm/%40types/node",
+      "range": "^20.0.0",
+      "version": "20.19.30",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "@types/sinon",
+      "purl": "pkg:npm/%40types/sinon",
+      "range": "^17.0.0",
+      "version": "17.0.4",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "@types/vscode",
+      "purl": "pkg:npm/%40types/vscode",
+      "range": "^1.85.0",
+      "version": "1.108.1",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "@vscode/vsce",
+      "purl": "pkg:npm/%40vscode/vsce",
+      "range": "^3.7.0",
+      "version": "3.9.2",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "eslint",
+      "purl": "pkg:npm/eslint",
+      "range": "^9.39.0",
+      "version": "9.39.2",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "mocha",
+      "purl": "pkg:npm/mocha",
+      "range": "^10.4.0",
+      "version": "10.8.2",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "sinon",
+      "purl": "pkg:npm/sinon",
+      "range": "^17.0.0",
+      "version": "17.0.1",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "typescript",
+      "purl": "pkg:npm/typescript",
+      "range": "^5.8.0",
+      "version": "5.9.3",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "typescript-eslint",
+      "purl": "pkg:npm/typescript-eslint",
+      "range": "^8.55.0",
+      "version": "8.74.0",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "@astrojs/starlight",
+      "purl": "pkg:npm/%40astrojs/starlight",
+      "range": "^0.42.1",
+      "version": "0.42.1",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "@mcptoolshop/site-theme",
+      "purl": "pkg:npm/%40mcptoolshop/site-theme",
+      "range": "^2.2.0",
+      "version": "2.2.0",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "@tailwindcss/vite",
+      "purl": "pkg:npm/%40tailwindcss/vite",
+      "range": "^4.2.0",
+      "version": "4.3.3",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "astro",
+      "purl": "pkg:npm/astro",
+      "range": "^7.3.3",
+      "version": "7.4.13",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "tailwindcss",
+      "purl": "pkg:npm/tailwindcss",
+      "range": "^4.2.0",
+      "version": "4.3.3",
+      "versionFrom": "site/package-lock.json"
+    }
+  ],
+  "packageFacts": 1,
+  "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
   "testFiles": 30,
