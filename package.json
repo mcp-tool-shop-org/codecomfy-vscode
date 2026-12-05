@@ -210,6 +210,8 @@
     "@vscode/vsce": "^3.7.0"
   },
   "overrides": {
-    "serialize-javascript": "^7.0.5"
+    "serialize-javascript": "^7.0.5",
+    "glob": "^14.0.7",
+    "minimatch": "^11.0.10"
   }
 }
