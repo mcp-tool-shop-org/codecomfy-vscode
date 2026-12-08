@@ -235,7 +235,9 @@ export function findKbPreset(id: string): KbPreset | undefined {
 
 /** Install metadata for a node pack, used in the "missing pack" message. */
 export function packInfo(pack: string): Record<string, unknown> | undefined {
-    return NODES.packs[pack];
+    return Object.prototype.hasOwnProperty.call(NODES.packs, pack)
+        ? NODES.packs[pack]
+        : undefined;
 }
 
 /**
@@ -251,6 +253,7 @@ export function requiredInputs(preset: KbPreset): InputDescriptor[] {
     const seen = new Set<string>();
     const out: InputDescriptor[] = [];
     for (const token of preset.placeholders) {
+        if (!Object.prototype.hasOwnProperty.call(INPUT_DESCRIPTORS, token)) continue;
         const descriptor = INPUT_DESCRIPTORS[token];
         if (!descriptor || seen.has(descriptor.field)) continue;
         seen.add(descriptor.field);

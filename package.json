@@ -188,8 +188,9 @@
     "vscode:prepublish": "npm run compile",
     "compile": "tsc -p ./",
     "compile:test": "tsc -p ./tsconfig.test.json",
+    "typecheck": "tsc --noEmit -p ./ && tsc --noEmit -p ./tsconfig.test.json",
     "watch": "tsc -watch -p ./",
-    "lint": "eslint",
+    "lint": "eslint --max-warnings 0",
     "pretest": "npm run compile:test",
     "test": "mocha --require test/register-vscode-stub.js dist-test/test/**/*.test.js --timeout 10000",
     "package": "vsce package",
@@ -202,12 +203,13 @@
     "@types/node": "^20.0.0",
     "@types/sinon": "^17.0.0",
     "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.7.0",
     "eslint": "^9.39.0",
-    "mocha": "^10.4.0",
+    "fast-check": "^4.11.0",
+    "mocha": "^12.0.3",
     "sinon": "^17.0.0",
     "typescript": "^5.8.0",
-    "typescript-eslint": "^8.55.0",
-    "@vscode/vsce": "^3.7.0"
+    "typescript-eslint": "^8.55.0"
   },
   "overrides": {
     "serialize-javascript": "^7.0.5",

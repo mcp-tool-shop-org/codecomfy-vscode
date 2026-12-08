@@ -269,6 +269,9 @@ export function validateHistoryResponse(
     }
 
     const obj = body as Record<string, unknown>;
+    if (!Object.prototype.hasOwnProperty.call(obj, promptId)) {
+        return null;
+    }
     const entry = obj[promptId];
 
     // Entry not present yet — job still running

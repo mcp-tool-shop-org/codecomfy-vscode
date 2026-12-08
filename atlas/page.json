@@ -75,35 +75,42 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 3,
       "assigned": 0,
-      "changed": 5,
+      "changed": 16,
       "moved": 0,
-      "parts": 3,
+      "parts": 4,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`29 10 * * 0`), Sunday at 10:29 UTC; or by hand. It runs no file this map can see.",
+        "subjects": [
+          ".github/workflows/scorecard.yml"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-11-11; 5 files changed content.",
+        "sentence": "3 files added and 16 changed content, across 4 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "ae5d8dcfdd273a28d85302f5703d9640a57811e5",
-      "generatedAt": "2026-11-11T22:12:56.998Z"
+      "commit": "ded0014e7043733e99c959566596d361852c4d8b",
+      "generatedAt": "2026-12-05T18:16:02.631Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "ded0014e7043733e99c959566596d361852c4d8b",
+  "commit": "a4b91dcddd0444f64fb59bca0252990b39861ef1",
   "defaultBranch": "main",
-  "derived": "9 parts, mostly TypeScript (50 files), JavaScript (5), CSS (2) and Astro (1). Work enters through 4 doors; CI and Build and Release each reach 5 parts, and CI is followed because a pull request goes through it. It publishes to the VS Code Marketplace. It deploys a site to GitHub Pages. People install the codecomfy-vscode extension.",
+  "derived": "9 parts, mostly TypeScript (51 files), JavaScript (5), CSS (2) and Astro (1). Work enters through 5 doors; CI and Build and Release each reach 5 parts, and CI is followed because a pull request goes through it. It publishes to the VS Code Marketplace. It deploys a site to GitHub Pages. People install the codecomfy-vscode extension.",
   "doors": [
     {
       "builds": [
@@ -146,7 +153,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 27
+          "files": 28
         }
       ],
       "runs": [
@@ -204,7 +211,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 27
+          "files": 28
         }
       ],
       "runs": [
@@ -214,7 +221,7 @@
       "runsCount": 2,
       "runsMore": 0,
       "sends": [
-        "creates a GitHub release and uploads SHA256SUMS.txt and files named at run time to the release on a tag push",
+        "creates a GitHub release on a tag push",
         "publishes to the VS Code Marketplace when run by hand"
       ],
       "stages": [],
@@ -251,6 +258,29 @@
       "stages": [],
       "triggers": [
         "on a push to main touching 2 paths",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/scorecard.yml",
+      "id": ".github/workflows/scorecard.yml",
+      "landings": [],
+      "name": "OpenSSF Scorecard",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "uploads a SARIF report to code scanning"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a `branch_protection_rule` event",
+        "on a schedule (`29 10 * * 0`), Sunday at 10:29 UTC",
         "or by hand"
       ]
     },
@@ -308,7 +338,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-05T18:16:02.631Z",
+  "generatedAt": "2026-12-08T08:54:51.078Z",
   "limits": [
     "1 import could not be resolved: `test/helpers.ts` imports a path built at run time.",
     "2 writes and 6 reads use paths built at run time and are not named here.",
@@ -349,10 +379,10 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 30,
+  "testFiles": 31,
   "testedBy": {
     "scripts": 0,
-    "src": 22
+    "src": 23
   },
   "testedCodeParts": 2,
   "unnamedWrites": 2,

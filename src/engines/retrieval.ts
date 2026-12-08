@@ -151,7 +151,9 @@ export function isFrameSequence(refs: RetrievedRef[]): boolean {
  * looked under and what the preset's terminators were expected to write.
  */
 export function explainEmptyOutputs(classTypes: string[]): string {
-    const terminators = classTypes.filter((c) => c in TERMINATOR_OUTPUT_KEYS);
+    const terminators = classTypes.filter((c) =>
+        Object.prototype.hasOwnProperty.call(TERMINATOR_OUTPUT_KEYS, c),
+    );
     if (terminators.length === 0) {
         return (
             'The workflow completed but produced no outputs, and it contains no ' +

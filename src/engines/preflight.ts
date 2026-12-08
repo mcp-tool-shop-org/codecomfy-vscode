@@ -112,6 +112,7 @@ export async function preflightPreset(
     // --- models --------------------------------------------------------
     const byFolder = new Map<string, typeof preset.requires.models>();
     for (const ref of preset.requires.models) {
+        if (!Object.prototype.hasOwnProperty.call(INPUT_TO_FOLDER, ref.input)) continue;
         const folder = INPUT_TO_FOLDER[ref.input];
         if (!folder) continue;
         const list = byFolder.get(folder) ?? [];

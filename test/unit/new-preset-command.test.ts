@@ -58,7 +58,6 @@ function hooks(): StubHooks {
 function freshActivate(): void {
     const entry = require.resolve('../../src/extension');
     delete require.cache[entry];
-    // eslint-disable-next-line @typescript-eslint/no-var-requires
     const mod = require('../../src/extension');
     mod.activate(hooks()._makeExtensionContext());
 }
