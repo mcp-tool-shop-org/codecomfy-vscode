@@ -9,16 +9,24 @@
       "externals": 0,
       "files": [
         {
-          "hash": "c48ec2ad78b2caccab977009d2396bc86089eebd3829a092a47839410938405e",
+          "hash": "1cfa58976985265af32c40643fd00b1ab0572036d5d8ba473e6e701aa6cdc79e",
+          "path": ".github/dependabot.yml"
+        },
+        {
+          "hash": "0b5aa41af1c96978ee3304f6c5c67bba6741a7ffa6abe852a851e3e220920803",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "93dc62c74dfddae3a1dc3291b236a3e266cc0f9963100f2967357b3f3833b310",
+          "hash": "add7afe8ab459529931bc542870fb663e728cffcf5b9cc5075f00b95f36e714c",
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "eb25977e5c3287ef908133706a837d319f55485a7ba97a8ebbf9828e4dadc1ea",
+          "hash": "7b483cd409ca39544ca330b9fd57c6ff6265ce5118663167158fb09966b9d14e",
           "path": ".github/workflows/publish.yml"
+        },
+        {
+          "hash": "6398860db42ce0ea5142ad420ea4fc306dcb8dd4d3fd86beb0943b9230149ab6",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -140,7 +148,7 @@
           "path": "CLAUDE.md"
         },
         {
-          "hash": "b60b2cedc689d002f3e62d9d0da9f7dcf068a2685a0973ac7953974662d415fc",
+          "hash": "f4a69c85b90837754ba518b519125b1187cd0721e5041d874926e68dcc66ed51",
           "path": "CONTRIBUTING.md"
         },
         {
@@ -168,7 +176,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "bb279e3ab4e16d36604138e053f0293663855b74e598f0efaa3fcaf19f59c0d2",
+          "hash": "b195a00625e5cf4b9d9a9d8e3aea7160a8374511fd7b2b374dcb536039537132",
           "path": "README.md"
         },
         {
@@ -184,7 +192,7 @@
           "path": "SCORECARD.md"
         },
         {
-          "hash": "1e8f20be7b5a19eb8959ce6488906e8d0c755c35ab7ce1aa08f27ce3fea4a044",
+          "hash": "65301b7aa6cd395ec30ec745dd7959f0740fc8e17a34868e555b2491407be6f9",
           "path": "SECURITY.md"
         },
         {
@@ -216,11 +224,11 @@
           "path": "eslint.config.mjs"
         },
         {
-          "hash": "3a202187cb80d3358fd969e1403828af0c82863ffef4957a39639be06bce3875",
+          "hash": "beadaf737c1063f4317c2bf1953d8ab33224e49b649003051fc1429e12a4a4dd",
           "path": "package-lock.json"
         },
         {
-          "hash": "28b17e86f985ddbabf13173699640a0fbecf7f5a0cad76190ceda8b9ad335814",
+          "hash": "6ce4373cb17b0965435201a041626860bb2720a9949b184eed162d3338178501",
           "path": "package.json"
         },
         {
@@ -910,40 +918,40 @@
             {
               "in": "sanitizeComfyFilename",
               "kind": "throw",
-              "line": 311
+              "line": 314
             },
             {
               "in": "sanitizeComfyFilename",
               "kind": "throw",
-              "line": 322
+              "line": 325
             },
             {
               "in": "sanitizeComfyFilename",
               "kind": "throw",
-              "line": 331
+              "line": 334
             },
             {
               "in": "sanitizeComfyFilename",
               "kind": "throw",
-              "line": 340
+              "line": 343
             },
             {
               "in": "sanitizeComfyFilename",
               "kind": "throw",
-              "line": 349
+              "line": 352
             },
             {
               "in": "sanitizeComfyFilename",
               "kind": "throw",
-              "line": 359
+              "line": 362
             },
             {
               "in": "sanitizeComfyFilename",
               "kind": "throw",
-              "line": 369
+              "line": 372
             }
           ],
-          "hash": "27d551453a22ee6b7ab40c65a66b6de4dc6016914fc1e0c9ad85b7785dbdf584",
+          "hash": "d7dc8bf6f8636a5c3e0b7ffcc9607b5863ed6e350816c6af5f28805f29a73742",
           "path": "src/engines/comfyValidation.ts"
         },
         {
@@ -987,7 +995,7 @@
           "exports": [
             "preflightPreset"
           ],
-          "hash": "81caf42ee3629cd4988cc0a1a57645d829faa24475b4343342fc16bfa9e0ab4f",
+          "hash": "5f5cb3636e90e31d0c74f2a2fd7e8801cd50713e93ae38d8d1bbfb08f1f46593",
           "importsFiles": [
             "src/profiles/registry.ts"
           ],
@@ -1008,7 +1016,7 @@
                   }
                 },
                 {
-                  "line": 123,
+                  "line": 124,
                   "name": "listModels",
                   "target": null
                 }
@@ -1028,7 +1036,7 @@
             "explainEmptyOutputs",
             "isFrameSequence"
           ],
-          "hash": "d8d4129c53dc845f5a904d34ac5684b5eea026ff1f801626582c1af074cb377e",
+          "hash": "813f1678618dfc8aa501fddfc3854a23cf63d386a9f28a501abc79419f4bf915",
           "importsFiles": [
             "src/engines/comfyValidation.ts"
           ],
@@ -1045,7 +1053,7 @@
             "substitutePlaceholders",
             "toInt"
           ],
-          "hash": "1920d61d07a072f8f8ff0d4ff15a091e8d9f2ad160ad3bc2cb48c5f17725ead8",
+          "hash": "f494d9d10cfbcd37742e4c7da1adb529c262308bb071609debad12429006f5bb",
           "importsFiles": [
             "src/types/index.ts"
           ],
@@ -1830,7 +1838,7 @@
             "requiredInputs",
             "toEnginePreset"
           ],
-          "hash": "398a6cb3ddf482e107868da079a597510c9ba6f5331ac07cdace7abed051e9f4",
+          "hash": "11eacf430313b11d4897d18235b30cc526f4f9b5184d05818ef8c3971e97d893",
           "importOrder": [
             "src/types/index.ts",
             "src/kb/presets.json",
@@ -2085,7 +2093,7 @@
       "testRunners": [
         "mocha"
       ],
-      "testedBy": 22,
+      "testedBy": 23,
       "unresolvedSites": 0
     },
     {
@@ -2228,7 +2236,7 @@
           "path": "test/unit/error-categorization.test.ts"
         },
         {
-          "hash": "442c0f7cd6d4237dd408fa41d31315b7d0ddfd92fcc2dd904cd2b2c7c494b6b1",
+          "hash": "0116948479df4617e0845ef93aed315ea2d0102cc3638133a175289a0a704a50",
           "importNames": [
             {
               "form": "import",
@@ -2266,6 +2274,60 @@
             "test/helpers.ts"
           ],
           "path": "test/unit/ffmpeg-utils.test.ts"
+        },
+        {
+          "hash": "761c538f795e707297062ca7826c75adf2ba2f8cb4a06b30c174a0c4f5f0890d",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 14,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/fast-check",
+              "specifier": "fast-check",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "src/engines/comfyValidation.ts",
+            "src/engines/workflowInjection.ts",
+            "src/engines/retrieval.ts",
+            "src/engines/preflight.ts",
+            "src/engines/comfyEvents.ts",
+            "src/profiles/registry.ts",
+            "src/profiles/metadata.ts",
+            "src/validation/url.ts",
+            "src/validation/inputs.ts",
+            "src/validation/paths.ts",
+            "src/validation/video.ts",
+            "src/polling/backoff.ts",
+            "src/types/index.ts"
+          ],
+          "importsFiles": [
+            "src/engines/comfyEvents.ts",
+            "src/engines/comfyValidation.ts",
+            "src/engines/preflight.ts",
+            "src/engines/retrieval.ts",
+            "src/engines/workflowInjection.ts",
+            "src/polling/backoff.ts",
+            "src/profiles/metadata.ts",
+            "src/profiles/registry.ts",
+            "src/types/index.ts",
+            "src/validation/inputs.ts",
+            "src/validation/paths.ts",
+            "src/validation/url.ts",
+            "src/validation/video.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/fast-check"
+            }
+          ],
+          "path": "test/unit/fuzz.property.test.ts"
         },
         {
           "hash": "069802cf315fe729dbd1e1a2f4c7e48ff4bab6ffa71a847d9f2e249c1ba9b3bc",
@@ -2320,7 +2382,7 @@
           "path": "test/unit/logger.test.ts"
         },
         {
-          "hash": "f29d71864efa0338cdaf1a0f804555e1e4dce74284230425465967c9fee633bd",
+          "hash": "acced5f600e8f492064f2d7571cf9c2d1c0e5ff469c55af865d429335e73e153",
           "importNames": [
             {
               "form": "import",
@@ -2424,7 +2486,7 @@
           "path": "test/unit/smoke.test.ts"
         },
         {
-          "hash": "cac6239596c4b6405deba891a77e2225de0604f48c13b2d9aed84da489c1297b",
+          "hash": "5916a957f60dca0a85defb558dac81f2351b4e3c4d6f9f4a3de6b17f79f76ad3",
           "importsFiles": [
             "src/runHistoryProvider.ts",
             "src/types/index.ts",
@@ -2548,7 +2610,15 @@
           "programs": [
             "npm"
           ],
-          "step": "Lint"
+          "step": "Typecheck (strict)"
+        },
+        {
+          "dir": "",
+          "job": "quality-gates",
+          "programs": [
+            "npm"
+          ],
+          "step": "Lint (zero warnings)"
         },
         {
           "dir": "",
@@ -2656,7 +2726,9 @@
         }
       ],
       "name": "CI",
-      "permissions": [],
+      "permissions": [
+        "contents:read"
+      ],
       "pushes": false,
       "reach": [
         {
@@ -2682,7 +2754,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 27
+          "files": 28
         }
       ],
       "readers": [],
@@ -2757,7 +2829,7 @@
       "stages": [],
       "tests": [
         {
-          "files": 24,
+          "files": 25,
           "job": "quality-gates",
           "runner": "mocha",
           "step": "Run tests",
@@ -2961,7 +3033,15 @@
           "programs": [
             "npm"
           ],
-          "step": "Lint"
+          "step": "Typecheck (strict)"
+        },
+        {
+          "dir": "",
+          "job": "build",
+          "programs": [
+            "npm"
+          ],
+          "step": "Lint (zero warnings)"
         },
         {
           "dir": "",
@@ -3002,26 +3082,46 @@
           "dir": "",
           "job": "build",
           "programs": [
-            "npx"
+            "./node_modules/.bin/vsce"
           ],
           "step": "Package VSIX"
         },
         {
           "dir": "",
-          "job": "build",
+          "job": "release",
           "programs": [
-            "echo",
-            "node"
+            "npm"
           ],
-          "step": "Get version"
+          "step": "Install dependencies"
         },
         {
           "dir": "",
-          "job": "build",
+          "job": "release",
           "programs": [
+            "./node_modules/.bin/vsce"
+          ],
+          "step": "Package VSIX"
+        },
+        {
+          "dir": "",
+          "job": "release",
+          "programs": [
+            "echo",
+            "node",
             "sha256sum"
           ],
-          "step": "Generate SHA256"
+          "step": "Get version and generate SHA256"
+        },
+        {
+          "dir": "",
+          "job": "release",
+          "programs": [
+            "1",
+            "cp",
+            "echo",
+            "gh"
+          ],
+          "step": "Stage draft GitHub Release and seal immutable release"
         },
         {
           "dir": "",
@@ -3035,7 +3135,7 @@
           "dir": "",
           "job": "publish_marketplace",
           "programs": [
-            "npx"
+            "./node_modules/.bin/vsce"
           ],
           "step": "Package VSIX"
         },
@@ -3043,8 +3143,8 @@
           "dir": "",
           "job": "publish_marketplace",
           "programs": [
-            "echo",
-            "npx"
+            "./node_modules/.bin/vsce",
+            "echo"
           ],
           "step": "Publish to VS Code Marketplace"
         }
@@ -3054,12 +3154,11 @@
       "gated": [
         {
           "jobs": [
-            "build"
+            "build",
+            "release"
           ],
           "pushes": false,
           "sends": [
-            "assets:file:SHA256SUMS.txt",
-            "assets:files",
             "releases"
           ],
           "stages": [],
@@ -3086,6 +3185,35 @@
         {
           "basis": "declared",
           "name": "build",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "20",
+                  "range": ">=20.0.0 <21.0.0-0"
+                }
+              ],
+              "step": "Setup Node.js",
+              "uses": "actions/setup-node",
+              "version": "20"
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "name": "release",
           "runsOn": [
             {
               "labels": [
@@ -3153,13 +3281,20 @@
           "path": "package.json"
         },
         {
+          "job": "release",
+          "path": "package.json"
+        },
+        {
           "job": "build",
           "path": "tsconfig.test.json"
         }
       ],
       "name": "Build and Release",
       "permissions": [
-        "contents:write"
+        "attestations:write",
+        "contents:read",
+        "contents:write",
+        "id-token:write"
       ],
       "pushes": false,
       "reach": [
@@ -3186,7 +3321,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 27
+          "files": 28
         }
       ],
       "readers": [],
@@ -3264,7 +3399,7 @@
       "stages": [],
       "tests": [
         {
-          "files": 24,
+          "files": 25,
           "job": "build",
           "runner": "mocha",
           "step": "Run tests",
@@ -3285,11 +3420,80 @@
         }
       ],
       "uses": [
+        "actions/attest-build-provenance",
         "actions/checkout",
-        "actions/setup-node",
-        "softprops/action-gh-release"
+        "actions/setup-node"
       ],
       "usesWorkflowToken": true
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "29 10 * * 0",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
     },
     {
       "checksCount": 0,
@@ -3349,8 +3553,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "ded0014e7043733e99c959566596d361852c4d8b",
-    "tracked": 113
+    "commit": "a4b91dcddd0444f64fb59bca0252990b39861ef1",
+    "tracked": 116
   },
   "landings": [
     {
@@ -3556,10 +3760,20 @@
       "field": "devDependencies",
       "kind": "registry",
       "manifest": "package.json",
+      "name": "fast-check",
+      "purl": "pkg:npm/fast-check",
+      "range": "^4.11.0",
+      "version": "4.11.0",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
       "name": "mocha",
       "purl": "pkg:npm/mocha",
-      "range": "^10.4.0",
-      "version": "10.8.2",
+      "range": "^12.0.3",
+      "version": "12.0.3",
       "versionFrom": "package-lock.json"
     },
     {
@@ -3647,6 +3861,6 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 30,
+  "testFiles": 31,
   "unassigned": []
 }

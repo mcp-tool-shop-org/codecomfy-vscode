@@ -97,7 +97,9 @@ export function followLink(
     const v = node?.inputs?.[inputName];
     if (!isNodeLink(v)) return null;
     const targetId = v[0];
-    return workflow[targetId] ? targetId : null;
+    return Object.prototype.hasOwnProperty.call(workflow, targetId) && workflow[targetId]
+        ? targetId
+        : null;
 }
 
 export interface GraphAnalysis {
@@ -515,7 +517,7 @@ export function substitutePlaceholders(
 
         for (const [key, value] of Object.entries(inputs)) {
             if (typeof value !== 'string') continue;
-            if (!(value in values)) continue;
+            if (!Object.prototype.hasOwnProperty.call(values, value)) continue;
 
             const replacement = values[value];
             if (replacement === undefined || replacement === '') {

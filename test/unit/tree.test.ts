@@ -45,7 +45,7 @@ function writeIndex(workspace: string, index: OutputIndex | string): string {
     return indexPath;
 }
 
-function makeEmptyOutputIndex(workspace: string): OutputIndex {
+function makeEmptyOutputIndex(_workspace: string): OutputIndex {
     return {
         schema_version: INDEX_SCHEMA_VERSION,
         workspace_key: '0'.repeat(16),
@@ -53,7 +53,7 @@ function makeEmptyOutputIndex(workspace: string): OutputIndex {
     };
 }
 
-function makeIndexWithOneImage(workspace: string): OutputIndex {
+function makeIndexWithOneImage(_workspace: string): OutputIndex {
     return {
         schema_version: INDEX_SCHEMA_VERSION,
         workspace_key: '0'.repeat(16),

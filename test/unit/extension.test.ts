@@ -16,7 +16,6 @@
 
 import * as assert from 'node:assert/strict';
 import * as vscode from 'vscode';
-import * as path from 'path';
 import { makeTempDir, cleanupTempPaths } from '../helpers';
 
 // package.json contributes.commands — if this list changes, update here too.
@@ -47,7 +46,6 @@ const DECLARED_COMMANDS = [
 function freshActivate(context: vscode.ExtensionContext): void {
     const extensionPath = require.resolve('../../src/extension');
     delete require.cache[extensionPath];
-    // eslint-disable-next-line @typescript-eslint/no-var-requires
     const mod = require('../../src/extension');
     mod.activate(context);
 }

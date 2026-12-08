@@ -36,13 +36,15 @@ job router → engine → filesystem path runs without a live ComfyUI server.
 See [`docs/integration-testing.md`](docs/integration-testing.md) for how
 to record new fixtures and when to re-record existing ones.
 
-### Run lint
+### Build, typecheck, and lint
 
 ```bash
-npm run lint      # eslint (flat config — eslint.config.mjs)
+npm run typecheck # strict tsc --noEmit across extension and test configs
+npm run lint      # eslint --max-warnings 0 (flat config — eslint.config.mjs)
+npm run compile   # production TypeScript build into dist/
 ```
 
-Both `npm test` and `npm run lint` must pass before merging.
+`npm run typecheck`, `npm run lint`, and `npm test` (including property-based fuzz tests in `test/unit/fuzz.property.test.ts`) must all pass before merging.
 
 ## Project Structure
 

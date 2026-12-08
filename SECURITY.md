@@ -4,12 +4,15 @@
 
 | Version | Supported |
 |---------|-----------|
-| 1.0.x   | Yes       |
-| 0.x     | No        |
+| 1.4.x   | Yes       |
+| < 1.4   | No        |
 
 ## Reporting a Vulnerability
 
-Email: **64996768+mcp-tool-shop@users.noreply.github.com**
+Please report security vulnerabilities privately via [GitHub Security Advisories](https://github.com/mcp-tool-shop-org/codecomfy-vscode/security/advisories/new) (preferred) or by email:
+
+- Advisory form: https://github.com/mcp-tool-shop-org/codecomfy-vscode/security/advisories/new
+- Email: **64996768+mcp-tool-shop@users.noreply.github.com**
 
 Include:
 - Description of the vulnerability
