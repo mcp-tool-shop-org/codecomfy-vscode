@@ -9,6 +9,12 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.4.2] - 2026-12-08
+
+- **OpenSSF Scorecard & Best Practices hardening:** pinned GitHub Actions to commit SHAs, added weekly Scorecard analysis and Dependabot tracking, updated `SECURITY.md` with private advisory reporting, and added the OpenSSF Best Practices passing badge (#22, #23, #24).
+- **Supply-chain & dependency remediation:** remediated `undici`, `markdown-it`, and `brace-expansion` advisories and constrained dev-toolchain `glob`/`minimatch` transitives (#20).
+- **Fuzzing & CI/release hardening:** added `fast-check` property-based fuzz tests (`test/unit/fuzz.property.test.ts`), enforced strict `typecheck` and zero-warning `lint` gates, pinned Atlas `1.28.0`, and hardened immutable GitHub Release staging with build provenance attestation (#21, #23).
+
 ## [1.4.1] - 2026-12-01
 
 - fix(deps): resolve cross-spawn critical and msal-node high advisories via npm audit fix (#17)
