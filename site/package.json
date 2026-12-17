@@ -14,5 +14,8 @@
     "@tailwindcss/vite": "^4.2.0",
     "astro": "^7.3.3",
     "tailwindcss": "^4.2.0"
+  },
+  "overrides": {
+    "css-what": "^8.1.0"
   }
 }
