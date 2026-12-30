@@ -282,230 +282,11 @@ async function openGalleryCommand(): Promise<void> {
 }
 
 async function generateImageHQCommand(): Promise<void> {
-    const workspaceFolders = vscode.workspace.workspaceFolders;
-    if (!workspaceFolders || workspaceFolders.length === 0) {
-        vscode.window.showWarningMessage('Open a folder or workspace first.');
-        return;
-    }
-    if (!canStartGeneration()) return;
-
-    const workspacePath = workspaceFolders[0].uri.fsPath;
-    const config = getConfig();
-
-    // Write the command header first so users see which run started even
-    // if they cancel at the prompt (UX F-256918-016).
-    writeCommandHeader('Generate Image (HQ)', config);
-    outputChannel.show(true);
-
-    // Pre-flight ComfyUI reachability BEFORE prompting for input
-    // (UX F-256918-015). Don't make the user type a prompt only to be
-    // told ComfyUI is down seconds later.
-    const preflightEngine = new ComfyServerEngine(config.comfyuiUrl, undefined, { checkpoint: config.defaultCheckpoint });
-    const health = await ensureComfyReachable(preflightEngine, config.comfyuiUrl);
-    if (!health.ok) {
-        vscode.window.showErrorMessage(health.message ?? 'ComfyUI is not reachable.');
-        return;
-    }
-
-    // --- Prompt ---
-    const rawPrompt = await vscode.window.showInputBox({
-        title: 'Generate Image (HQ)',
-        prompt: 'Enter your prompt',
-        placeHolder: 'A beautiful sunset over mountains...',
-    });
-
-    if (rawPrompt === undefined) return; // user pressed Escape
-
-    const promptResult = validatePrompt(rawPrompt);
-    if (!promptResult.valid) {
-        vscode.window.showErrorMessage(promptResult.error!);
-        return;
-    }
-    const prompt = promptResult.value!;
-
-    // --- Negative Prompt ---
-    const defaultNeg = vscode.workspace.getConfiguration('codecomfy').get<string>('defaultNegativePrompt', '');
-    const rawNegativePrompt = await vscode.window.showInputBox({
-        title: 'Negative Prompt (optional)',
-        prompt: 'Enter what you want to avoid (press Enter to skip)',
-        placeHolder: 'e.g., blurry, distorted, low quality',
-        value: defaultNeg,
-        validateInput: (v) => v && v.length > 8000 ? 'Must be 8,000 characters or fewer' : null,
-    });
-    if (rawNegativePrompt === undefined) return;
-    const negativePrompt = rawNegativePrompt.trim();
-
-    // --- Seed ---
-    const rawSeed = await vscode.window.showInputBox({
-        title: 'Seed (optional)',
-        prompt: 'Enter a seed for reproducibility, or leave empty for random',
-        placeHolder: 'e.g., 12345',
-    });
-
-    const seedResult = parseSeed(rawSeed);
-    if (!seedResult.valid) {
-        vscode.window.showErrorMessage(seedResult.error!);
-        return;
-    }
-    const seed = seedResult.value;
-
-    const preset = getPresetRegistry().get('hq-image');
-    if (!preset) {
-        vscode.window.showErrorMessage('HQ Image preset not found.');
-        return;
-    }
-
-    const engine = new ComfyServerEngine(config.comfyuiUrl, undefined, { checkpoint: config.defaultCheckpoint });
-    const logger = createChannelLogger('JobRouter', outputChannel);
-    const router = new JobRouter(workspacePath, engine, { ffmpegPath: config.ffmpegPath, logger });
-    currentRouter = router;
-
-    const requestInput: JobRequestInput = {
-        kind: 'image',
-        preset_id: preset.id,
-        inputs: {
-            prompt,
-            negative_prompt: negativePrompt,
-            seed,
-            width: preset.defaults.width,
-            height: preset.defaults.height,
-            steps: preset.defaults.steps,
-            cfg_scale: preset.defaults.cfg_scale,
-        },
-    };
-
-    outputChannel.appendLine(`[${ts()}] Starting image generation...`);
-    outputChannel.appendLine(`Prompt: ${prompt}`);
-    if (negativePrompt) {
-        outputChannel.appendLine(`Negative: ${negativePrompt}`);
-    }
-    if (seed !== undefined) {
-        outputChannel.appendLine(`Seed: ${seed}`);
-    }
-
-    await runGeneration(router, requestInput, preset, config, 'image');
+    await customWorkflowCommand('hq-image');
 }
 
 async function generateVideoHQCommand(): Promise<void> {
-    const workspaceFolders = vscode.workspace.workspaceFolders;
-    if (!workspaceFolders || workspaceFolders.length === 0) {
-        vscode.window.showWarningMessage('Open a folder or workspace first.');
-        return;
-    }
-    if (!canStartGeneration()) return;
-
-    const workspacePath = workspaceFolders[0].uri.fsPath;
-    const config = getConfig();
-
-    // Header + pre-flight up front (UX F-256918-015, F-256918-016)
-    writeCommandHeader('Generate Video (HQ)', config);
-    outputChannel.show(true);
-
-    const preflightEngine = new ComfyServerEngine(config.comfyuiUrl, undefined, { checkpoint: config.defaultCheckpoint });
-    const health = await ensureComfyReachable(preflightEngine, config.comfyuiUrl);
-    if (!health.ok) {
-        vscode.window.showErrorMessage(health.message ?? 'ComfyUI is not reachable.');
-        return;
-    }
-
-    // --- Prompt ---
-    const rawPrompt = await vscode.window.showInputBox({
-        title: 'Generate Video (HQ)',
-        prompt: 'Enter your prompt',
-        placeHolder: 'A cinematic landscape with moving clouds...',
-    });
-
-    if (rawPrompt === undefined) return; // user pressed Escape
-
-    const promptResult = validatePrompt(rawPrompt);
-    if (!promptResult.valid) {
-        vscode.window.showErrorMessage(promptResult.error!);
-        return;
-    }
-    const prompt = promptResult.value!;
-
-    // --- Negative Prompt ---
-    const defaultNegV = vscode.workspace.getConfiguration('codecomfy').get<string>('defaultNegativePrompt', '');
-    const rawNegativePromptV = await vscode.window.showInputBox({
-        title: 'Negative Prompt (optional)',
-        prompt: 'Enter what you want to avoid (press Enter to skip)',
-        placeHolder: 'e.g., blurry, distorted, low quality',
-        value: defaultNegV,
-        validateInput: (v) => v && v.length > 8000 ? 'Must be 8,000 characters or fewer' : null,
-    });
-    if (rawNegativePromptV === undefined) return;
-    const negativePromptV = rawNegativePromptV.trim();
-
-    // --- Seed ---
-    const rawSeed = await vscode.window.showInputBox({
-        title: 'Seed (optional)',
-        prompt: 'Enter a seed for reproducibility, or leave empty for random',
-        placeHolder: 'e.g., 12345',
-    });
-
-    const seedResult = parseSeed(rawSeed);
-    if (!seedResult.valid) {
-        vscode.window.showErrorMessage(seedResult.error!);
-        return;
-    }
-    const seed = seedResult.value;
-
-    // Duration picker
-    const durationChoice = await vscode.window.showQuickPick(
-        ['2 seconds', '4 seconds (default)', '8 seconds'],
-        { title: 'Video Duration', placeHolder: 'Select duration' }
-    );
-
-    let duration = 4;
-    if (durationChoice?.startsWith('2')) duration = 2;
-    if (durationChoice?.startsWith('8')) duration = 8;
-
-    const preset = getPresetRegistry().get('hq-video');
-    if (!preset) {
-        vscode.window.showErrorMessage('HQ Video preset not found.');
-        return;
-    }
-
-    // --- Video safety limits ---
-    const fps = preset.defaults.fps ?? 24;
-    const limitsResult = validateVideoLimits(duration, fps);
-    if (!limitsResult.valid) {
-        vscode.window.showErrorMessage(limitsResult.error!);
-        return;
-    }
-
-    const engine = new ComfyServerEngine(config.comfyuiUrl, undefined, { checkpoint: config.defaultCheckpoint });
-    const logger = createChannelLogger('JobRouter', outputChannel);
-    const router = new JobRouter(workspacePath, engine, { ffmpegPath: config.ffmpegPath, logger });
-    currentRouter = router;
-
-    const requestInput: JobRequestInput = {
-        kind: 'video',
-        preset_id: preset.id,
-        inputs: {
-            prompt,
-            negative_prompt: negativePromptV,
-            seed,
-            width: preset.defaults.width,
-            height: preset.defaults.height,
-            steps: preset.defaults.steps,
-            cfg_scale: preset.defaults.cfg_scale,
-            fps,
-            duration_seconds: duration,
-        },
-    };
-
-    outputChannel.appendLine(`[${ts()}] Starting video generation...`);
-    outputChannel.appendLine(`Prompt: ${prompt}`);
-    if (negativePromptV) {
-        outputChannel.appendLine(`Negative: ${negativePromptV}`);
-    }
-    outputChannel.appendLine(`Duration: ${duration}s @ ${fps}fps (${Math.ceil(duration * fps)} frames)`);
-    if (seed !== undefined) {
-        outputChannel.appendLine(`Seed: ${seed}`);
-    }
-
-    await runGeneration(router, requestInput, preset, config, 'video');
+    await customWorkflowCommand('hq-video');
 }
 
 // -----------------------------------------------------------------------------
@@ -524,7 +305,7 @@ async function generateVideoHQCommand(): Promise<void> {
  * router agent in src/types/index.ts; until that lands we read it via
  * a structural index to avoid a type error on older Preset shapes.
  */
-async function customWorkflowCommand(): Promise<void> {
+async function customWorkflowCommand(bundled?: 'hq-video' | 'hq-image'): Promise<void> {
     const workspaceFolders = vscode.workspace.workspaceFolders;
     if (!workspaceFolders || workspaceFolders.length === 0) {
         vscode.window.showWarningMessage('Open a folder or workspace first.');
@@ -551,27 +332,31 @@ async function customWorkflowCommand(): Promise<void> {
     interface PresetPickItem extends vscode.QuickPickItem {
         preset: Preset;
     }
-    const items: PresetPickItem[] = all.map((preset) => {
-        const description = (preset as unknown as { description?: string }).description;
-        const isBundled = preset.id === 'hq-image' || preset.id === 'hq-video';
-        return {
-            label: preset.name,
-            description: preset.kind,
-            detail: description ?? (isBundled ? 'Bundled preset' : `User preset (id: ${preset.id})`),
-            preset,
-        };
-    });
+    const preset = bundled ? getPresetRegistry().get(bundled) : await pickPreset();
+    if (!preset) return;
 
-    const pick = await vscode.window.showQuickPick(items, {
-        title: 'Generate from Custom Workflow',
-        placeHolder: 'Select a preset to run',
-        matchOnDescription: true,
-        matchOnDetail: true,
-    });
-    if (!pick) return;
-    const preset = pick.preset;
+    async function pickPreset(): Promise<Preset | undefined> {
+        const items: PresetPickItem[] = all.map((preset) => {
+            const description = (preset as unknown as { description?: string }).description;
+            const isBundled = preset.id === 'hq-image' || preset.id === 'hq-video';
+            return {
+                label: preset.name,
+                description: preset.kind,
+                detail: description ?? (isBundled ? 'Bundled preset' : `User preset (id: ${preset.id})`),
+                preset,
+            };
+        });
 
-    writeCommandHeader(`Custom Workflow · ${preset.name}`, config);
+        const pick = await vscode.window.showQuickPick(items, {
+            title: 'Generate from Custom Workflow',
+            placeHolder: 'Select a preset to run',
+            matchOnDescription: true,
+            matchOnDetail: true,
+        });
+        return pick?.preset;
+    }
+
+    writeCommandHeader(bundled ? 'Generate ' + (bundled === 'hq-video' ? 'Video' : 'Image') + ' (HQ)' : `Custom Workflow · ${preset.name}`, config);
     outputChannel.show(true);
 
     const preflightEngine = new ComfyServerEngine(config.comfyuiUrl, undefined, { checkpoint: config.defaultCheckpoint });
@@ -587,7 +372,6 @@ async function customWorkflowCommand(): Promise<void> {
     const engine = new ComfyServerEngine(config.comfyuiUrl, undefined, { checkpoint: config.defaultCheckpoint });
     const logger = createChannelLogger('JobRouter', outputChannel);
     const router = new JobRouter(workspacePath, engine, { ffmpegPath: config.ffmpegPath, logger });
-    currentRouter = router;
 
     const requestInput: JobRequestInput = {
         kind: preset.kind,
@@ -644,7 +428,7 @@ async function promptGenerationInputs(preset: Preset): Promise<CollectedInputs |
         return undefined;
     }
 
-    const defaultNeg = vscode.workspace.getConfiguration('codecomfy').get<string>('defaultNegativePrompt', '');
+    const defaultNeg = getConfig().defaultNegativePrompt;
     const rawNegativePrompt = await vscode.window.showInputBox({
         title: 'Negative Prompt (optional)',
         prompt: 'Enter what you want to avoid (press Enter to skip)',
@@ -760,7 +544,6 @@ async function rerunJobCommand(runId?: string): Promise<void> {
     const engine = new ComfyServerEngine(config.comfyuiUrl, undefined, { checkpoint: config.defaultCheckpoint });
     const logger = createChannelLogger('JobRouter', outputChannel);
     const router = new JobRouter(workspacePath, engine, { ffmpegPath: config.ffmpegPath, logger });
-    currentRouter = router;
 
     // Strip any router-assigned fields (run_id, created_at, workspace_path)
     // so the router generates a fresh run_id. The original inputs object
@@ -1189,6 +972,9 @@ async function runGeneration(
         }
     };
 
+    // Commands can overlap while awaiting user input or a reachability check.
+    if (!canStartGeneration()) return;
+    currentRouter = router;
     generationActive = true;
 
     try {
@@ -1196,7 +982,7 @@ async function runGeneration(
 
         if (result.success) {
             const artifactCount = result.artifacts.length;
-            const typeLabel = type === 'video' ? 'video(s)' : 'image(s)';
+            const typeLabel = type + ' output(s)';
             outputChannel.appendLine(`Generation complete! ${artifactCount} ${typeLabel} created.`);
 
             for (const artifact of result.artifacts) {
@@ -1206,9 +992,7 @@ async function runGeneration(
             // FT-021: Opt-out + richer completion actions. Errors below
             // still fire regardless of the setting; silencing success
             // notifications shouldn't silence failures.
-            const notifyOnComplete = vscode.workspace
-                .getConfiguration('codecomfy')
-                .get<boolean>('notifyOnComplete', true);
+            const notifyOnComplete = config.notifyOnComplete;
 
             if (notifyOnComplete) {
                 const actions: string[] = ['Open Gallery', 'Open Output'];
@@ -1269,15 +1053,14 @@ async function runGeneration(
 // =============================================================================
 
 function findNextGalleryExecutable(): string | undefined {
-    const config = vscode.workspace.getConfiguration('codecomfy');
-    const configuredPath = config.get<string>('nextGalleryPath');
+    const configuredPath = getConfig().nextGalleryPath;
 
     if (configuredPath && fs.existsSync(configuredPath)) {
         return configuredPath;
     }
 
     for (const candidatePath of getCommonNextGalleryPaths()) {
-        if (candidatePath && fs.existsSync(candidatePath)) {
+        if (path.isAbsolute(candidatePath) && fs.existsSync(candidatePath)) {
             return candidatePath;
         }
     }

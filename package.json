@@ -18,6 +18,11 @@
   "bugs": {
     "url": "https://github.com/mcp-tool-shop-org/codecomfy-vscode/issues"
   },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  },
   "engines": {
     "vscode": "^1.85.0"
   },
@@ -140,24 +145,28 @@
       "title": "CodeComfy",
       "properties": {
         "codecomfy.nextGalleryPath": {
+          "scope": "machine",
           "type": "string",
           "default": "",
           "description": "Path to NextGallery.exe. If not set, common install locations will be checked.",
           "markdownDescription": "Absolute path to the **NextGallery** companion viewer executable. Leave empty to auto-detect from common install locations (`%LOCALAPPDATA%\\Programs\\NextGallery`, `%PROGRAMFILES%\\NextGallery`, and macOS/Linux equivalents). NextGallery is optional — CodeComfy works without it."
         },
         "codecomfy.comfyuiUrl": {
+          "scope": "machine",
           "type": "string",
           "default": "http://127.0.0.1:8188",
           "description": "URL of the ComfyUI server.",
           "markdownDescription": "URL of the ComfyUI server. **Default:** `http://127.0.0.1:8188`. Change if ComfyUI runs on a remote machine or non-standard port. [ComfyUI install guide](https://github.com/comfyanonymous/ComfyUI#installing)"
         },
         "codecomfy.ffmpegPath": {
+          "scope": "machine",
           "type": "string",
           "default": "",
           "description": "Absolute path to FFmpeg executable. Leave empty to auto-detect from PATH.",
           "markdownDescription": "Absolute path to FFmpeg executable. **Required for video generation.** Leave empty to auto-detect from PATH. [Download FFmpeg](https://ffmpeg.org/download.html). Common Windows locations: `C:\\ffmpeg\\bin\\ffmpeg.exe`, `%LOCALAPPDATA%\\Programs\\ffmpeg\\bin\\ffmpeg.exe`."
         },
         "codecomfy.autoOpenGalleryOnComplete": {
+          "scope": "machine",
           "type": "boolean",
           "default": true,
           "description": "Automatically open NextGallery when generation completes.",
@@ -203,17 +212,23 @@
     "@types/node": "^20.0.0",
     "@types/sinon": "^17.0.0",
     "@types/vscode": "^1.85.0",
+    "@types/ws": "^8.18.2",
     "@vscode/vsce": "^3.7.0",
+    "c8": "^10.1.3",
     "eslint": "^9.39.0",
     "fast-check": "^4.11.0",
     "mocha": "^12.0.3",
     "sinon": "^17.0.0",
     "typescript": "^5.8.0",
-    "typescript-eslint": "^8.55.0"
+    "typescript-eslint": "^8.55.0",
+    "ws": "^8.23.4"
   },
   "overrides": {
     "serialize-javascript": "^7.0.5",
     "glob": "^14.0.7",
-    "minimatch": "^11.0.10"
+    "minimatch": "^11.0.10",
+    "css-what": "8.1.0",
+    "domutils": "4.1.2",
+    "parse5": "8.1.1"
   }
 }

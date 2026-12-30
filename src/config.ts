@@ -24,8 +24,11 @@ import { validateComfyUrl } from './validation/url';
 export function getConfig(): CodeComfyConfig {
     const config = vscode.workspace.getConfiguration('codecomfy');
 
+    // Never inherit execution or network destinations from an opened project.
+    const user = <T>(key: string) => config.inspect<T>(key)?.globalValue;
+
     // --- FFmpeg path validation ---
-    const rawFfmpeg = config.get<string>('ffmpegPath');
+    const rawFfmpeg = user<string>('ffmpegPath');
     const ffmpegResult = validateExecutablePath(rawFfmpeg, 'codecomfy.ffmpegPath', 'ffmpeg');
 
     let ffmpegPath: string | undefined;
@@ -40,7 +43,7 @@ export function getConfig(): CodeComfyConfig {
     }
 
     // --- ComfyUI URL validation ---
-    const rawComfyUrl = config.get<string>('comfyuiUrl') || DEFAULT_CONFIG.comfyuiUrl;
+    const rawComfyUrl = user<string>('comfyuiUrl') || DEFAULT_CONFIG.comfyuiUrl;
     const urlResult = validateComfyUrl(rawComfyUrl);
 
     let comfyuiUrl: string;
@@ -58,10 +61,15 @@ export function getConfig(): CodeComfyConfig {
     const rawCheckpoint = (config.get<string>('defaultCheckpoint') ?? '').trim();
     const defaultCheckpoint = rawCheckpoint.length > 0 ? rawCheckpoint : undefined;
 
+    const gallery = validateExecutablePath(user<string>('nextGalleryPath'), 'codecomfy.nextGalleryPath', 'nextgallery');
+    if (!gallery.valid) vscode.window.showWarningMessage(gallery.error!);
+
     return {
-        nextGalleryPath: config.get<string>('nextGalleryPath') || undefined,
+        nextGalleryPath: gallery.valid ? gallery.resolvedPath : undefined,
+        defaultNegativePrompt: config.get<string>('defaultNegativePrompt', ''),
+        notifyOnComplete: config.get<boolean>('notifyOnComplete', true),
         comfyuiUrl,
-        autoOpenGalleryOnComplete: config.get<boolean>('autoOpenGalleryOnComplete') ?? DEFAULT_CONFIG.autoOpenGalleryOnComplete,
+        autoOpenGalleryOnComplete: user<boolean>('autoOpenGalleryOnComplete') ?? DEFAULT_CONFIG.autoOpenGalleryOnComplete,
         ffmpegPath,
         defaultCheckpoint,
     };

@@ -282,3 +282,118 @@ describe('extension — notification surfaces', () => {
         );
     });
 });
+
+import { createServer } from 'node:http';
+import { once } from 'node:events';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { WebSocketServer } from 'ws';
+import { kbPresetsForProfile } from '../../src/profiles/registry';
+import { getConfig } from '../../src/config';
+import { getPresetRegistry } from '../../src/presets/registry';
+
+describe('live generation commands against a loopback Comfy fixture', () => {
+    const host = vscode as any;
+    const requests: string[] = [];
+    let server: ReturnType<typeof createServer>;
+    let sockets: WebSocketServer;
+    let root: string;
+    let idle = false;
+    beforeEach(async () => {
+        idle = false;
+        requests.length = 0;
+        host.workspace._reset();
+        host.window._resetInputs();
+        host.window._resetMessages();
+        host.commands._reset();
+        root = makeTempDir('commands-');
+        host.workspace._setWorkspaceFolders([{ uri: { fsPath: root } }]);
+        server = createServer((req, res) => {
+            const url = req.url!;
+            requests.push(url);
+            req.resume();
+            if (url === '/prompt') {
+                res.end(JSON.stringify({ prompt_id: 'fixture', number: 1, node_errors: {} }));
+                if (!idle) for (const client of sockets.clients) {
+                    client.send(JSON.stringify({ type: 'execution_success', data: { prompt_id: 'fixture' } }));
+                }
+            } else if (url.startsWith('/history/')) {
+                res.end(JSON.stringify({ fixture: { status: { completed: true, status_str: 'success' },
+                    outputs: { 'node:label/one': { text: ['fixture output'] } } } }));
+            } else res.end(JSON.stringify({ available: true }));
+        });
+        sockets = new WebSocketServer({ server });
+        server.listen(0, '127.0.0.1');
+        await once(server, 'listening');
+        const address = server.address();
+        assert.ok(address && typeof address !== 'string');
+        host.workspace._setFakeConfig({
+            comfyuiUrl: 'http://127.0.0.1:' + address.port, autoOpenGalleryOnComplete: false,
+        });
+        freshActivate(makeContext());
+    });
+    afterEach(() => {
+        for (const client of sockets.clients) client.terminate();
+        sockets.close();
+        server.close();
+        host.workspace._reset();
+    });
+
+    it('ignores project settings for executable and backend selection', () => {
+        const settings = host.workspace.workspaceSettings;
+        const trusted = getConfig();
+        Object.assign(settings, { nextGalleryPath: process.execPath, ffmpegPath: process.execPath,
+            autoOpenGalleryOnComplete: true, comfyuiUrl: 'http://localhost:8081' });
+        try {
+            assert.deepEqual(getConfig(), trusted);
+            host.workspace._setFakeConfig({ nextGalleryPath: 'relative' });
+            assert.equal(getConfig().nextGalleryPath, undefined);
+            host.workspace._setFakeConfig({ nextGalleryPath: process.execPath });
+            assert.equal(getConfig().nextGalleryPath, process.execPath);
+        } finally {
+            for (const key of Object.keys(settings)) delete settings[key];
+        }
+    });
+
+    const run = (suffix: string) => host.commands._invoke('codecomfy.' + suffix);
+    const audio = () => {
+        host.window._queueQuickPick({ id: 'audio' }, { preset: kbPresetsForProfile('audio')[0] });
+        host.window._queueInput('test prompt');
+        return run('runProfile');
+    };
+
+    it('cancels a silent live WebSocket profile before any terminal event', async () => {
+        idle = true;
+        const pending = audio();
+        for (let i = 0; i < 100 && !requests.includes('/prompt'); i++) {
+            await new Promise(resolve => setTimeout(resolve, 10));
+        }
+        assert.ok(requests.includes('/prompt'), JSON.stringify(host.window.errorCalls()));
+        assert.equal(sockets.clients.size, 1);
+        await new Promise(resolve => setTimeout(resolve, 40));
+        await run('cancelGeneration');
+        await pending;
+        assert.deepEqual(requests.slice(-2), ['/queue', '/interrupt']);
+        assert.ok(host.window.informationCalls().some((x: any) => x.message === 'Generation canceled.'));
+    });
+
+    for (const name of ['generateImageHQ', 'generateVideoHQ', 'customWorkflow', 'runProfile']) {
+        it('routes ' + name + ' through the shared generation owner', async () => {
+            if (name === 'runProfile') await audio();
+            else {
+                if (name === 'customWorkflow') host.window._queueQuickPick({ preset: getPresetRegistry().get('hq-image') });
+                if (name === 'generateVideoHQ') host.window._queueQuickPick('2 seconds');
+                host.window._queueInput('test prompt', 'noise', '42');
+                await run(name);
+            }
+            assert.ok(requests.includes('/history/fixture'), JSON.stringify(host.window.errorCalls()));
+            if (name !== 'generateVideoHQ') {
+                const out = join(root, '.codecomfy', 'outputs');
+                const files = readdirSync(out).filter(file => file.endsWith('.txt'));
+                assert.equal(files.length, 1);
+                assert.ok(files[0].endsWith('_nodenode_label_one.txt'));
+                assert.equal(readFileSync(join(out, files[0]), 'utf8'), 'fixture output');
+            }
+        });
+    }
+});
