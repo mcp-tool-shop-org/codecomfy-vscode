@@ -323,6 +323,11 @@ export class ComfyEventStream {
         });
     }
 
+    interrupt(): void {
+        this.settleTerminal({ reason: 'interrupted' });
+        this.close();
+    }
+
     close(): void {
         const socket = this.socket;
         this.socket = null;

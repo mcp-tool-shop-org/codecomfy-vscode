@@ -234,6 +234,7 @@ export class ComfyServerEngine implements IGenerationEngine {
      * which is what routes a job's events back to us.
      */
     private readonly clientId: string = crypto.randomUUID();
+    private activeEvents?: ComfyEventStream;
     private canceled = false;
     private logger: Logger;
     private overrides: WorkflowOverrides;
@@ -467,6 +468,7 @@ export class ComfyServerEngine implements IGenerationEngine {
         // between submission and connection. A failure here is not fatal — the
         // socket is an optimisation and polling covers everything it does.
         const events = new ComfyEventStream(this.serverUrl, this.clientId, this.logger);
+        this.activeEvents = events;
         const streamConnected = await events.connect();
         if (streamConnected && onProgress) {
             events.onProgress((p) => {
@@ -480,6 +482,7 @@ export class ComfyServerEngine implements IGenerationEngine {
         }
 
         try {
+            if (this.canceled) return finish({ success: false, artifacts: [], error: 'Generation canceled.' });
             const submitStart = Date.now();
             // Binding the prompt to our client id is what routes this job's
             // events to our socket.
@@ -597,6 +600,7 @@ export class ComfyServerEngine implements IGenerationEngine {
             });
         } finally {
             this.currentPromptId = null;
+            this.activeEvents = undefined;
             events.close();
         }
     }
@@ -620,13 +624,15 @@ export class ComfyServerEngine implements IGenerationEngine {
      */
     async cancel(): Promise<void> {
         this.canceled = true;
+        const submitted = this.currentPromptId;
+        this.activeEvents?.interrupt();
         const cancelLog = this.logger.child('cancel');
 
         // 1. Stop anything else from starting.
         await this.clearQueue();
 
         // 2. Abort what is running now.
-        if (this.currentPromptId) {
+        if (submitted) {
             try {
                 await fetch(`${this.serverUrl}/interrupt`, {
                     method: 'POST',
@@ -1016,10 +1022,10 @@ export class ComfyServerEngine implements IGenerationEngine {
         for (const { nodeId, text } of retrieval.inlineText) {
             fs.mkdirSync(outputDir, { recursive: true });
             const outputFilename =
-                `${Date.now()}_${crypto.randomBytes(4).toString('hex')}_node${nodeId}.txt`;
+                `${Date.now()}_${crypto.randomBytes(4).toString('hex')}_node${nodeId.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 64)}.txt`;
             const outputPath = path.join(outputDir, outputFilename);
             try {
-                fs.writeFileSync(outputPath, text, 'utf8');
+                fs.writeFileSync(outputPath, text, { encoding: 'utf8', flag: 'wx' });
             } catch (err) {
                 collectLog.warn(
                     `Failed to write inline text from node ${nodeId}`,

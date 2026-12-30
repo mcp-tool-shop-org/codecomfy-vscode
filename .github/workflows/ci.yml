@@ -38,21 +38,10 @@ jobs:
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
 
-      # Atlas requires Node 22 or later, and this job tests on Node 20, so the
-      # check gets its own Node 22 first; the setup-node step after it puts 20
-      # back in front for everything the job tests.
-      - name: Set up Node for the Atlas check
-        uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
-        with:
-          node-version: '22'
-
-      - name: Atlas check
-        run: npx --yes @dogfood-lab/atlas@1.28.0 check
-
       - name: Setup Node.js
         uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
           cache-dependency-path: 'package-lock.json'
 
@@ -62,6 +51,9 @@ jobs:
       - name: Install dependencies
         run: npm ci --audit=false
 
+      - name: Atlas check
+        run: npx --yes @dogfood-lab/atlas@1.28.0 check
+
       - name: Typecheck (strict)
         run: npm run typecheck
 
@@ -69,14 +61,20 @@ jobs:
         run: npm run lint
 
       - name: Run tests
-        run: npm test
+        run: npx --no-install c8 --reporter=lcovonly --reporter=text --exclude-after-remap --include "src/**/*.ts" npm test
+
+      - name: Save coverage
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: codecov-coverage
+          path: coverage/lcov.info
+          if-no-files-found: error
+          overwrite: true
 
       - name: Compile (production)
         run: npm run compile
 
   dep-audit:
-    # Dedicated job that fails the build on real HIGH/CRITICAL CVEs.
-    # MODERATE and below are handled by Dependabot so they don't block PRs.
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -87,5 +85,29 @@ jobs:
           node-version: '20'
           cache: 'npm'
           cache-dependency-path: 'package-lock.json'
-      - name: Audit production dependencies (fail on HIGH+)
-        run: npm audit --omit=dev --audit-level=high
+      - name: Audit extension tooling including dev dependencies
+        run: npm audit --audit-level=moderate
+      - name: Audit documentation site
+        run: npm --prefix site audit --audit-level=moderate
+
+  codecov:
+    needs: quality-gates
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: codecov-coverage
+          path: coverage
+      - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5
+        with:
+          use_oidc: true
+          version: v11.3.1
+          files: coverage/lcov.info
+          disable_search: true
+          fail_ci_if_error: true

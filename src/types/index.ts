@@ -277,6 +277,8 @@ export interface IGenerationEngine {
 // =============================================================================
 
 export interface CodeComfyConfig {
+    defaultNegativePrompt?: string;
+    notifyOnComplete?: boolean;
     nextGalleryPath?: string;
     comfyuiUrl: string;
     autoOpenGalleryOnComplete: boolean;

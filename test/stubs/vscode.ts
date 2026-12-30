@@ -23,9 +23,14 @@
 export namespace workspace {
     const _config: Record<string, any> = {};
 
+    export const workspaceSettings: Record<string, unknown> = {};
     export function getConfiguration(_section?: string) {
         return {
+            inspect<T>(key: string) {
+                return { globalValue: _config[key] as T | undefined, workspaceValue: workspaceSettings[key] };
+            },
             get<T>(key: string, defaultValue?: T): T | undefined {
+                if (key in workspaceSettings) return workspaceSettings[key] as T;
                 if (key in _config) {
                     return _config[key] as T;
                 }
@@ -91,7 +96,11 @@ interface MessageCall {
 /** Programmed response for the NEXT call of the given level. */
 const _nextResponse: { warning?: any; error?: any; information?: any } = {};
 
+export const ProgressLocation = { Notification: 15 };
 export namespace window {
+    export function withProgress<T>(_options: unknown, task: () => Promise<T>): Promise<T> {
+        return task();
+    }
     /** Every message call recorded in order. Tests may inspect or `.length = 0`. */
     export const messageCalls: MessageCall[] = [];
 
