@@ -61,12 +61,16 @@ function validateWorkflowShape(preset: Preset): string | null {
 
 export class PresetRegistry {
     private presets: Map<string, Preset> = new Map();
+    private readonly bundledIds: ReadonlySet<string>;
 
     constructor() {
-        // Load bundled presets
+        // Load bundled presets and lock their IDs against workspace shadowing
+        const ids = new Set<string>();
         for (const preset of BUNDLED_PRESETS) {
             this.presets.set(preset.id, preset);
+            ids.add(preset.id);
         }
+        this.bundledIds = ids;
     }
 
     /**
@@ -118,6 +122,14 @@ export class PresetRegistry {
                     if (logger) {
                         logger.warn(
                             `Preset "${file}" missing required fields (id/kind). Preset skipped.`,
+                        );
+                    }
+                    continue;
+                }
+                if (this.bundledIds.has(preset.id)) {
+                    if (logger) {
+                        logger.warn(
+                            `Preset "${file}" attempts to shadow bundled preset "${preset.id}". Preset skipped.`,
                         );
                     }
                     continue;

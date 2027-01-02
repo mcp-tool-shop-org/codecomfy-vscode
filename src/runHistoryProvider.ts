@@ -29,6 +29,7 @@ import {
     OUTPUTS_DIR,
     INDEX_FILENAME,
 } from './types';
+import { isSafeRunId } from './validation/inputs';
 
 /**
  * Tree element. A `runId === null` item is the "empty" placeholder.
@@ -199,13 +200,16 @@ export class RunHistoryProvider implements vscode.TreeDataProvider<RunHistoryIte
             return [this.emptyPlaceholder()];
         }
 
-        // One node per run_id — collapse artifacts that share a run.
+        // One node per run_id — collapse artifacts that share a run, skipping unsafe run IDs.
         const byRun = new Map<string, IndexedArtifact[]>();
         for (const art of parsed.items) {
-            if (!art || typeof art.run_id !== 'string') continue;
+            if (!art || !isSafeRunId(art.run_id)) continue;
             const bucket = byRun.get(art.run_id) ?? [];
             bucket.push(art);
             byRun.set(art.run_id, bucket);
+        }
+        if (byRun.size === 0) {
+            return [this.emptyPlaceholder()];
         }
 
         const items: RunHistoryItem[] = [];

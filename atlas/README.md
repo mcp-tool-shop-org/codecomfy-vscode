@@ -1,19 +1,18 @@
 # codecomfy-vscode: how it works
 
-Mapped at 2027-01-02 from commit 7df60e5 by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit dba29f7 by Atlas 1.28.0.
 
 ## What this is
 
-9 parts, mostly TypeScript (53 files), JavaScript (5), Astro (3) and CSS (2). Work enters through 4 doors; CI and Build and Release each reach 5 parts, and CI is followed because a pull request goes through it. It publishes to the VS Code Marketplace. It deploys a site to GitHub Pages.
+9 parts, mostly TypeScript (54 files), JavaScript (5), Astro (3) and CSS (2). Work enters through 4 doors; CI and Build and Release each reach 5 parts, and CI is followed because a pull request goes through it. It publishes to the VS Code Marketplace. It deploys a site to GitHub Pages.
 
-## What changed since 2027-01-02 (400cf11)
+## What changed since 2027-01-02 (3faa2c9)
 
-- codecomfy-vscode (package.json) is no longer a package.
-- 5 files changed content, across 3 parts.
+Nothing structural changed since 2027-01-02; 3 files changed content.
 
 ## What comes in
 
-1. **CI.** On a pull request to main; on a push to main touching 9 paths; or by hand. Runs test/register-vscode-stub.js, site/astro.config.mjs, site/src/ and 26 more; builds src/ and test/; checks eslint.config.mjs, scripts/ and site/.
+1. **CI.** On a pull request to main; on a push to main touching 9 paths; or by hand. Runs test/register-vscode-stub.js, site/astro.config.mjs, site/src/ and 27 more; builds src/ and test/; checks eslint.config.mjs, scripts/ and site/.
 2. **Build and Release.** When a tag matching `v*` is pushed; or by hand. Runs test/register-vscode-stub.js and test/unit/; builds src/ and test/; checks eslint.config.mjs, scripts/ and site/.
 3. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`29 10 * * 0`), Sunday at 10:29 UTC; or by hand. Runs no file this map can see.
@@ -47,9 +46,11 @@ CI writes nothing this map can see.
 
 ## What tends to change together
 
-No two source files changed together often enough to name.
+- **src/engines/comfyServerEngine.ts** and **src/extension.ts** changed together in 4 of 6 commits, inside the src part.
 
-Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits.
+Confidence is low: fewer than 25 source files reach 10 revisions in the window.
+
+Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do.
 
 ## What no test touches
 
@@ -80,8 +81,8 @@ CI runs no code this map can follow; it only checks code, so there is no path of
 
 - 1 import could not be resolved: `test/helpers.ts` imports a path built at run time.
 - 2 writes and 6 reads use paths built at run time and are not named here.
-- 18 writes and 45 reads go to a path their caller passes, not to this repository.
+- 18 writes and 46 reads go to a path their caller passes, not to this repository.
 - 4 commands are built at run time and not followed.
-- Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
+- Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.

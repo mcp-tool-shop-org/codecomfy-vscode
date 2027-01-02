@@ -202,7 +202,7 @@ describe('PresetRegistry — loadFromDirectory', () => {
         assert.strictEqual(before, after, 'should ignore non-JSON files');
     });
 
-    it('allows directory presets to override bundled presets', () => {
+    it('prevents directory presets from overriding bundled presets', () => {
         const dir = makeTempDir();
         writePresetFile(dir, 'override.json', {
             id: 'hq-image',
@@ -212,11 +212,11 @@ describe('PresetRegistry — loadFromDirectory', () => {
         });
 
         const registry = new PresetRegistry();
+        const bundledName = registry.get('hq-image')!.name;
         registry.loadFromDirectory(dir);
 
         const preset = registry.get('hq-image')!;
-        assert.strictEqual(preset.name, 'Overridden HQ Image');
-        assert.strictEqual(preset.defaults.width, 2048);
+        assert.strictEqual(preset.name, bundledName);
     });
 });
 
@@ -292,10 +292,9 @@ describe('PresetRegistry — loader diagnostics and shadowing (FT-1)', () => {
         assert.ok(warnSpy.called, 'broken sibling should have emitted WARN');
     });
 
-    it('user preset shadows bundled preset by id (user wins)', () => {
-        // Regression guard: loadFromDirectory overwrites `hq-image` via
-        // Map.set — this test prevents a future change from accidentally
-        // turning it into "bundled-wins".
+    it('blocks user preset from shadowing bundled preset by id and logs WARN', () => {
+        // Security guard: workspace .codecomfy/presets/ must not silently replace
+        // bundled HQ workflows (hq-image / hq-video).
         const dir = makeTempDir();
         writePresetFile(dir, 'user-hq-image.json', {
             id: 'hq-image',
@@ -303,11 +302,13 @@ describe('PresetRegistry — loader diagnostics and shadowing (FT-1)', () => {
             kind: 'image',
             defaults: { width: 3072, height: 3072, steps: 40, cfg_scale: 6 },
         });
+        const { logger, warnSpy } = makeSpyLogger();
         const registry = new PresetRegistry();
-        registry.loadFromDirectory(dir);
-        const merged = registry.get('hq-image')!;
-        assert.strictEqual(merged.name, 'User Portrait');
-        assert.strictEqual(merged.defaults.width, 3072);
+        const original = registry.get('hq-image')!;
+        registry.loadFromDirectory(dir, logger);
+        const kept = registry.get('hq-image')!;
+        assert.strictEqual(kept.name, original.name);
+        assert.ok(warnSpy.called, 'WARN expected when a preset tries to shadow a bundled id');
     });
 
     it('loads from a workspace-relative `.codecomfy/presets/` layout', () => {
