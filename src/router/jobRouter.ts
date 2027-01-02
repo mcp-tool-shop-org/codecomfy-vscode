@@ -33,7 +33,7 @@ import {
 import { findFfmpeg, assembleVideo, cleanupPartialVideo } from '../engines/ffmpeg';
 import { snapToFrameGrid } from '../engines/workflowInjection';
 import { Logger, createNullLogger } from '../logging/logger';
-import { pruneRuns } from '../pruning/pruner';
+import { pruneRunsAsync } from '../pruning/pruner';
 
 /**
  * Frame-count grid for temporal latents. Wan and Hunyuan video latents declare
@@ -54,6 +54,7 @@ export class JobRouter {
     private log: Logger;
     private currentRun: JobRun | null = null;
     private cancelRequested = false;
+    private assembleController: AbortController | null = null;
 
     constructor(workspacePath: string, engine: IGenerationEngine, options: JobRouterOptions = {}) {
         this.workspacePath = workspacePath;
@@ -191,7 +192,7 @@ export class JobRouter {
             this.writeJson(path.join(runDir, 'artifacts.json'), runArtifacts);
 
             // Update index with final artifacts only
-            this.updateIndex(runId, finalArtifacts, request);
+            await this.updateIndex(runId, finalArtifacts, request);
 
             this.currentRun.status = 'succeeded';
             this.currentRun.ended_at = new Date().toISOString();
@@ -210,9 +211,9 @@ export class JobRouter {
                 this.log.warn('onComplete callback threw (non-fatal)', String(cbErr));
             }
 
-            // Best-effort pruning — never let it fail the run
+            // Best-effort async pruning — yields to the extension host event loop
             try {
-                const pruneResult = pruneRuns(this.workspacePath, { logger: this.log });
+                const pruneResult = await pruneRunsAsync(this.workspacePath, { logger: this.log });
                 if (pruneResult.prunedRuns > 0) {
                     this.log.info(
                         `Pruned ${pruneResult.prunedRuns} old run(s), ${pruneResult.prunedIndexEntries} index entries`,
@@ -256,6 +257,7 @@ export class JobRouter {
         const cancelStart = Date.now();
         this.log.warn(`Cancel requested for run ${runId}`);
         this.cancelRequested = true;
+        this.assembleController?.abort();
 
         this.log.info(`engine.cancel() called for run ${runId}`);
         let engineErr: unknown;
@@ -331,13 +333,20 @@ export class JobRouter {
 
         const fps = request.inputs.fps ?? 24;
 
-        const assemblyResult = await assembleVideo({
-            ffmpegPath,
-            framesDir,
-            outputPath: videoPath,
-            fps,
-            thumbnailPath: thumbPath,
-        });
+        this.assembleController = new AbortController();
+        let assemblyResult;
+        try {
+            assemblyResult = await assembleVideo({
+                ffmpegPath,
+                framesDir,
+                outputPath: videoPath,
+                fps,
+                thumbnailPath: thumbPath,
+                signal: this.assembleController.signal,
+            });
+        } finally {
+            this.assembleController = null;
+        }
 
         if (!assemblyResult.success) {
             cleanupPartialVideo(videoPath, thumbPath);
@@ -451,7 +460,7 @@ export class JobRouter {
      * atomic rename fails (EACCES on Windows, antivirus locks), we retry
      * with backoff and clean up the temp file on final failure.
      */
-    private updateIndex(runId: string, artifacts: Artifact[], request: JobRequest): void {
+    private async updateIndex(runId: string, artifacts: Artifact[], request: JobRequest): Promise<void> {
         const indexPath = path.join(
             this.workspacePath,
             CODECOMFY_DIR,
@@ -529,21 +538,20 @@ export class JobRouter {
 
         const tempPath = `${indexPath}.tmp.${Date.now()}`;
         fs.writeFileSync(tempPath, JSON.stringify(index, null, 2));
-        this.atomicRenameWithRetry(tempPath, indexPath, runId, runsRelPath);
+        await this.atomicRenameWithRetry(tempPath, indexPath, runId, runsRelPath);
     }
 
     /**
-     * Attempt an atomic rename with up to 3 retries for transient locks
-     * (EACCES / EBUSY from antivirus or indexers on Windows).
-     * On final failure: clean up temp file, log actionable context, and
-     * return without throwing — artifacts still exist on disk under runs/.
+     * Attempt an atomic rename with up to 3 async retries for transient locks
+     * (EACCES / EBUSY from antivirus or indexers on Windows), yielding to the
+     * extension host event loop between attempts instead of busy-spinning.
      */
-    private atomicRenameWithRetry(
+    private async atomicRenameWithRetry(
         tempPath: string,
         finalPath: string,
         runId: string,
         runsRelPath: string,
-    ): void {
+    ): Promise<void> {
         const delays = [50, 200, 500];
         let lastErr: unknown;
         for (let attempt = 0; attempt < delays.length; attempt++) {
@@ -557,13 +565,7 @@ export class JobRouter {
                 this.log.warn(
                     `Failed to update ${finalPath}: ${errMsg}. Retrying in ${nextDelay}ms...`,
                 );
-                // Synchronous backoff — updateIndex runs on the finalization
-                // path and we want ordering preserved relative to status writes.
-                const deadline = Date.now() + nextDelay;
-                while (Date.now() < deadline) {
-                    // Tight spin; delays are small (≤500ms) so this is fine
-                    // and keeps the call synchronous like the surrounding code.
-                }
+                await new Promise<void>((resolve) => setTimeout(resolve, nextDelay));
             }
         }
 

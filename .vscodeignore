@@ -28,3 +28,13 @@ dist-release/**
 CONTRIBUTING.md
 site/**
 atlas/**
+docs/**
+scripts/**
+coverage/**
+*.vsix
+README.*.md
+SCORECARD.md
+SHIP_GATE.md
+SECURITY.md
+CLAUDE.md
+codecov.yml

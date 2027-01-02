@@ -320,6 +320,218 @@ function pruneIndexEntries(
 }
 
 /**
+ * Non-blocking async variant of `pruneRuns` for the VS Code extension host.
+ * Uses `fs.promises` throughout so large run directories never stall the UI.
+ */
+export async function pruneRunsAsync(
+    workspacePath: string,
+    opts: PruneOptions = {},
+): Promise<PruneResult> {
+    const maxRuns = opts.maxRuns ?? MAX_RUNS;
+    const maxAgeDays = opts.maxAgeDays ?? MAX_AGE_DAYS;
+    const now = opts.now ?? new Date();
+    const log = opts.logger ?? createNullLogger('Pruner');
+
+    const result: PruneResult = { prunedRuns: 0, prunedIndexEntries: 0, errors: [] };
+    const runsDir = path.join(workspacePath, CODECOMFY_DIR, RUNS_DIR);
+
+    try {
+        const st = await fs.promises.stat(runsDir);
+        if (!st.isDirectory()) return result;
+    } catch {
+        return result;
+    }
+
+    const runEntries = await listRunsAsync(runsDir);
+    const { toPrune, remaining } = selectRunsToPrune(runEntries, maxRuns, maxAgeDays, now);
+    if (toPrune.length === 0) {
+        return result;
+    }
+
+    log.info(
+        `Pruning ${path.join(CODECOMFY_DIR, RUNS_DIR).replace(/\\/g, '/')} — retention: keep ${maxRuns} runs, ${maxAgeDays} days`,
+    );
+
+    const prunedRunIds = new Set<string>();
+    const nowMs = Date.now();
+    let totalBytesFreed = 0;
+
+    for (const entry of toPrune) {
+        let sizeBytes: number | undefined;
+        let artifactCount: number | undefined;
+        try {
+            const stats = await dirSizeAndArtifactCountAsync(entry.dirPath);
+            sizeBytes = stats.bytes;
+            artifactCount = stats.artifactCount;
+        } catch {
+            // Cosmetic size calculation — never block pruning on it.
+        }
+
+        try {
+            await fs.promises.rm(entry.dirPath, { recursive: true, force: true });
+            prunedRunIds.add(entry.runId);
+            result.prunedRuns++;
+            if (typeof sizeBytes === 'number') {
+                totalBytesFreed += sizeBytes;
+            }
+            const ageDays = Math.max(0, Math.floor((nowMs - entry.createdAt.getTime()) / MS_PER_DAY));
+            const sizeStr = typeof sizeBytes === 'number' ? `, ${formatBytes(sizeBytes)}` : '';
+            const artStr = typeof artifactCount === 'number'
+                ? `, ${artifactCount} artifact${artifactCount === 1 ? '' : 's'}`
+                : '';
+            log.info(`Pruned run ${entry.runId} (${ageDays} day${ageDays === 1 ? '' : 's'}${sizeStr}${artStr})`);
+        } catch (err) {
+            const msg = `Failed to prune ${entry.runId}: ${err instanceof Error ? err.message : String(err)}`;
+            log.warn(msg);
+            result.errors.push(msg);
+        }
+    }
+
+    if (prunedRunIds.size > 0) {
+        const indexResult = await pruneIndexEntriesAsync(workspacePath, prunedRunIds, log);
+        result.prunedIndexEntries = indexResult.prunedEntries;
+        if (indexResult.error) {
+            result.errors.push(indexResult.error);
+        }
+    }
+
+    if (result.prunedRuns > 0) {
+        const oldestKept = remaining
+            .map((r) => r.createdAt.getTime())
+            .filter((t) => t > 0)
+            .reduce<number | undefined>((acc, t) => (acc === undefined || t < acc ? t : acc), undefined);
+        const oldestStr = typeof oldestKept === 'number'
+            ? new Date(oldestKept).toISOString().slice(0, 10)
+            : 'none';
+        const freedStr = totalBytesFreed > 0 ? `, freed ~${formatBytes(totalBytesFreed)}` : '';
+        log.info(
+            `Pruning done: removed ${result.prunedRuns} run${result.prunedRuns === 1 ? '' : 's'}${freedStr}, oldest kept: ${oldestStr}`,
+        );
+    }
+
+    return result;
+}
+
+function selectRunsToPrune(
+    runEntries: RunEntry[],
+    maxRuns: number,
+    maxAgeDays: number,
+    now: Date,
+): { toPrune: RunEntry[]; remaining: RunEntry[] } {
+    const ageCutoff = new Date(now.getTime() - maxAgeDays * MS_PER_DAY);
+    if (runEntries.length <= maxRuns) {
+        return {
+            toPrune: runEntries.filter((r) => r.createdAt < ageCutoff),
+            remaining: runEntries.filter((r) => r.createdAt >= ageCutoff),
+        };
+    }
+    const sorted = [...runEntries].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+    const kept = sorted.slice(0, maxRuns);
+    const excess = sorted.slice(maxRuns);
+    const toPrune = excess.filter((r) => r.createdAt < ageCutoff);
+    const spared = excess.filter((r) => r.createdAt >= ageCutoff);
+    return { toPrune, remaining: kept.concat(spared) };
+}
+
+async function listRunsAsync(runsDir: string): Promise<RunEntry[]> {
+    const entries: RunEntry[] = [];
+    let dirents: fs.Dirent[];
+    try {
+        dirents = await fs.promises.readdir(runsDir, { withFileTypes: true });
+    } catch {
+        return entries;
+    }
+    for (const ent of dirents) {
+        if (!ent.isDirectory()) continue;
+        const dirPath = path.join(runsDir, ent.name);
+        const createdAt = await getRunTimestampAsync(dirPath);
+        entries.push({ runId: ent.name, dirPath, createdAt });
+    }
+    return entries;
+}
+
+async function getRunTimestampAsync(dirPath: string): Promise<Date> {
+    const requestPath = path.join(dirPath, 'request.json');
+    try {
+        const content = await fs.promises.readFile(requestPath, 'utf-8');
+        const data = JSON.parse(content);
+        if (typeof data.created_at === 'string') {
+            const d = new Date(data.created_at);
+            if (!isNaN(d.getTime())) return d;
+        }
+    } catch {
+        // Fall through to directory mtime
+    }
+    try {
+        return (await fs.promises.stat(dirPath)).mtime;
+    } catch {
+        return new Date(0);
+    }
+}
+
+async function dirSizeAndArtifactCountAsync(
+    dirPath: string,
+): Promise<{ bytes: number; artifactCount: number }> {
+    let bytes = 0;
+    let artifactCount = 0;
+    const walk = async (p: string): Promise<void> => {
+        let entries: fs.Dirent[];
+        try {
+            entries = await fs.promises.readdir(p, { withFileTypes: true });
+        } catch {
+            return;
+        }
+        for (const ent of entries) {
+            const full = path.join(p, ent.name);
+            if (ent.isDirectory()) {
+                await walk(full);
+            } else if (ent.isFile()) {
+                try {
+                    const st = await fs.promises.stat(full);
+                    bytes += st.size;
+                    if (/\.(png|jpg|jpeg|webp|mp4|gif|mov|flac|wav|glb)$/i.test(ent.name)) {
+                        artifactCount++;
+                    }
+                } catch {
+                    // Skip unreadable file
+                }
+            }
+        }
+    };
+    await walk(dirPath);
+    return { bytes, artifactCount };
+}
+
+async function pruneIndexEntriesAsync(
+    workspacePath: string,
+    prunedRunIds: Set<string>,
+    log: Logger,
+): Promise<{ prunedEntries: number; error?: string }> {
+    const indexPath = path.join(workspacePath, CODECOMFY_DIR, OUTPUTS_DIR, INDEX_FILENAME);
+    try {
+        const content = await fs.promises.readFile(indexPath, 'utf-8');
+        const index: OutputIndex = JSON.parse(content);
+        const before = index.items.length;
+        index.items = index.items.filter((item) => !prunedRunIds.has(item.run_id));
+        const removed = before - index.items.length;
+        if (removed > 0) {
+            const tempPath = `${indexPath}.tmp.${Date.now()}`;
+            await fs.promises.writeFile(tempPath, JSON.stringify(index, null, 2));
+            await fs.promises.rename(tempPath, indexPath);
+            log.info(`Pruned ${removed} index entries`);
+        }
+        return { prunedEntries: removed };
+    } catch (err) {
+        if ((err as NodeJS.ErrnoException)?.code === 'ENOENT') {
+            return { prunedEntries: 0 };
+        }
+        const msg = `Failed to prune index: ${err instanceof Error ? err.message : String(err)}`;
+        log.warn(msg);
+        return { prunedEntries: 0, error: msg };
+    }
+}
+
+/**
  * Create an empty index for test helpers.
  * (Re-exported here so tests don't need to duplicate the shape.)
  */

@@ -12,9 +12,7 @@ on:
       - 'eslint.config.mjs'
       - '.github/workflows/**'
       - 'atlas/**'
-      - 'site/package.json'
-      - 'site/package-lock.json'
-      - 'site/astro.config.mjs'
+      - 'site/**'
   # No paths filter on pull requests, deliberately: this workflow emits the
   # required status check, and a PR that matched no path (a docs-only change)
   # would never report it and could never merge. Pushes to main stay
@@ -27,8 +25,7 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
   cancel-in-progress: true
 
-permissions:
-  contents: read
+permissions: {}
 
 jobs:
   quality-gates:
@@ -61,7 +58,7 @@ jobs:
         run: npm run lint
 
       - name: Run tests
-        run: npx --no-install c8 --reporter=lcovonly --reporter=text --exclude-after-remap --include "src/**/*.ts" npm test
+        run: npx --no-install c8 --check-coverage --lines 75 --reporter=lcovonly --reporter=text --exclude-after-remap --include "src/**/*.ts" npm test
 
       - name: Save coverage
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -74,6 +71,17 @@ jobs:
       - name: Compile (production)
         run: npm run compile
 
+      - name: Verify VSIX package contents
+        run: |
+          set -euo pipefail
+          FILES="$(npx --no-install vsce ls --no-dependencies)"
+          echo "$FILES"
+          if echo "$FILES" | grep -Eq '^(src/|test/|site/|atlas/|docs/|scripts/|coverage/|README\.[^m]|CLAUDE\.md|SCORECARD\.md|SHIP_GATE\.md|SECURITY\.md)'; then
+            echo "::error::VSIX package leaks excluded source or repository metadata files"
+            exit 1
+          fi
+          npx --no-install vsce package --no-dependencies --out /tmp/codecomfy-verify.vsix
+
   dep-audit:
     runs-on: ubuntu-latest
     permissions:
@@ -82,13 +90,89 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
       - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
           cache-dependency-path: 'package-lock.json'
       - name: Audit extension tooling including dev dependencies
         run: npm audit --audit-level=moderate
       - name: Audit documentation site
         run: npm --prefix site audit --audit-level=moderate
+
+  site-changes:
+    name: Detect site changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.filter.outputs.changed }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check if site or site workflows changed
+        id: filter
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BEFORE_SHA: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ "$EVENT_NAME" = "pull_request" ] && [ -n "$BASE_SHA" ]; then
+            DIFF_SPEC="${BASE_SHA}...${HEAD_SHA}"
+          elif [ -n "$BEFORE_SHA" ] && [ "$BEFORE_SHA" != "0000000000000000000000000000000000000000" ]; then
+            DIFF_SPEC="${BEFORE_SHA}..${HEAD_SHA}"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if git diff --name-only "$DIFF_SPEC" -- site/ .github/workflows/ci.yml .github/workflows/pages.yml | grep -q .; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  site-check:
+    name: Validate docs site
+    needs: site-changes
+    if: needs.site-changes.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: 'site/package-lock.json'
+
+      - name: Install site dependencies
+        working-directory: site
+        run: npm ci
+
+      - name: Audit site dependencies
+        working-directory: site
+        run: npm audit --audit-level=moderate
+
+      - name: Type-check site
+        working-directory: site
+        run: npm run check
+
+      - name: Build site
+        working-directory: site
+        run: npm run build
 
   codecov:
     needs: quality-gates

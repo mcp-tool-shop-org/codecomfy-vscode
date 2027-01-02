@@ -191,14 +191,20 @@ export namespace window {
             _lines: lines, // test-only inspection hook
         };
     }
+    export let lastStatusBarItem: any = undefined;
     export function createStatusBarItem(..._args: any[]): any {
-        return {
+        const item = {
+            name: undefined as string | undefined,
             text: '',
             tooltip: '',
+            command: undefined as string | undefined,
+            accessibilityInformation: undefined as { label: string; role?: string } | undefined,
             show: () => {},
             hide: () => {},
             dispose: () => {},
         };
+        lastStatusBarItem = item;
+        return item;
     }
 
     // ── TreeView surfaces (FT-5 / FT-036) ───────────────────────────────────
@@ -296,6 +302,7 @@ export class TreeItem {
     iconPath?: any;
     command?: { command: string; title: string; arguments?: any[] };
     resourceUri?: any;
+    accessibilityInformation?: { label: string; role?: string };
 
     constructor(
         label: string,

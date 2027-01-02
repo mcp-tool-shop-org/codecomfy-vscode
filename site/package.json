@@ -5,6 +5,7 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
+    "check": "astro check",
     "build": "astro build",
     "preview": "astro preview"
   },
@@ -15,9 +16,14 @@
     "astro": "^7.4.14",
     "tailwindcss": "^4.2.0"
   },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.8.3"
+  },
   "overrides": {
     "css-what": "^8.1.0",
     "domutils": "^4.1.2",
+    "js-yaml": "^4.3.3",
     "postcss-selector-parser": "^7.2.1",
     "semver": "^7.8.6"
   }
