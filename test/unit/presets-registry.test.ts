@@ -107,6 +107,20 @@ describe('PresetRegistry — bundled presets', () => {
         assert.ok(!videos.some(p => p.id === 'hq-image'));
     });
 
+    it('listByKind supports audio, 3d, and inference presets', () => {
+        const dir = makeTempDir();
+        writePresetFile(dir, 'audio.json', { id: 'p-audio', name: 'Audio', kind: 'audio', defaults: {} });
+        writePresetFile(dir, 'model3d.json', { id: 'p-3d', name: '3D', kind: '3d', defaults: {} });
+        writePresetFile(dir, 'inf.json', { id: 'p-inf', name: 'Inference', kind: 'inference', defaults: {} });
+
+        const custom = new PresetRegistry();
+        custom.loadFromDirectory(dir);
+
+        assert.deepStrictEqual(custom.listByKind('audio').map(p => p.id), ['p-audio']);
+        assert.deepStrictEqual(custom.listByKind('3d').map(p => p.id), ['p-3d']);
+        assert.deepStrictEqual(custom.listByKind('inference').map(p => p.id), ['p-inf']);
+    });
+
     it('returns undefined for unknown preset ID', () => {
         const preset = registry.get('nonexistent-preset');
         assert.strictEqual(preset, undefined);

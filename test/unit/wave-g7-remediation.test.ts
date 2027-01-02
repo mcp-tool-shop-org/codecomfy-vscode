@@ -590,6 +590,97 @@ describe('Wave G7 P2 remediation', () => {
             assert.strictEqual(resBadIdx.prunedRuns, 1);
             assert.strictEqual(resBadIdx.errors.length, 1);
             assert.match(resBadIdx.errors[0], /Failed to prune index/);
+
+            // Valid JSON without items array reports structured error without throwing
+            const old3 = path.join(ws, CODECOMFY_DIR, RUNS_DIR, 'r_old3');
+            fs.mkdirSync(old3, { recursive: true });
+            fs.writeFileSync(path.join(old3, 'request.json'), JSON.stringify({ created_at: oldDate.toISOString() }));
+            fs.writeFileSync(path.join(outDir, INDEX_FILENAME), '{}');
+
+            const resNoItems = await pruneRunsAsync(ws, { maxRuns: 1, maxAgeDays: 30, now });
+            assert.strictEqual(resNoItems.prunedRuns, 1);
+            assert.strictEqual(resNoItems.prunedIndexEntries, 0);
+            assert.strictEqual(resNoItems.errors.length, 1);
+            assert.match(resNoItems.errors[0], /missing items array/);
+        });
+
+        it('retries transient EBUSY on async index rename and cleans up temp file on permanent failure ([00f4d560])', async () => {
+            const ws = makeTempDir('codecomfy-async-retry-');
+            const now = new Date('2026-06-01T00:00:00Z');
+            const oldDate = new Date(now.getTime() - 90 * 86_400_000);
+            const outDir = path.join(ws, CODECOMFY_DIR, OUTPUTS_DIR);
+            fs.mkdirSync(outDir, { recursive: true });
+
+            const seedRun = (id: string, dt: Date) => {
+                const runDir = path.join(ws, CODECOMFY_DIR, RUNS_DIR, id);
+                fs.mkdirSync(runDir, { recursive: true });
+                fs.writeFileSync(path.join(runDir, 'request.json'), JSON.stringify({ run_id: id, created_at: dt.toISOString() }));
+            };
+
+            // Case 1: transient EBUSY once -> retry succeeds, no temp leftover
+            seedRun('keep_r', now);
+            seedRun('old_retry', oldDate);
+            const idx = createEmptyIndex('k');
+            idx.items.push(
+                { id: 'old_retry_0', type: 'image', path: 'o.png', created_at: oldDate.toISOString(), run_id: 'old_retry' },
+                { id: 'keep_r_0', type: 'image', path: 'k.png', created_at: now.toISOString(), run_id: 'keep_r' },
+            );
+            fs.writeFileSync(path.join(outDir, INDEX_FILENAME), JSON.stringify(idx));
+
+            const origRename = fs.promises.rename;
+            let attempts = 0;
+            fs.promises.rename = async (oldP: fs.PathLike, newP: fs.PathLike) => {
+                if (String(oldP).includes('.tmp.')) {
+                    attempts++;
+                    if (attempts === 1) {
+                        const err = new Error('EBUSY') as NodeJS.ErrnoException;
+                        err.code = 'EBUSY';
+                        throw err;
+                    }
+                }
+                return origRename(oldP, newP);
+            };
+            try {
+                const okRes = await pruneRunsAsync(ws, { maxRuns: 1, maxAgeDays: 30, now });
+                assert.strictEqual(attempts, 2);
+                assert.strictEqual(okRes.prunedRuns, 1);
+                assert.strictEqual(okRes.prunedIndexEntries, 1);
+                assert.strictEqual(okRes.errors.length, 0);
+                assert.deepStrictEqual(fs.readdirSync(outDir).filter((f) => f.includes('.tmp.')), []);
+            } finally {
+                fs.promises.rename = origRename;
+            }
+
+            // Case 2: permanent EXDEV -> no wasted retries, temp file removed, error surfaced
+            seedRun('old_perm', oldDate);
+            const idx2 = createEmptyIndex('k');
+            idx2.items.push(
+                { id: 'old_perm_0', type: 'image', path: 'p.png', created_at: oldDate.toISOString(), run_id: 'old_perm' },
+                { id: 'keep_r_0', type: 'image', path: 'k.png', created_at: now.toISOString(), run_id: 'keep_r' },
+            );
+            fs.writeFileSync(path.join(outDir, INDEX_FILENAME), JSON.stringify(idx2));
+
+            let permAttempts = 0;
+            fs.promises.rename = async (oldP: fs.PathLike, newP: fs.PathLike) => {
+                if (String(oldP).includes('.tmp.')) {
+                    permAttempts++;
+                    const err = new Error('EXDEV') as NodeJS.ErrnoException;
+                    err.code = 'EXDEV';
+                    throw err;
+                }
+                return origRename(oldP, newP);
+            };
+            try {
+                const failRes = await pruneRunsAsync(ws, { maxRuns: 1, maxAgeDays: 30, now });
+                assert.strictEqual(permAttempts, 1, 'non-transient error should not retry');
+                assert.strictEqual(failRes.prunedRuns, 1);
+                assert.strictEqual(failRes.prunedIndexEntries, 0);
+                assert.strictEqual(failRes.errors.length, 1);
+                assert.match(failRes.errors[0], /EXDEV/);
+                assert.deepStrictEqual(fs.readdirSync(outDir).filter((f) => f.includes('.tmp.')), []);
+            } finally {
+                fs.promises.rename = origRename;
+            }
         });
     });
 

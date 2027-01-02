@@ -473,7 +473,11 @@ export class JobRouter {
         if (fs.existsSync(indexPath)) {
             try {
                 const content = fs.readFileSync(indexPath, 'utf-8');
-                index = JSON.parse(content);
+                const parsed: OutputIndex = JSON.parse(content);
+                if (!parsed || !Array.isArray(parsed.items)) {
+                    throw new Error('index missing items array');
+                }
+                index = parsed;
             } catch (parseErr) {
                 const errMsg = parseErr instanceof Error ? parseErr.message : String(parseErr);
                 this.log.warn(
@@ -536,7 +540,7 @@ export class JobRouter {
             index.items.push(indexed);
         }
 
-        const tempPath = `${indexPath}.tmp.${Date.now()}`;
+        const tempPath = `${indexPath}.tmp.${process.pid}.${Date.now()}`;
         fs.writeFileSync(tempPath, JSON.stringify(index, null, 2));
         await this.atomicRenameWithRetry(tempPath, indexPath, runId, runsRelPath);
     }

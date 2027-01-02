@@ -32,6 +32,60 @@ export const MAX_RUNS = 200;
 export const MAX_AGE_DAYS = 30;
 
 const MS_PER_DAY = 86_400_000;
+const INDEX_RENAME_RETRY_DELAYS_MS = [50, 200, 500];
+
+function isTransientLockError(err: unknown): boolean {
+    const code = (err as NodeJS.ErrnoException)?.code;
+    return code === 'EACCES' || code === 'EBUSY' || code === 'EPERM';
+}
+
+function cleanupTempFileSync(tempPath: string, log: Logger): void {
+    try {
+        if (fs.existsSync(tempPath)) {
+            fs.unlinkSync(tempPath);
+        }
+    } catch (cleanupErr) {
+        if ((cleanupErr as NodeJS.ErrnoException)?.code === 'ENOENT') {
+            return;
+        }
+        const msg = cleanupErr instanceof Error ? cleanupErr.message : String(cleanupErr);
+        log.warn(`Failed to clean up temp index file ${tempPath}: ${msg}`);
+    }
+}
+
+async function cleanupTempFileAsync(tempPath: string, log: Logger): Promise<void> {
+    try {
+        await fs.promises.unlink(tempPath);
+    } catch (cleanupErr) {
+        if ((cleanupErr as NodeJS.ErrnoException)?.code === 'ENOENT') {
+            return;
+        }
+        const msg = cleanupErr instanceof Error ? cleanupErr.message : String(cleanupErr);
+        log.warn(`Failed to clean up temp index file ${tempPath}: ${msg}`);
+    }
+}
+
+async function atomicRenameIndexAsyncWithRetry(
+    tempPath: string,
+    indexPath: string,
+    log: Logger,
+): Promise<void> {
+    for (let attempt = 0; attempt <= INDEX_RENAME_RETRY_DELAYS_MS.length; attempt++) {
+        try {
+            await fs.promises.rename(tempPath, indexPath);
+            return;
+        } catch (err) {
+            if (!isTransientLockError(err) || attempt === INDEX_RENAME_RETRY_DELAYS_MS.length) {
+                await cleanupTempFileAsync(tempPath, log);
+                throw err;
+            }
+            const delayMs = INDEX_RENAME_RETRY_DELAYS_MS[attempt];
+            const msg = err instanceof Error ? err.message : String(err);
+            log.warn(`Failed to rename ${indexPath}: ${msg}. Retrying in ${delayMs}ms...`);
+            await new Promise<void>((resolve) => setTimeout(resolve, delayMs));
+        }
+    }
+}
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -298,16 +352,24 @@ function pruneIndexEntries(
     try {
         const content = fs.readFileSync(indexPath, 'utf-8');
         const index: OutputIndex = JSON.parse(content);
+        if (!index || !Array.isArray(index.items)) {
+            throw new Error('index missing items array');
+        }
 
         const before = index.items.length;
         index.items = index.items.filter((item) => !prunedRunIds.has(item.run_id));
         const removed = before - index.items.length;
 
         if (removed > 0) {
-            // Atomic write
-            const tempPath = `${indexPath}.tmp.${Date.now()}`;
-            fs.writeFileSync(tempPath, JSON.stringify(index, null, 2));
-            fs.renameSync(tempPath, indexPath);
+            // Atomic write with temp-file cleanup on write/rename failure.
+            const tempPath = `${indexPath}.tmp.${process.pid}.${Date.now()}`;
+            try {
+                fs.writeFileSync(tempPath, JSON.stringify(index, null, 2));
+                fs.renameSync(tempPath, indexPath);
+            } catch (writeErr) {
+                cleanupTempFileSync(tempPath, log);
+                throw writeErr;
+            }
             log.info(`Pruned ${removed} index entries`);
         }
 
@@ -511,13 +573,21 @@ async function pruneIndexEntriesAsync(
     try {
         const content = await fs.promises.readFile(indexPath, 'utf-8');
         const index: OutputIndex = JSON.parse(content);
+        if (!index || !Array.isArray(index.items)) {
+            throw new Error('index missing items array');
+        }
         const before = index.items.length;
         index.items = index.items.filter((item) => !prunedRunIds.has(item.run_id));
         const removed = before - index.items.length;
         if (removed > 0) {
-            const tempPath = `${indexPath}.tmp.${Date.now()}`;
-            await fs.promises.writeFile(tempPath, JSON.stringify(index, null, 2));
-            await fs.promises.rename(tempPath, indexPath);
+            const tempPath = `${indexPath}.tmp.${process.pid}.${Date.now()}`;
+            try {
+                await fs.promises.writeFile(tempPath, JSON.stringify(index, null, 2));
+            } catch (writeErr) {
+                await cleanupTempFileAsync(tempPath, log);
+                throw writeErr;
+            }
+            await atomicRenameIndexAsyncWithRetry(tempPath, indexPath, log);
             log.info(`Pruned ${removed} index entries`);
         }
         return { prunedEntries: removed };
