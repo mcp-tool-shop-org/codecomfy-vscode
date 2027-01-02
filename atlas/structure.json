@@ -1103,25 +1103,25 @@
             {
               "in": "rerunJobCommand",
               "kind": "catch",
-              "line": 550
+              "line": 560
             },
             {
               "in": "newPresetFromHQCommand",
               "kind": "catch",
-              "line": 669
+              "line": 679
             },
             {
               "in": "newPresetFromHQCommand",
               "kind": "catch",
-              "line": 680
+              "line": 690
             },
             {
               "in": "runGeneration",
               "kind": "catch",
-              "line": 1079
+              "line": 1089
             }
           ],
-          "hash": "125fe949768cd13dc3587f22af1cec47652d6b90d4b2d7c845f522f7f3f1d81f",
+          "hash": "563f5e6df2b77c797ffc8647110287a3073345988d210872fd0b2b94c86ec2c8",
           "importNames": [
             {
               "form": "import",
@@ -1211,10 +1211,10 @@
             {
               "in": "loadFromDirectory",
               "kind": "catch",
-              "line": 135
+              "line": 147
             }
           ],
-          "hash": "397e91525a86e6f1d3dcf864269a3644a9187194e466137585ac6506551f9c52",
+          "hash": "9b3fa6014b42aa0242aa556559e9b74cf6afbe3b0831499bd9af8eebaf8bda87",
           "importOrder": [
             "src/types/index.ts",
             "src/logging/logger.ts",
@@ -1292,97 +1292,147 @@
           ],
           "failurePaths": [
             {
-              "in": "listRuns",
+              "in": "cleanupTempFileSync",
               "kind": "catch",
-              "line": 129
+              "line": 47
+            },
+            {
+              "in": "cleanupTempFileAsync",
+              "kind": "catch",
+              "line": 59
+            },
+            {
+              "in": "atomicRenameIndexAsyncWithRetry",
+              "kind": "catch",
+              "line": 77
+            },
+            {
+              "in": "atomicRenameIndexAsyncWithRetry",
+              "kind": "throw",
+              "line": 80
             },
             {
               "in": "listRuns",
               "kind": "catch",
-              "line": 133
+              "line": 183
+            },
+            {
+              "in": "listRuns",
+              "kind": "catch",
+              "line": 187
             },
             {
               "in": "getRunTimestamp",
               "kind": "catch",
-              "line": 158
+              "line": 212
             },
             {
               "in": "getRunTimestamp",
               "kind": "catch",
-              "line": 165
+              "line": 219
             },
             {
               "in": "pruneSelected",
               "kind": "catch",
-              "line": 189
+              "line": 243
             },
             {
               "in": "pruneSelected",
               "kind": "catch",
-              "line": 209
+              "line": 263
             },
             {
               "in": "walk",
               "kind": "catch",
-              "line": 255
+              "line": 309
             },
             {
               "in": "walk",
               "kind": "catch",
-              "line": 270
+              "line": 324
+            },
+            {
+              "in": "pruneIndexEntries",
+              "kind": "throw",
+              "line": 356
             },
             {
               "in": "pruneIndexEntries",
               "kind": "catch",
-              "line": 315
+              "line": 369
+            },
+            {
+              "in": "pruneIndexEntries",
+              "kind": "throw",
+              "line": 371
+            },
+            {
+              "in": "pruneIndexEntries",
+              "kind": "catch",
+              "line": 377
             },
             {
               "in": "pruneRunsAsync",
               "kind": "catch",
-              "line": 341
+              "line": 403
             },
             {
               "in": "pruneRunsAsync",
               "kind": "catch",
-              "line": 366
+              "line": 428
             },
             {
               "in": "pruneRunsAsync",
               "kind": "catch",
-              "line": 383
+              "line": 445
             },
             {
               "in": "listRunsAsync",
               "kind": "catch",
-              "line": 441
+              "line": 503
             },
             {
               "in": "getRunTimestampAsync",
               "kind": "catch",
-              "line": 462
+              "line": 524
             },
             {
               "in": "getRunTimestampAsync",
               "kind": "catch",
-              "line": 467
+              "line": 529
             },
             {
               "in": "walk",
               "kind": "catch",
-              "line": 481
+              "line": 543
             },
             {
               "in": "walk",
               "kind": "catch",
-              "line": 495
+              "line": 557
+            },
+            {
+              "in": "pruneIndexEntriesAsync",
+              "kind": "throw",
+              "line": 577
             },
             {
               "in": "pruneIndexEntriesAsync",
               "kind": "catch",
-              "line": 524
+              "line": 586
+            },
+            {
+              "in": "pruneIndexEntriesAsync",
+              "kind": "throw",
+              "line": 588
+            },
+            {
+              "in": "pruneIndexEntriesAsync",
+              "kind": "catch",
+              "line": 594
             }
           ],
-          "hash": "78763dd94c3b75760238f7077f3bda649023b3fe991f5a29ccae9066dfd1e74d",
+          "hash": "c06fe90d98cfe1452ba4705a85bcd92a95cb556fd8cdc6a7ac370db650791dd4",
           "importOrder": [
             "src/types/index.ts",
             "src/logging/logger.ts"
@@ -1422,21 +1472,26 @@
             },
             {
               "in": "updateIndex",
+              "kind": "throw",
+              "line": 478
+            },
+            {
+              "in": "updateIndex",
               "kind": "catch",
-              "line": 477
+              "line": 481
             },
             {
               "in": "atomicRenameWithRetry",
               "kind": "catch",
-              "line": 561
+              "line": 565
             },
             {
               "in": "atomicRenameWithRetry",
               "kind": "catch",
-              "line": 578
+              "line": 582
             }
           ],
-          "hash": "41323c96725e320acec1256b3c03197c8d867bbb9c6b0f61ffba1ae15b109a74",
+          "hash": "1212f5d672d7d6ada839b1482f84e4062399a2ac2512ce7d68e584cb7c06b109",
           "importOrder": [
             "src/types/index.ts",
             "src/engines/ffmpeg.ts",
@@ -1458,20 +1513,20 @@
             {
               "in": "attachWatcher",
               "kind": "catch",
-              "line": 84
+              "line": 85
             },
             {
               "in": "attachWatcher",
               "kind": "catch",
-              "line": 94
+              "line": 95
             },
             {
               "in": "readRuns",
               "kind": "catch",
-              "line": 192
+              "line": 193
             }
           ],
-          "hash": "2201893e7908c970627bf83ac372ee9343c1366097be9d86a9d86dcf84ccb0e7",
+          "hash": "12140c358d2fd27ae9cb86d4a0c723465ffbf694e54171709e9cb1a7d354258a",
           "importNames": [
             {
               "form": "import",
@@ -1487,7 +1542,8 @@
             }
           ],
           "importsFiles": [
-            "src/types/index.ts"
+            "src/types/index.ts",
+            "src/validation/inputs.ts"
           ],
           "packages": [
             {
@@ -1503,10 +1559,11 @@
         },
         {
           "exports": [
+            "isSafeRunId",
             "parseSeed",
             "validatePrompt"
           ],
-          "hash": "10d4deda39fb746ad333890d05d93257fefd45b2f8f57230a7712e86e7fded62",
+          "hash": "9cd5d68a5d40ebc95aad73f3d3706cd3e44efee77d5c921176bbb12719e7d1c4",
           "path": "src/validation/inputs.ts"
         },
         {
@@ -1559,20 +1616,20 @@
       "origin": "mixed",
       "outsidePlaces": [
         {
-          "reads": 41,
+          "reads": 42,
           "where": [
             "caller"
           ],
           "writes": 18
         }
       ],
-      "outsideReads": 41,
+      "outsideReads": 42,
       "outsideWrites": 18,
       "role": "code",
       "testRunners": [
         "mocha"
       ],
-      "testedBy": 24,
+      "testedBy": 25,
       "unresolvedSites": 0
     },
     {
@@ -1917,7 +1974,7 @@
           "path": "test/unit/new-preset-command.test.ts"
         },
         {
-          "hash": "15f565fe2f5f937c16213abaa907320e7c2b801cb826765a909d27ff22003640",
+          "hash": "997e71ea5b5ff1c5c3b5773381cf5e32f1dc3c4502e519fe9aee16975aa5bd9b",
           "importNames": [
             {
               "form": "import",
@@ -1969,7 +2026,7 @@
           "path": "test/unit/profiles.test.ts"
         },
         {
-          "hash": "e5efb1bbbfa4de02b049141e171d5cf1a3052bdc5fd9132799739c87f3cd8728",
+          "hash": "fb2e659820a9462fed11178ad01b4b2b5c4af053a0257ce95a2dba9b9c9910e5",
           "importsFiles": [
             "src/pruning/pruner.ts",
             "src/types/index.ts",
@@ -2058,7 +2115,45 @@
           "path": "test/unit/validation-video.test.ts"
         },
         {
-          "hash": "ce5c20d44f31b2f4a4414079407411c45db52d42a99921697ac7c1d6888c6310",
+          "hash": "81968220a5367fdb67c47eb3f5ae3b06f63ab480f9eca8894a8f4b5de0dc4fb8",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/sinon",
+              "specifier": "sinon",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "src/presets/registry.ts",
+            "src/logging/logger.ts",
+            "src/validation/inputs.ts",
+            "src/runHistoryProvider.ts",
+            "test/helpers.ts"
+          ],
+          "importsFiles": [
+            "src/logging/logger.ts",
+            "src/presets/registry.ts",
+            "src/runHistoryProvider.ts",
+            "src/validation/inputs.ts",
+            "test/helpers.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/sinon"
+            }
+          ],
+          "path": "test/unit/wave-g21-security.test.ts"
+        },
+        {
+          "hash": "1901fc3dc974229c7a7e7050f549015d29e20add1d08f274543196ea747490ac",
           "importNames": [
             {
               "form": "import",
@@ -2435,7 +2530,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 29
+          "files": 30
         }
       ],
       "readers": [],
@@ -2526,7 +2621,7 @@
       "tests": [
         {
           "coverage": true,
-          "files": 26,
+          "files": 27,
           "job": "quality-gates",
           "runner": "mocha",
           "step": "Run tests",
@@ -3187,7 +3282,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 29
+          "files": 30
         }
       ],
       "readers": [],
@@ -3265,7 +3360,7 @@
       "stages": [],
       "tests": [
         {
-          "files": 26,
+          "files": 27,
           "job": "build",
           "runner": "mocha",
           "step": "Run tests",
@@ -3372,8 +3467,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "7df60e5fb714e6c2e5f7526280a428e31e125daa",
-    "tracked": 120
+    "commit": "3faa2c99da8f77f6403a77b81309f981196b85d9",
+    "tracked": 121
   },
   "landings": [
     {
@@ -3763,6 +3858,6 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 32,
+  "testFiles": 33,
   "unassigned": []
 }

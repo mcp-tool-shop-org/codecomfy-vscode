@@ -101,3 +101,21 @@ export function validatePrompt(raw: string | undefined): PromptResult {
 
     return { valid: true, value: trimmed };
 }
+
+// ---------------------------------------------------------------------------
+// Run ID
+// ---------------------------------------------------------------------------
+
+const SAFE_RUN_ID_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/;
+
+/**
+ * Validate that a run identifier is a single safe directory segment with no
+ * path separators, parent-directory traversal, or control characters.
+ */
+export function isSafeRunId(runId: unknown): runId is string {
+    return (
+        typeof runId === 'string' &&
+        SAFE_RUN_ID_RE.test(runId) &&
+        !runId.includes('..')
+    );
+}

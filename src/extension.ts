@@ -18,7 +18,7 @@ import {
 } from './profiles/registry';
 import { preflightPreset } from './engines/preflight';
 import { readPngWorkflow } from './profiles/metadata';
-import { parseSeed, validatePrompt } from './validation/inputs';
+import { isSafeRunId, parseSeed, validatePrompt } from './validation/inputs';
 import { validateVideoLimits } from './validation/video';
 import { createChannelLogger } from './logging/logger';
 import { RunHistoryProvider } from './runHistoryProvider';
@@ -227,7 +227,7 @@ export function activate(context: vscode.ExtensionContext) {
     try {
         const presetLogger = createChannelLogger('PresetRegistry', outputChannel);
         const workspaceFolders = vscode.workspace.workspaceFolders;
-        if (workspaceFolders && workspaceFolders.length > 0) {
+        if (vscode.workspace.isTrusted !== false && workspaceFolders && workspaceFolders.length > 0) {
             const userPresetDir = path.join(
                 workspaceFolders[0].uri.fsPath,
                 '.codecomfy',
@@ -537,7 +537,17 @@ async function rerunJobCommand(runId?: string): Promise<void> {
     if (!canStartGeneration()) return;
 
     const workspacePath = workspaceFolders[0].uri.fsPath;
-    const requestPath = path.join(workspacePath, '.codecomfy', 'runs', runId, 'request.json');
+    if (!isSafeRunId(runId)) {
+        vscode.window.showErrorMessage(`Cannot re-run "${runId}": invalid run id.`);
+        return;
+    }
+    const runsRoot = path.resolve(workspacePath, '.codecomfy', 'runs');
+    const runDir = path.resolve(runsRoot, runId);
+    if (!runDir.startsWith(runsRoot + path.sep)) {
+        vscode.window.showErrorMessage(`Cannot re-run "${runId}": invalid run path.`);
+        return;
+    }
+    const requestPath = path.join(runDir, 'request.json');
     if (!fs.existsSync(requestPath)) {
         vscode.window.showErrorMessage(`Cannot re-run ${runId}: request.json not found.`);
         return;
