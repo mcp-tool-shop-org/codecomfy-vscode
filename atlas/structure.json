@@ -13,11 +13,11 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "38ca4c9485d0fdf1acd22330f384a0e75b819000169aaebda968419e7d626872",
+          "hash": "6196691b6c990a690d981cbf8007710329a02c21896be287afee635ef4132fe3",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "220a74a072cf45098e3e33e8c7a0ba8e3fb40e2dc015f0af210f29181346b822",
+          "hash": "ccefa02cbd8fd1f7ce415b9ee9e8aabca1f8c95ac4d8f018207b554165123a0a",
           "path": ".github/workflows/pages.yml"
         },
         {
@@ -3486,7 +3486,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "dba29f7a2a72b98b62a09f0f2c757b4c7ea7c97f",
+    "commit": "4963a496f8cfb830db317f9a7a3e52e50322b252",
     "tracked": 121
   },
   "landings": [
