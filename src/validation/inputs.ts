@@ -5,6 +5,8 @@
  * callers can show an actionable message before dispatching to the engine.
  */
 
+import * as path from 'path';
+
 // ---------------------------------------------------------------------------
 // Constants
 // ---------------------------------------------------------------------------
@@ -118,4 +120,24 @@ export function isSafeRunId(runId: unknown): runId is string {
         SAFE_RUN_ID_RE.test(runId) &&
         !runId.includes('..')
     );
+}
+
+export type SafeRunRequestPathResult =
+    | { valid: true; requestPath: string }
+    | { valid: false; error: string };
+
+/**
+ * Resolve `.codecomfy/runs/<runId>/request.json` after validating `runId` as a
+ * single safe path segment and confirming canonical containment under the runs root.
+ */
+export function resolveSafeRunRequestPath(
+    workspacePath: string,
+    runId: unknown,
+): SafeRunRequestPathResult {
+    const runsRoot = path.resolve(workspacePath, '.codecomfy', 'runs');
+    const runDir = typeof runId === 'string' ? path.resolve(runsRoot, runId) : '';
+    if (!isSafeRunId(runId) || !runDir.startsWith(runsRoot + path.sep)) {
+        return { valid: false, error: `Cannot re-run "${String(runId)}": invalid run id.` };
+    }
+    return { valid: true, requestPath: path.join(runDir, 'request.json') };
 }

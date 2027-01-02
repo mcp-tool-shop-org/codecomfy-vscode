@@ -1103,25 +1103,25 @@
             {
               "in": "rerunJobCommand",
               "kind": "catch",
-              "line": 560
+              "line": 555
             },
             {
               "in": "newPresetFromHQCommand",
               "kind": "catch",
-              "line": 679
+              "line": 674
             },
             {
               "in": "newPresetFromHQCommand",
               "kind": "catch",
-              "line": 690
+              "line": 685
             },
             {
               "in": "runGeneration",
               "kind": "catch",
-              "line": 1089
+              "line": 1084
             }
           ],
-          "hash": "563f5e6df2b77c797ffc8647110287a3073345988d210872fd0b2b94c86ec2c8",
+          "hash": "0ffdd2651885c9d4e23adede839d158f56b290323835ec80a83230d9610e5820",
           "importNames": [
             {
               "form": "import",
@@ -1561,9 +1561,10 @@
           "exports": [
             "isSafeRunId",
             "parseSeed",
+            "resolveSafeRunRequestPath",
             "validatePrompt"
           ],
-          "hash": "9cd5d68a5d40ebc95aad73f3d3706cd3e44efee77d5c921176bbb12719e7d1c4",
+          "hash": "fb089e1ce4c2e44fe77b142c80b9d29da2fbcbe2f4188d4f88b2dbfeb6f61fa6",
           "path": "src/validation/inputs.ts"
         },
         {
@@ -2115,7 +2116,7 @@
           "path": "test/unit/validation-video.test.ts"
         },
         {
-          "hash": "81968220a5367fdb67c47eb3f5ae3b06f63ab480f9eca8894a8f4b5de0dc4fb8",
+          "hash": "b8d7e76473d841e08804c78141b250b827028dc2566b8630988d848936b4e938",
           "importNames": [
             {
               "form": "import",
@@ -2128,6 +2129,18 @@
               "purl": "pkg:npm/sinon",
               "specifier": "sinon",
               "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40types/vscode",
+              "specifier": "vscode",
+              "typeOnly": false
             }
           ],
           "importOrder": [
@@ -2135,9 +2148,11 @@
             "src/logging/logger.ts",
             "src/validation/inputs.ts",
             "src/runHistoryProvider.ts",
-            "test/helpers.ts"
+            "test/helpers.ts",
+            "src/extension.ts"
           ],
           "importsFiles": [
+            "src/extension.ts",
             "src/logging/logger.ts",
             "src/presets/registry.ts",
             "src/runHistoryProvider.ts",
@@ -2145,6 +2160,10 @@
             "test/helpers.ts"
           ],
           "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/%40types/vscode"
+            },
             {
               "manifest": "package.json",
               "purl": "pkg:npm/sinon"
@@ -3467,7 +3486,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "3faa2c99da8f77f6403a77b81309f981196b85d9",
+    "commit": "dba29f7a2a72b98b62a09f0f2c757b4c7ea7c97f",
     "tracked": 121
   },
   "landings": [

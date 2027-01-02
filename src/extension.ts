@@ -18,7 +18,7 @@ import {
 } from './profiles/registry';
 import { preflightPreset } from './engines/preflight';
 import { readPngWorkflow } from './profiles/metadata';
-import { isSafeRunId, parseSeed, validatePrompt } from './validation/inputs';
+import { parseSeed, resolveSafeRunRequestPath, validatePrompt } from './validation/inputs';
 import { validateVideoLimits } from './validation/video';
 import { createChannelLogger } from './logging/logger';
 import { RunHistoryProvider } from './runHistoryProvider';
@@ -537,17 +537,12 @@ async function rerunJobCommand(runId?: string): Promise<void> {
     if (!canStartGeneration()) return;
 
     const workspacePath = workspaceFolders[0].uri.fsPath;
-    if (!isSafeRunId(runId)) {
-        vscode.window.showErrorMessage(`Cannot re-run "${runId}": invalid run id.`);
+    const resolvedRequest = resolveSafeRunRequestPath(workspacePath, runId);
+    if (!resolvedRequest.valid) {
+        vscode.window.showErrorMessage(resolvedRequest.error);
         return;
     }
-    const runsRoot = path.resolve(workspacePath, '.codecomfy', 'runs');
-    const runDir = path.resolve(runsRoot, runId);
-    if (!runDir.startsWith(runsRoot + path.sep)) {
-        vscode.window.showErrorMessage(`Cannot re-run "${runId}": invalid run path.`);
-        return;
-    }
-    const requestPath = path.join(runDir, 'request.json');
+    const requestPath = resolvedRequest.requestPath;
     if (!fs.existsSync(requestPath)) {
         vscode.window.showErrorMessage(`Cannot re-run ${runId}: request.json not found.`);
         return;

@@ -1,14 +1,14 @@
 # codecomfy-vscode: how it works
 
-Mapped at 2027-01-02 from commit 3faa2c9 by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit dba29f7 by Atlas 1.28.0.
 
 ## What this is
 
 9 parts, mostly TypeScript (54 files), JavaScript (5), Astro (3) and CSS (2). Work enters through 4 doors; CI and Build and Release each reach 5 parts, and CI is followed because a pull request goes through it. It publishes to the VS Code Marketplace. It deploys a site to GitHub Pages.
 
-## What changed since 2027-01-02 (7df60e5)
+## What changed since 2027-01-02 (3faa2c9)
 
-Nothing structural changed since 2027-01-02; 1 file added and 9 changed content.
+Nothing structural changed since 2027-01-02; 3 files changed content.
 
 ## What comes in
 
@@ -46,7 +46,9 @@ CI writes nothing this map can see.
 
 ## What tends to change together
 
-No two source files changed together often enough to name.
+- **src/engines/comfyServerEngine.ts** and **src/extension.ts** changed together in 4 of 6 commits, inside the src part.
+
+Confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
 Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do.
 
