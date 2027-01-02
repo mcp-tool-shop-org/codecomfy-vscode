@@ -7,7 +7,7 @@
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": false,
+        "collapsed": true,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
@@ -23,7 +23,7 @@
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": false,
+        "collapsed": true,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
@@ -39,7 +39,7 @@
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": false,
+        "collapsed": true,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
@@ -55,7 +55,7 @@
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": false,
+        "collapsed": true,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
@@ -71,7 +71,7 @@
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": false,
+        "collapsed": true,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
@@ -87,7 +87,7 @@
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": false,
+        "collapsed": true,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
@@ -97,13 +97,13 @@
       "confidence": "low",
       "highWater": null,
       "name": "scripts",
-      "qualifyingSourceCommits": 1,
+      "qualifyingSourceCommits": 0,
       "rebaseline": null
     },
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": false,
+        "collapsed": true,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
@@ -113,13 +113,13 @@
       "confidence": "low",
       "highWater": null,
       "name": "site",
-      "qualifyingSourceCommits": 3,
+      "qualifyingSourceCommits": 0,
       "rebaseline": null
     },
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": false,
+        "collapsed": true,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": [
@@ -131,13 +131,13 @@
       "confidence": "low",
       "highWater": null,
       "name": "src",
-      "qualifyingSourceCommits": 5,
+      "qualifyingSourceCommits": 0,
       "rebaseline": null
     },
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": false,
+        "collapsed": true,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
@@ -147,7 +147,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "test",
-      "qualifyingSourceCommits": 5,
+      "qualifyingSourceCommits": 0,
       "rebaseline": null
     }
   ],
@@ -160,18 +160,18 @@
         "path": ".github/dependabot.yml"
       },
       {
-        "commits": 12,
-        "lines": 142,
+        "commits": 1,
+        "lines": 197,
         "path": ".github/workflows/ci.yml"
       },
       {
         "commits": 1,
-        "lines": 8,
+        "lines": 63,
         "path": ".github/workflows/pages.yml"
       },
       {
         "commits": 1,
-        "lines": 108,
+        "lines": 186,
         "path": ".github/workflows/publish.yml"
       },
       {
@@ -180,274 +180,504 @@
         "path": ".github/workflows/scorecard.yml"
       },
       {
-        "commits": 2,
-        "lines": 2,
+        "commits": 1,
+        "lines": 11,
         "path": ".gitignore"
       },
       {
-        "commits": 3,
-        "lines": 5,
+        "commits": 1,
+        "lines": 40,
         "path": ".vscodeignore"
       },
       {
-        "commits": 8,
-        "lines": 435,
+        "commits": 1,
+        "lines": 512,
         "path": "CHANGELOG.md"
       },
       {
-        "commits": 2,
-        "lines": 84,
+        "commits": 1,
+        "lines": 103,
         "path": "CLAUDE.md"
       },
       {
         "commits": 1,
-        "lines": 8,
+        "lines": 115,
         "path": "CONTRIBUTING.md"
       },
       {
-        "commits": 3,
-        "lines": 402,
+        "commits": 1,
+        "lines": 21,
+        "path": "LICENSE"
+      },
+      {
+        "commits": 1,
+        "lines": 250,
         "path": "README.es.md"
       },
       {
-        "commits": 3,
-        "lines": 244,
+        "commits": 1,
+        "lines": 255,
         "path": "README.fr.md"
       },
       {
-        "commits": 3,
-        "lines": 411,
+        "commits": 1,
+        "lines": 247,
         "path": "README.hi.md"
       },
       {
-        "commits": 3,
-        "lines": 241,
+        "commits": 1,
+        "lines": 253,
         "path": "README.it.md"
       },
       {
-        "commits": 3,
-        "lines": 376,
+        "commits": 1,
+        "lines": 246,
         "path": "README.ja.md"
       },
       {
-        "commits": 10,
-        "lines": 192,
+        "commits": 1,
+        "lines": 297,
         "path": "README.md"
       },
       {
-        "commits": 3,
-        "lines": 233,
+        "commits": 1,
+        "lines": 253,
         "path": "README.pt-BR.md"
       },
       {
-        "commits": 3,
-        "lines": 255,
+        "commits": 1,
+        "lines": 247,
         "path": "README.zh.md"
       },
       {
-        "commits": 2,
-        "lines": 11,
+        "commits": 1,
+        "lines": 37,
+        "path": "SCORECARD.md"
+      },
+      {
+        "commits": 1,
+        "lines": 84,
         "path": "SECURITY.md"
       },
       {
-        "commits": 10,
-        "lines": 399,
-        "path": "atlas/README.md"
-      },
-      {
-        "commits": 2,
-        "lines": 76,
-        "path": "atlas/boundaries.yaml"
-      },
-      {
-        "commits": 10,
-        "lines": 1493,
-        "path": "atlas/page.json"
-      },
-      {
-        "commits": 10,
-        "lines": 3729,
-        "path": "atlas/statistics.json"
-      },
-      {
-        "commits": 10,
-        "lines": 7865,
-        "path": "atlas/structure.json"
-      },
-      {
-        "commits": 4,
-        "lines": 322,
-        "path": "docs/comfy-agent-thread.md"
-      },
-      {
-        "commits": 12,
-        "lines": 2585,
-        "path": "package-lock.json"
-      },
-      {
-        "commits": 12,
-        "lines": 109,
-        "path": "package.json"
-      },
-      {
-        "commits": 2,
-        "lines": 132,
-        "path": "schemas/codecomfy-preset.schema.json"
-      },
-      {
-        "commits": 2,
-        "lines": 468,
-        "path": "scripts/sync-kb.mjs"
+        "commits": 1,
+        "lines": 93,
+        "path": "SHIP_GATE.md"
       },
       {
         "commits": 1,
-        "lines": 2,
-        "path": "site/astro.config.mjs"
-      },
-      {
-        "commits": 6,
-        "lines": 9714,
-        "path": "site/package-lock.json"
-      },
-      {
-        "commits": 3,
-        "lines": 18,
-        "path": "site/package.json"
+        "lines": 26,
+        "path": "assets/SCREENSHOTS.md"
       },
       {
         "commits": 1,
-        "lines": 2,
-        "path": "site/src/content/docs/handbook/configuration.md"
+        "lines": 0,
+        "path": "assets/icon.png"
       },
       {
         "commits": 1,
-        "lines": 47,
-        "path": "site/src/content/docs/handbook/index.md"
+        "lines": 44,
+        "path": "assets/icon.svg"
       },
       {
         "commits": 1,
-        "lines": 2,
-        "path": "site/src/content/docs/handbook/presets.md"
-      },
-      {
-        "commits": 3,
-        "lines": 202,
-        "path": "site/src/content/docs/handbook/profiles.md"
-      },
-      {
-        "commits": 1,
-        "lines": 2,
-        "path": "site/src/content/docs/handbook/reference.md"
-      },
-      {
-        "commits": 1,
-        "lines": 2,
-        "path": "site/src/content/docs/handbook/run-history.md"
-      },
-      {
-        "commits": 1,
-        "lines": 2,
-        "path": "site/src/content/docs/handbook/usage.md"
-      },
-      {
-        "commits": 3,
-        "lines": 49,
-        "path": "site/src/site-config.ts"
-      },
-      {
-        "commits": 1,
-        "lines": 7,
-        "path": "site/src/styles/starlight-custom.css"
-      },
-      {
-        "commits": 1,
-        "lines": 16,
-        "path": "src/config.ts"
-      },
-      {
-        "commits": 3,
-        "lines": 783,
-        "path": "src/engines/comfyEvents.ts"
-      },
-      {
-        "commits": 7,
-        "lines": 1892,
-        "path": "src/engines/comfyServerEngine.ts"
-      },
-      {
-        "commits": 3,
-        "lines": 163,
-        "path": "src/engines/comfyValidation.ts"
-      },
-      {
-        "commits": 3,
-        "lines": 383,
-        "path": "src/engines/preflight.ts"
-      },
-      {
-        "commits": 3,
-        "lines": 368,
-        "path": "src/engines/retrieval.ts"
-      },
-      {
-        "commits": 5,
-        "lines": 1068,
-        "path": "src/engines/workflowInjection.ts"
-      },
-      {
-        "commits": 5,
-        "lines": 823,
-        "path": "src/extension.ts"
-      },
-      {
-        "commits": 2,
-        "lines": 142,
-        "path": "src/kb/nodes.json"
-      },
-      {
-        "commits": 2,
-        "lines": 7656,
-        "path": "src/kb/presets.json"
-      },
-      {
-        "commits": 2,
-        "lines": 276,
-        "path": "src/presets/hq-video.json"
-      },
-      {
-        "commits": 2,
-        "lines": 394,
-        "path": "src/profiles/metadata.ts"
-      },
-      {
-        "commits": 3,
-        "lines": 585,
-        "path": "src/profiles/registry.ts"
-      },
-      {
-        "commits": 4,
-        "lines": 116,
-        "path": "src/router/jobRouter.ts"
-      },
-      {
-        "commits": 7,
-        "lines": 182,
-        "path": "src/types/index.ts"
+        "lines": 0,
+        "path": "assets/logo.png"
       },
       {
         "commits": 1,
         "lines": 9,
+        "path": "assets/screenshot-command-palette.svg"
+      },
+      {
+        "commits": 1,
+        "lines": 8,
+        "path": "assets/screenshot-output.svg"
+      },
+      {
+        "commits": 1,
+        "lines": 6,
+        "path": "assets/screenshot-statusbar.svg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "assets/screenshot-treeview.png"
+      },
+      {
+        "commits": 1,
+        "lines": 98,
+        "path": "atlas/README.md"
+      },
+      {
+        "commits": 1,
+        "lines": 38,
+        "path": "atlas/boundaries.yaml"
+      },
+      {
+        "commits": 1,
+        "lines": 438,
+        "path": "atlas/page.json"
+      },
+      {
+        "commits": 1,
+        "lines": 619,
+        "path": "atlas/statistics.json"
+      },
+      {
+        "commits": 1,
+        "lines": 4600,
+        "path": "atlas/structure.json"
+      },
+      {
+        "commits": 1,
+        "lines": 161,
+        "path": "docs/comfy-agent-thread.md"
+      },
+      {
+        "commits": 1,
+        "lines": 21,
+        "path": "docs/index.md"
+      },
+      {
+        "commits": 1,
+        "lines": 77,
+        "path": "docs/integration-testing.md"
+      },
+      {
+        "commits": 1,
+        "lines": 40,
+        "path": "eslint.config.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 4113,
+        "path": "package-lock.json"
+      },
+      {
+        "commits": 1,
+        "lines": 232,
+        "path": "package.json"
+      },
+      {
+        "commits": 1,
+        "lines": 103,
+        "path": "schemas/codecomfy-preset.schema.json"
+      },
+      {
+        "commits": 1,
+        "lines": 234,
+        "path": "scripts/sync-kb.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 31,
+        "path": "site/astro.config.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 7557,
+        "path": "site/package-lock.json"
+      },
+      {
+        "commits": 1,
+        "lines": 30,
+        "path": "site/package.json"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "site/src/assets/screenshot-treeview.png"
+      },
+      {
+        "commits": 1,
+        "lines": 17,
+        "path": "site/src/components/MarkdownContent.astro"
+      },
+      {
+        "commits": 1,
+        "lines": 32,
+        "path": "site/src/components/Search.astro"
+      },
+      {
+        "commits": 1,
+        "lines": 7,
+        "path": "site/src/content.config.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 143,
+        "path": "site/src/content/docs/handbook/beginners.md"
+      },
+      {
+        "commits": 1,
+        "lines": 154,
+        "path": "site/src/content/docs/handbook/configuration.md"
+      },
+      {
+        "commits": 1,
+        "lines": 102,
+        "path": "site/src/content/docs/handbook/getting-started.md"
+      },
+      {
+        "commits": 1,
+        "lines": 66,
+        "path": "site/src/content/docs/handbook/index.md"
+      },
+      {
+        "commits": 1,
+        "lines": 138,
+        "path": "site/src/content/docs/handbook/presets.md"
+      },
+      {
+        "commits": 1,
+        "lines": 184,
+        "path": "site/src/content/docs/handbook/profiles.md"
+      },
+      {
+        "commits": 1,
+        "lines": 127,
+        "path": "site/src/content/docs/handbook/reference.md"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "site/src/content/docs/handbook/run-history.md"
+      },
+      {
+        "commits": 1,
+        "lines": 136,
+        "path": "site/src/content/docs/handbook/usage.md"
+      },
+      {
+        "commits": 1,
+        "lines": 3,
+        "path": "site/src/env.d.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 34,
+        "path": "site/src/pages/index.astro"
+      },
+      {
+        "commits": 1,
+        "lines": 70,
+        "path": "site/src/site-config.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 3,
+        "path": "site/src/styles/global.css"
+      },
+      {
+        "commits": 1,
+        "lines": 12,
+        "path": "site/src/styles/starlight-custom.css"
+      },
+      {
+        "commits": 1,
+        "lines": 11,
+        "path": "site/tailwind.config.js"
+      },
+      {
+        "commits": 1,
+        "lines": 5,
+        "path": "site/tsconfig.json"
+      },
+      {
+        "commits": 1,
+        "lines": 76,
+        "path": "src/config.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 394,
+        "path": "src/engines/comfyEvents.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 1602,
+        "path": "src/engines/comfyServerEngine.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 391,
+        "path": "src/engines/comfyValidation.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 492,
+        "path": "src/engines/ffmpeg.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 201,
+        "path": "src/engines/preflight.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 184,
+        "path": "src/engines/retrieval.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 533,
+        "path": "src/engines/workflowInjection.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 1132,
+        "path": "src/extension.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 71,
+        "path": "src/kb/nodes.json"
+      },
+      {
+        "commits": 1,
+        "lines": 3828,
+        "path": "src/kb/presets.json"
+      },
+      {
+        "commits": 1,
+        "lines": 96,
+        "path": "src/logging/logger.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 94,
+        "path": "src/polling/backoff.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 76,
+        "path": "src/presets/hq-image.json"
+      },
+      {
+        "commits": 1,
+        "lines": 135,
+        "path": "src/presets/hq-video.json"
+      },
+      {
+        "commits": 1,
+        "lines": 155,
+        "path": "src/presets/registry.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 197,
+        "path": "src/profiles/metadata.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 293,
+        "path": "src/profiles/registry.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 544,
+        "path": "src/pruning/pruner.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 602,
+        "path": "src/router/jobRouter.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 250,
+        "path": "src/runHistoryProvider.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 308,
+        "path": "src/types/index.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 103,
+        "path": "src/validation/inputs.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 126,
+        "path": "src/validation/paths.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 60,
+        "path": "src/validation/url.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 88,
+        "path": "src/validation/video.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 143,
+        "path": "test/fixtures/comfy/README.md"
+      },
+      {
+        "commits": 1,
+        "lines": 4,
+        "path": "test/fixtures/comfy/hq-image/index.json"
+      },
+      {
+        "commits": 1,
+        "lines": 577,
+        "path": "test/helpers.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 21,
+        "path": "test/register-vscode-stub.js"
+      },
+      {
+        "commits": 1,
+        "lines": 415,
         "path": "test/stubs/vscode.ts"
       },
       {
-        "commits": 2,
-        "lines": 718,
+        "commits": 1,
+        "lines": 196,
+        "path": "test/unit/backoff.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 359,
         "path": "test/unit/comfy-events.test.ts"
       },
       {
-        "commits": 2,
-        "lines": 117,
+        "commits": 1,
+        "lines": 1348,
+        "path": "test/unit/comfy-server-engine.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 248,
+        "path": "test/unit/comfy-validation.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 136,
+        "path": "test/unit/config.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 85,
+        "path": "test/unit/error-categorization.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 399,
         "path": "test/unit/extension.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 716,
+        "path": "test/unit/ffmpeg-utils.test.ts"
       },
       {
         "commits": 1,
@@ -455,29 +685,99 @@
         "path": "test/unit/fuzz.property.test.ts"
       },
       {
-        "commits": 2,
-        "lines": 22,
+        "commits": 1,
+        "lines": 284,
+        "path": "test/unit/helpers.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 643,
         "path": "test/unit/job-router.test.ts"
       },
       {
         "commits": 1,
-        "lines": 1,
+        "lines": 104,
+        "path": "test/unit/logger.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 284,
         "path": "test/unit/new-preset-command.test.ts"
       },
       {
-        "commits": 2,
-        "lines": 698,
+        "commits": 1,
+        "lines": 349,
+        "path": "test/unit/presets-registry.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 349,
         "path": "test/unit/profiles.test.ts"
       },
       {
         "commits": 1,
-        "lines": 4,
+        "lines": 341,
+        "path": "test/unit/pruner.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 311,
+        "path": "test/unit/sanitize-comfy-filename.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 16,
+        "path": "test/unit/smoke.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 286,
         "path": "test/unit/tree.test.ts"
       },
       {
-        "commits": 2,
-        "lines": 718,
+        "commits": 1,
+        "lines": 187,
+        "path": "test/unit/types.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 169,
+        "path": "test/unit/validation-inputs.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 241,
+        "path": "test/unit/validation-paths.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 168,
+        "path": "test/unit/validation-url.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 158,
+        "path": "test/unit/validation-video.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 730,
+        "path": "test/unit/wave-g7-remediation.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 359,
         "path": "test/unit/workflow-injection.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 19,
+        "path": "tsconfig.json"
+      },
+      {
+        "commits": 1,
+        "lines": 22,
+        "path": "tsconfig.test.json"
       }
     ]
   },
@@ -485,9 +785,9 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2027-01-02T05:51:00.561Z",
+  "generatedAt": "2027-01-02T08:30:16.455Z",
   "generatedFrom": {
-    "commit": "400cf11f02d6cca7769246e48f9cbb3142c2c17f"
+    "commit": "7df60e5fb714e6c2e5f7526280a428e31e125daa"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -497,85 +797,7 @@
     "namesLeftOut": {},
     "namesLeftOutOmitted": 0
   },
-  "pairs": [
-    {
-      "a": ".github/workflows/ci.yml",
-      "b": "atlas/README.md",
-      "either": 10,
-      "shared": 6,
-      "strength": 0.6
-    },
-    {
-      "a": ".github/workflows/ci.yml",
-      "b": "atlas/page.json",
-      "either": 10,
-      "shared": 6,
-      "strength": 0.6
-    },
-    {
-      "a": ".github/workflows/ci.yml",
-      "b": "atlas/statistics.json",
-      "either": 10,
-      "shared": 6,
-      "strength": 0.6
-    },
-    {
-      "a": ".github/workflows/ci.yml",
-      "b": "atlas/structure.json",
-      "either": 10,
-      "shared": 6,
-      "strength": 0.6
-    },
-    {
-      "a": "CHANGELOG.md",
-      "b": "package.json",
-      "either": 9,
-      "shared": 5,
-      "strength": 0.555556
-    },
-    {
-      "a": "atlas/README.md",
-      "b": "atlas/page.json",
-      "either": 7,
-      "shared": 7,
-      "strength": 1
-    },
-    {
-      "a": "atlas/README.md",
-      "b": "atlas/statistics.json",
-      "either": 7,
-      "shared": 7,
-      "strength": 1
-    },
-    {
-      "a": "atlas/README.md",
-      "b": "atlas/structure.json",
-      "either": 7,
-      "shared": 7,
-      "strength": 1
-    },
-    {
-      "a": "atlas/page.json",
-      "b": "atlas/statistics.json",
-      "either": 7,
-      "shared": 7,
-      "strength": 1
-    },
-    {
-      "a": "atlas/page.json",
-      "b": "atlas/structure.json",
-      "either": 7,
-      "shared": 7,
-      "strength": 1
-    },
-    {
-      "a": "atlas/statistics.json",
-      "b": "atlas/structure.json",
-      "either": 7,
-      "shared": 7,
-      "strength": 1
-    }
-  ],
+  "pairs": [],
   "parameters": {
     "appliedChangesetLimit": 31.25,
     "changeset": 50,
@@ -586,16 +808,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-12-30T00:21:17-05:00",
+    "headDate": "2027-01-02T00:56:28-05:00",
     "inScopeFiles": 125,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 27,
+    "qualifyingCommits": 0,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-07-03T05:21:17.000Z",
+    "since": "2026-07-06T05:56:28.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

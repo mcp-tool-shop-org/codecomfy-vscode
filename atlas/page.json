@@ -11,20 +11,20 @@
     {
       "doors": 3,
       "importedBy": [],
+      "importedByTests": [],
+      "kind": "part",
+      "name": "site",
+      "partLabel": "the site"
+    },
+    {
+      "doors": 2,
+      "importedBy": [],
       "importedByTests": [
         "test"
       ],
       "kind": "part",
       "name": "src",
       "partLabel": "src"
-    },
-    {
-      "doors": 3,
-      "importedBy": [],
-      "importedByTests": [],
-      "kind": "part",
-      "name": "site",
-      "partLabel": "the site"
     },
     {
       "doors": 2,
@@ -75,64 +75,31 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 4,
+      "added": 0,
       "assigned": 0,
-      "changed": 27,
+      "changed": 5,
       "moved": 0,
-      "parts": 5,
+      "parts": 3,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "door",
-        "sentence": "CI's push trigger now also names `site/**` and no longer names `site/astro.config.mjs`, `site/package-lock.json` and `site/package.json`.",
+        "sentence": "codecomfy-vscode (package.json) is no longer a package.",
         "subjects": [
-          ".github/workflows/ci.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "CI now also runs site/astro.config.mjs and site/src/.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          "site/astro.config.mjs",
-          "site/src/"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": ".github/workflows/ci.yml is now read by .github/workflows/ci.yml.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          ".github/workflows/ci.yml"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": ".github/workflows/pages.yml is now read by .github/workflows/ci.yml.",
-        "subjects": [
-          ".github/workflows/pages.yml",
-          ".github/workflows/ci.yml"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "CLAUDE.md is now read by test/unit/wave-g7-remediation.test.ts.",
-        "subjects": [
-          "CLAUDE.md",
-          "test/unit/wave-g7-remediation.test.ts"
+          "package.json"
         ]
       },
       {
         "kind": "counts",
-        "sentence": "4 files added and 27 changed content, across 5 parts.",
+        "sentence": "5 files changed content, across 3 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "a4b91dcddd0444f64fb59bca0252990b39861ef1",
-      "generatedAt": "2026-12-08T08:54:51.078Z"
+      "commit": "400cf11f02d6cca7769246e48f9cbb3142c2c17f",
+      "generatedAt": "2027-01-02T05:51:00.561Z"
     },
     "unchanged": false
   },
@@ -141,9 +108,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "400cf11f02d6cca7769246e48f9cbb3142c2c17f",
-  "defaultBranch": "main",
-  "derived": "9 parts, mostly TypeScript (53 files), JavaScript (5), Astro (3) and CSS (2). Work enters through 5 doors; CI and Build and Release each reach 5 parts, and CI is followed because a pull request goes through it. It publishes to the VS Code Marketplace. It deploys a site to GitHub Pages. People install the codecomfy-vscode extension.",
+  "commit": "7df60e5fb714e6c2e5f7526280a428e31e125daa",
+  "defaultBranch": "stitch/wave-x-codecomfy-vscode",
+  "derived": "9 parts, mostly TypeScript (53 files), JavaScript (5), Astro (3) and CSS (2). Work enters through 4 doors; CI and Build and Release each reach 5 parts, and CI is followed because a pull request goes through it. It publishes to the VS Code Marketplace. It deploys a site to GitHub Pages.",
   "doors": [
     {
       "builds": [
@@ -320,34 +287,6 @@
         "on a schedule (`29 10 * * 0`), Sunday at 10:29 UTC",
         "or by hand"
       ]
-    },
-    {
-      "checks": [],
-      "checksCount": 0,
-      "checksMore": 0,
-      "extension": true,
-      "file": "package.json",
-      "id": "package.json#codecomfy-vscode",
-      "kind": "package",
-      "landings": [],
-      "name": "codecomfy-vscode",
-      "publishedTo": "the VS Code Marketplace",
-      "pushes": false,
-      "reach": [
-        {
-          "boundary": "src",
-          "depth": 0,
-          "files": 26
-        }
-      ],
-      "runs": [
-        "src/extension.ts"
-      ],
-      "runsCount": 1,
-      "runsMore": 0,
-      "sends": [],
-      "stages": [],
-      "triggers": []
     }
   ],
   "duplicates": [],
@@ -375,7 +314,7 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-02T05:51:00.561Z",
+  "generatedAt": "2027-01-02T08:30:16.455Z",
   "limits": [
     "1 import could not be resolved: `test/helpers.ts` imports a path built at run time.",
     "2 writes and 6 reads use paths built at run time and are not named here.",
@@ -399,21 +338,9 @@
   "readers": [],
   "repo": "mcp-tool-shop-org/codecomfy-vscode",
   "sequences": [],
-  "startBeside": [
-    {
-      "files": [
-        "src/logging/logger.ts"
-      ],
-      "from": "src/extension.ts"
-    }
-  ],
   "startDoor": ".github/workflows/ci.yml",
-  "startHere": [
-    ".github/workflows/ci.yml",
-    "src/extension.ts",
-    "src/presets/registry.ts",
-    "src/types/index.ts"
-  ],
+  "startHere": [],
+  "startNote": "CI runs no code this map can follow; it only checks code, so there is no path of files to read in order.",
   "summary": null,
   "summaryFrom": null,
   "testFiles": 32,

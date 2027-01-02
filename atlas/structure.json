@@ -13,7 +13,7 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "ac92b808dac3d37ebe799cbacc31215241dcc699e0265fa3cab6d7959aaecc78",
+          "hash": "38ca4c9485d0fdf1acd22330f384a0e75b819000169aaebda968419e7d626872",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -136,7 +136,7 @@
           "path": ".gitignore"
         },
         {
-          "hash": "905aea7162afb330ec9f69877b360d01451b0c7529baafd4893c68fe4eebfe8b",
+          "hash": "b2a03de4109d16d0aed4fc848191ceff93003465b7190b564187bddc08280042",
           "path": ".vscodeignore"
         },
         {
@@ -228,7 +228,7 @@
           "path": "package-lock.json"
         },
         {
-          "hash": "387460c910597745325aaf3dba5aa94b90bff33ae6ba5cec389ea590f9dbeb7f",
+          "hash": "e7abf397e243cc41dcecdc61ed89db7ff32c7aab8c4bcd1403a674de892210b2",
           "path": "package.json"
         },
         {
@@ -692,14 +692,10 @@
       "dynamicSpawns": 4,
       "dynamicSpawnsInTests": 0,
       "dynamicWrites": 2,
-      "entryPoints": [
-        "src/extension.ts"
-      ],
+      "entryPoints": [],
       "externals": 0,
       "files": [
         {
-          "entry": "getConfig",
-          "entryRule": 4,
           "exports": [
             "getConfig"
           ],
@@ -729,46 +725,7 @@
               "purl": "pkg:npm/%40types/vscode"
             }
           ],
-          "path": "src/config.ts",
-          "sequences": [
-            {
-              "calls": [
-                {
-                  "line": 32,
-                  "name": "validateExecutablePath",
-                  "target": {
-                    "file": "src/validation/paths.ts"
-                  }
-                },
-                {
-                  "line": 47,
-                  "name": "validateComfyUrl",
-                  "target": {
-                    "file": "src/validation/url.ts"
-                  }
-                },
-                {
-                  "line": 47,
-                  "name": "comfyuiUrl",
-                  "passed": true,
-                  "target": {
-                    "file": "src/types/index.ts"
-                  }
-                },
-                {
-                  "line": 64,
-                  "name": "validateExecutablePath",
-                  "target": {
-                    "file": "src/validation/paths.ts"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "getConfig"
-            }
-          ]
+          "path": "src/config.ts"
         },
         {
           "exports": [
@@ -1081,8 +1038,6 @@
           "path": "src/engines/ffmpeg.ts"
         },
         {
-          "entry": "preflightPreset",
-          "entryRule": 4,
           "exports": [
             "preflightPreset"
           ],
@@ -1090,34 +1045,7 @@
           "importsFiles": [
             "src/profiles/registry.ts"
           ],
-          "path": "src/engines/preflight.ts",
-          "sequences": [
-            {
-              "calls": [
-                {
-                  "line": 101,
-                  "name": "hasClass",
-                  "target": null
-                },
-                {
-                  "line": 110,
-                  "name": "packInfo",
-                  "target": {
-                    "file": "src/profiles/registry.ts"
-                  }
-                },
-                {
-                  "line": 133,
-                  "name": "listModels",
-                  "target": null
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "preflightPreset"
-            }
-          ]
+          "path": "src/engines/preflight.ts"
         },
         {
           "exports": [
@@ -1151,8 +1079,6 @@
           "path": "src/engines/workflowInjection.ts"
         },
         {
-          "entry": "activate",
-          "entryRule": 3,
           "exports": [
             "activate",
             "deactivate",
@@ -1210,6 +1136,20 @@
               "typeOnly": false
             }
           ],
+          "importOrder": [
+            "src/config.ts",
+            "src/router/jobRouter.ts",
+            "src/engines/comfyServerEngine.ts",
+            "src/presets/registry.ts",
+            "src/types/index.ts",
+            "src/profiles/registry.ts",
+            "src/engines/preflight.ts",
+            "src/profiles/metadata.ts",
+            "src/validation/inputs.ts",
+            "src/validation/video.ts",
+            "src/logging/logger.ts",
+            "src/runHistoryProvider.ts"
+          ],
           "importsFiles": [
             "src/config.ts",
             "src/engines/comfyServerEngine.ts",
@@ -1230,599 +1170,7 @@
               "purl": "pkg:npm/%40types/vscode"
             }
           ],
-          "path": "src/extension.ts",
-          "sequences": [
-            {
-              "calls": [
-                {
-                  "line": 61,
-                  "name": "getPresetRegistry",
-                  "target": {
-                    "file": "src/presets/registry.ts"
-                  }
-                },
-                {
-                  "line": 63,
-                  "name": "findKbPreset",
-                  "target": {
-                    "file": "src/profiles/registry.ts"
-                  }
-                },
-                {
-                  "branch": "kb",
-                  "line": 64,
-                  "name": "toEnginePreset",
-                  "target": {
-                    "file": "src/profiles/registry.ts"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "resolvePresetById"
-            },
-            {
-              "calls": [
-                {
-                  "line": 140,
-                  "name": "isAvailable",
-                  "target": null
-                }
-              ],
-              "exported": false,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "ensureComfyReachable"
-            },
-            {
-              "calls": [
-                {
-                  "line": 228,
-                  "name": "createChannelLogger",
-                  "target": {
-                    "file": "src/logging/logger.ts"
-                  }
-                },
-                {
-                  "line": 236,
-                  "name": "getPresetRegistry",
-                  "target": {
-                    "file": "src/presets/registry.ts"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "activate"
-            },
-            {
-              "calls": [
-                {
-                  "line": 1109,
-                  "name": "getConfig",
-                  "target": {
-                    "file": "src/config.ts"
-                  },
-                  "via": "findNextGalleryExecutable"
-                }
-              ],
-              "exported": false,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "openGalleryCommand"
-            },
-            {
-              "calls": [
-                {
-                  "line": 349,
-                  "name": "getConfig",
-                  "target": {
-                    "file": "src/config.ts"
-                  },
-                  "via": "customWorkflowCommand"
-                },
-                {
-                  "line": 351,
-                  "name": "getPresetRegistry",
-                  "target": {
-                    "file": "src/presets/registry.ts"
-                  },
-                  "via": "customWorkflowCommand"
-                },
-                {
-                  "line": 140,
-                  "name": "isAvailable",
-                  "target": null,
-                  "via": "ensureComfyReachable"
-                },
-                {
-                  "line": 457,
-                  "name": "validatePrompt",
-                  "target": {
-                    "file": "src/validation/inputs.ts"
-                  },
-                  "via": "promptGenerationInputs"
-                },
-                {
-                  "line": 463,
-                  "name": "getConfig",
-                  "target": {
-                    "file": "src/config.ts"
-                  },
-                  "via": "promptGenerationInputs"
-                },
-                {
-                  "line": 478,
-                  "name": "parseSeed",
-                  "target": {
-                    "file": "src/validation/inputs.ts"
-                  },
-                  "via": "promptGenerationInputs"
-                },
-                {
-                  "line": 496,
-                  "name": "validateVideoLimits",
-                  "target": {
-                    "file": "src/validation/video.ts"
-                  },
-                  "via": "promptGenerationInputs"
-                },
-                {
-                  "line": 405,
-                  "name": "createChannelLogger",
-                  "target": {
-                    "file": "src/logging/logger.ts"
-                  },
-                  "via": "customWorkflowCommand"
-                },
-                {
-                  "line": 1030,
-                  "name": "run",
-                  "target": null,
-                  "via": "runGeneration"
-                }
-              ],
-              "exported": false,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "generateImageHQCommand"
-            },
-            {
-              "calls": [
-                {
-                  "line": 349,
-                  "name": "getConfig",
-                  "target": {
-                    "file": "src/config.ts"
-                  },
-                  "via": "customWorkflowCommand"
-                },
-                {
-                  "line": 351,
-                  "name": "getPresetRegistry",
-                  "target": {
-                    "file": "src/presets/registry.ts"
-                  },
-                  "via": "customWorkflowCommand"
-                },
-                {
-                  "line": 140,
-                  "name": "isAvailable",
-                  "target": null,
-                  "via": "ensureComfyReachable"
-                },
-                {
-                  "line": 457,
-                  "name": "validatePrompt",
-                  "target": {
-                    "file": "src/validation/inputs.ts"
-                  },
-                  "via": "promptGenerationInputs"
-                },
-                {
-                  "line": 463,
-                  "name": "getConfig",
-                  "target": {
-                    "file": "src/config.ts"
-                  },
-                  "via": "promptGenerationInputs"
-                },
-                {
-                  "line": 478,
-                  "name": "parseSeed",
-                  "target": {
-                    "file": "src/validation/inputs.ts"
-                  },
-                  "via": "promptGenerationInputs"
-                },
-                {
-                  "line": 496,
-                  "name": "validateVideoLimits",
-                  "target": {
-                    "file": "src/validation/video.ts"
-                  },
-                  "via": "promptGenerationInputs"
-                },
-                {
-                  "line": 405,
-                  "name": "createChannelLogger",
-                  "target": {
-                    "file": "src/logging/logger.ts"
-                  },
-                  "via": "customWorkflowCommand"
-                },
-                {
-                  "line": 1030,
-                  "name": "run",
-                  "target": null,
-                  "via": "runGeneration"
-                }
-              ],
-              "exported": false,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "generateVideoHQCommand"
-            },
-            {
-              "calls": [
-                {
-                  "line": 349,
-                  "name": "getConfig",
-                  "target": {
-                    "file": "src/config.ts"
-                  }
-                },
-                {
-                  "line": 351,
-                  "name": "getPresetRegistry",
-                  "target": {
-                    "file": "src/presets/registry.ts"
-                  }
-                },
-                {
-                  "line": 140,
-                  "name": "isAvailable",
-                  "target": null,
-                  "via": "ensureComfyReachable"
-                },
-                {
-                  "line": 457,
-                  "name": "validatePrompt",
-                  "target": {
-                    "file": "src/validation/inputs.ts"
-                  },
-                  "via": "promptGenerationInputs"
-                },
-                {
-                  "line": 463,
-                  "name": "getConfig",
-                  "target": {
-                    "file": "src/config.ts"
-                  },
-                  "via": "promptGenerationInputs"
-                },
-                {
-                  "line": 478,
-                  "name": "parseSeed",
-                  "target": {
-                    "file": "src/validation/inputs.ts"
-                  },
-                  "via": "promptGenerationInputs"
-                },
-                {
-                  "line": 496,
-                  "name": "validateVideoLimits",
-                  "target": {
-                    "file": "src/validation/video.ts"
-                  },
-                  "via": "promptGenerationInputs"
-                },
-                {
-                  "line": 405,
-                  "name": "createChannelLogger",
-                  "target": {
-                    "file": "src/logging/logger.ts"
-                  }
-                },
-                {
-                  "line": 1030,
-                  "name": "run",
-                  "target": null,
-                  "via": "runGeneration"
-                }
-              ],
-              "exported": false,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "customWorkflowCommand"
-            },
-            {
-              "calls": [
-                {
-                  "line": 457,
-                  "name": "validatePrompt",
-                  "target": {
-                    "file": "src/validation/inputs.ts"
-                  }
-                },
-                {
-                  "line": 463,
-                  "name": "getConfig",
-                  "target": {
-                    "file": "src/config.ts"
-                  }
-                },
-                {
-                  "line": 478,
-                  "name": "parseSeed",
-                  "target": {
-                    "file": "src/validation/inputs.ts"
-                  }
-                },
-                {
-                  "line": 496,
-                  "name": "validateVideoLimits",
-                  "target": {
-                    "file": "src/validation/video.ts"
-                  }
-                }
-              ],
-              "exported": false,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "promptGenerationInputs"
-            },
-            {
-              "calls": [
-                {
-                  "line": 61,
-                  "name": "getPresetRegistry",
-                  "target": {
-                    "file": "src/presets/registry.ts"
-                  },
-                  "via": "resolvePresetById"
-                },
-                {
-                  "line": 63,
-                  "name": "findKbPreset",
-                  "target": {
-                    "file": "src/profiles/registry.ts"
-                  },
-                  "via": "resolvePresetById"
-                },
-                {
-                  "branch": "kb",
-                  "line": 64,
-                  "name": "toEnginePreset",
-                  "target": {
-                    "file": "src/profiles/registry.ts"
-                  },
-                  "via": "resolvePresetById"
-                },
-                {
-                  "line": 565,
-                  "name": "getConfig",
-                  "target": {
-                    "file": "src/config.ts"
-                  }
-                },
-                {
-                  "line": 140,
-                  "name": "isAvailable",
-                  "target": null,
-                  "via": "ensureComfyReachable"
-                },
-                {
-                  "line": 577,
-                  "name": "createChannelLogger",
-                  "target": {
-                    "file": "src/logging/logger.ts"
-                  }
-                },
-                {
-                  "line": 1030,
-                  "name": "run",
-                  "target": null,
-                  "via": "runGeneration"
-                }
-              ],
-              "exported": false,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "rerunJobCommand"
-            },
-            {
-              "calls": [
-                {
-                  "line": 640,
-                  "name": "getPresetRegistry",
-                  "target": {
-                    "file": "src/presets/registry.ts"
-                  }
-                },
-                {
-                  "line": 678,
-                  "name": "createChannelLogger",
-                  "target": {
-                    "file": "src/logging/logger.ts"
-                  }
-                },
-                {
-                  "line": 679,
-                  "name": "getPresetRegistry",
-                  "target": {
-                    "file": "src/presets/registry.ts"
-                  }
-                }
-              ],
-              "exported": false,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "newPresetFromHQCommand"
-            },
-            {
-              "calls": [
-                {
-                  "line": 707,
-                  "name": "getConfig",
-                  "target": {
-                    "file": "src/config.ts"
-                  }
-                },
-                {
-                  "line": 708,
-                  "name": "createChannelLogger",
-                  "target": {
-                    "file": "src/logging/logger.ts"
-                  }
-                },
-                {
-                  "line": 712,
-                  "name": "map",
-                  "target": {
-                    "file": "src/profiles/registry.ts"
-                  }
-                },
-                {
-                  "branch": "profileId === 'metadata'",
-                  "line": 864,
-                  "name": "readPngWorkflow",
-                  "target": {
-                    "file": "src/profiles/metadata.ts"
-                  },
-                  "via": "readPngWorkflowCommand"
-                },
-                {
-                  "line": 729,
-                  "name": "kbPresetsForProfile",
-                  "target": {
-                    "file": "src/profiles/registry.ts"
-                  }
-                },
-                {
-                  "line": 140,
-                  "name": "isAvailable",
-                  "target": null,
-                  "via": "ensureComfyReachable"
-                },
-                {
-                  "line": 767,
-                  "name": "preflightPreset",
-                  "target": {
-                    "file": "src/engines/preflight.ts"
-                  }
-                },
-                {
-                  "line": 787,
-                  "name": "requiredInputs",
-                  "target": {
-                    "file": "src/profiles/registry.ts"
-                  }
-                },
-                {
-                  "line": 802,
-                  "name": "uploadFile",
-                  "receiver": "ComfyServerEngine",
-                  "target": {
-                    "file": "src/engines/comfyServerEngine.ts"
-                  }
-                },
-                {
-                  "line": 836,
-                  "name": "toEnginePreset",
-                  "target": {
-                    "file": "src/profiles/registry.ts"
-                  }
-                },
-                {
-                  "line": 1030,
-                  "name": "run",
-                  "target": null,
-                  "via": "runGeneration"
-                }
-              ],
-              "exported": false,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "runProfileCommand"
-            },
-            {
-              "calls": [
-                {
-                  "line": 864,
-                  "name": "readPngWorkflow",
-                  "target": {
-                    "file": "src/profiles/metadata.ts"
-                  }
-                }
-              ],
-              "exported": false,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "readPngWorkflowCommand"
-            },
-            {
-              "calls": [
-                {
-                  "line": 891,
-                  "name": "getConfig",
-                  "target": {
-                    "file": "src/config.ts"
-                  }
-                },
-                {
-                  "line": 894,
-                  "name": "getQueueDepth",
-                  "receiver": "ComfyServerEngine",
-                  "target": {
-                    "file": "src/engines/comfyServerEngine.ts"
-                  }
-                },
-                {
-                  "line": 919,
-                  "name": "clearQueue",
-                  "receiver": "ComfyServerEngine",
-                  "target": {
-                    "file": "src/engines/comfyServerEngine.ts"
-                  }
-                }
-              ],
-              "exported": false,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "clearQueueCommand"
-            },
-            {
-              "calls": [
-                {
-                  "line": 1030,
-                  "name": "run",
-                  "target": null
-                }
-              ],
-              "exported": false,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "runGeneration"
-            },
-            {
-              "calls": [
-                {
-                  "line": 1109,
-                  "name": "getConfig",
-                  "target": {
-                    "file": "src/config.ts"
-                  }
-                }
-              ],
-              "exported": false,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "findNextGalleryExecutable"
-            }
-          ]
+          "path": "src/extension.ts"
         },
         {
           "hash": "c9c08c126faa05dd0bf9c16dcb210958151c8b5a4cbe470d158faba6500c9456",
@@ -1882,8 +1230,6 @@
           "path": "src/presets/registry.ts"
         },
         {
-          "entry": "readPngTextChunks",
-          "entryRule": 4,
           "exports": [
             "extractApiGraph",
             "readPngTextChunks",
@@ -1912,141 +1258,7 @@
             }
           ],
           "hash": "dcf5f9933e808e143fc09c767ed60a94b718d681c4629d4c55a53f0436849797",
-          "path": "src/profiles/metadata.ts",
-          "sequences": [
-            {
-              "calls": [
-                {
-                  "line": 86,
-                  "name": "subarray",
-                  "target": null,
-                  "via": "parseTextChunk"
-                },
-                {
-                  "branch": "type === 'tEXt'",
-                  "line": 90,
-                  "name": "subarray",
-                  "target": null,
-                  "via": "parseTextChunk"
-                },
-                {
-                  "branch": "type === 'zTXt'",
-                  "line": 95,
-                  "name": "subarray",
-                  "target": null,
-                  "via": "parseTextChunk"
-                },
-                {
-                  "line": 109,
-                  "name": "subarray",
-                  "target": null,
-                  "via": "parseTextChunk"
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "readPngTextChunks"
-            },
-            {
-              "calls": [
-                {
-                  "line": 86,
-                  "name": "subarray",
-                  "target": null
-                },
-                {
-                  "branch": "type === 'tEXt'",
-                  "line": 90,
-                  "name": "subarray",
-                  "target": null
-                },
-                {
-                  "branch": "type === 'zTXt'",
-                  "line": 95,
-                  "name": "subarray",
-                  "target": null
-                },
-                {
-                  "line": 109,
-                  "name": "subarray",
-                  "target": null
-                }
-              ],
-              "exported": false,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "parseTextChunk"
-            },
-            {
-              "calls": [
-                {
-                  "line": 86,
-                  "name": "subarray",
-                  "target": null,
-                  "via": "parseTextChunk"
-                },
-                {
-                  "branch": "type === 'tEXt'",
-                  "line": 90,
-                  "name": "subarray",
-                  "target": null,
-                  "via": "parseTextChunk"
-                },
-                {
-                  "branch": "type === 'zTXt'",
-                  "line": 95,
-                  "name": "subarray",
-                  "target": null,
-                  "via": "parseTextChunk"
-                },
-                {
-                  "line": 109,
-                  "name": "subarray",
-                  "target": null,
-                  "via": "parseTextChunk"
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "readPngWorkflow"
-            },
-            {
-              "calls": [
-                {
-                  "line": 86,
-                  "name": "subarray",
-                  "target": null,
-                  "via": "parseTextChunk"
-                },
-                {
-                  "branch": "type === 'tEXt'",
-                  "line": 90,
-                  "name": "subarray",
-                  "target": null,
-                  "via": "parseTextChunk"
-                },
-                {
-                  "branch": "type === 'zTXt'",
-                  "line": 95,
-                  "name": "subarray",
-                  "target": null,
-                  "via": "parseTextChunk"
-                },
-                {
-                  "line": 109,
-                  "name": "subarray",
-                  "target": null,
-                  "via": "parseTextChunk"
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "extractApiGraph"
-            }
-          ]
+          "path": "src/profiles/metadata.ts"
         },
         {
           "exports": [
@@ -2626,11 +1838,11 @@
           "path": "test/unit/helpers.test.ts"
         },
         {
-          "hash": "bc82cc3bd534857195d719f69a4e760972f6f94c8ebfa3164c65225cf4f299ae",
+          "hash": "d1fde1125c603cb8757275b0670ee85e1d4062ab77e4a905e20a82b7753ff645",
           "importNames": [
             {
               "form": "import",
-              "line": 21,
+              "line": 22,
               "names": [
                 {
                   "name": "*"
@@ -2643,12 +1855,14 @@
           ],
           "importOrder": [
             "src/router/jobRouter.ts",
+            "src/engines/comfyServerEngine.ts",
+            "src/engines/comfyEvents.ts",
             "src/logging/logger.ts",
             "src/types/index.ts",
-            "test/helpers.ts",
-            "src/engines/comfyServerEngine.ts"
+            "test/helpers.ts"
           ],
           "importsFiles": [
+            "src/engines/comfyEvents.ts",
             "src/engines/comfyServerEngine.ts",
             "src/logging/logger.ts",
             "src/router/jobRouter.ts",
@@ -2844,7 +2058,7 @@
           "path": "test/unit/validation-video.test.ts"
         },
         {
-          "hash": "a7f353c55f60de019435426ad0f9d5bc874778638d8c0d2792db7e0204f756c9",
+          "hash": "ce5c20d44f31b2f4a4414079407411c45db52d42a99921697ac7c1d6888c6310",
           "importNames": [
             {
               "form": "import",
@@ -4146,53 +3360,6 @@
         "ossf/scorecard-action"
       ],
       "usesWorkflowToken": false
-    },
-    {
-      "checksCount": 0,
-      "commands": [],
-      "elsewhere": [],
-      "entry": "src/extension.ts",
-      "extension": true,
-      "file": "package.json",
-      "kind": "package",
-      "landings": [],
-      "mentions": [],
-      "name": "codecomfy-vscode",
-      "permissions": [],
-      "publishedTo": [
-        "vscode-marketplace"
-      ],
-      "pushes": false,
-      "reach": [
-        {
-          "boundary": "src",
-          "depth": 0,
-          "files": 26
-        }
-      ],
-      "readers": [],
-      "runs": [
-        {
-          "path": "src/extension.ts",
-          "runKind": "executes"
-        }
-      ],
-      "runsCount": 1,
-      "secrets": [],
-      "sends": {
-        "deploysPages": false,
-        "dispatchesTo": [],
-        "opensIssues": false,
-        "opensIssuesOnFailure": false,
-        "opensPullRequests": false,
-        "publishes": false,
-        "publishesTo": [],
-        "releases": false
-      },
-      "stages": [],
-      "triggers": [],
-      "uses": [],
-      "usesWorkflowToken": false
     }
   ],
   "edges": [
@@ -4205,7 +3372,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "400cf11f02d6cca7769246e48f9cbb3142c2c17f",
+    "commit": "7df60e5fb714e6c2e5f7526280a428e31e125daa",
     "tracked": 120
   },
   "landings": [
@@ -4365,6 +3532,7 @@
     {
       "name": "codecomfy-vscode",
       "path": "package.json",
+      "private": true,
       "role": "root",
       "roleFrom": "the root manifest",
       "version": "1.4.2"

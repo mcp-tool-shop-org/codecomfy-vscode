@@ -11,8 +11,10 @@ tsconfig.test.json
 **/.eslintrc.json
 eslint.config.mjs
 **/*.ts
-!dist/**
+!dist/**/*.js
 !dist/**/*.json
+dist/**/*.d.ts
+dist/**/*.map
 node_modules/**
 .github/**
 assets/SCREENSHOTS.md
