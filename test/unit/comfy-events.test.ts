@@ -244,14 +244,15 @@ describe('cancel ordering', () => {
         fetchStub.restore();
     });
 
-    it('clears the queue BEFORE interrupting', async () => {
+    it('deletes only the active prompt from /queue BEFORE interrupting', async () => {
         const engine = new ComfyServerEngine('http://127.0.0.1:8188');
-        // Pretend a prompt is in flight so the interrupt leg runs.
+        // Pretend a prompt is in flight so the delete + interrupt legs run.
         (engine as unknown as { currentPromptId: string }).currentPromptId = PROMPT;
 
         await engine.cancel();
 
-        const urls = fetchStub.getCalls().map((c) => String(c.args[0]));
+        const calls = fetchStub.getCalls();
+        const urls = calls.map((c) => String(c.args[0]));
         const queueAt = urls.findIndex((u) => u.endsWith('/queue'));
         const interruptAt = urls.findIndex((u) => u.endsWith('/interrupt'));
 
@@ -259,9 +260,12 @@ describe('cancel ordering', () => {
         assert.ok(interruptAt >= 0, '/interrupt should be called');
         assert.ok(
             queueAt < interruptAt,
-            'the queue must be cleared first — otherwise the server promotes the ' +
-            'next pending job into the gap and a queue-clear can no longer reach it',
+            'the active prompt must be deleted from the pending queue before interrupting',
         );
+        const queueBody = JSON.parse(String((calls[queueAt].args[1] as RequestInit).body));
+        assert.deepStrictEqual(queueBody, { delete: [PROMPT] });
+        const interruptBody = JSON.parse(String((calls[interruptAt].args[1] as RequestInit).body));
+        assert.deepStrictEqual(interruptBody, { prompt_id: PROMPT });
     });
 
     it('sends {clear:true} to /queue', async () => {
@@ -275,11 +279,11 @@ describe('cancel ordering', () => {
         assert.deepStrictEqual(JSON.parse(String(init.body)), { clear: true });
     });
 
-    it('still clears the queue when no prompt is in flight', async () => {
+    it('does not wipe a shared queue or interrupt when no prompt is in flight', async () => {
         const engine = new ComfyServerEngine('http://127.0.0.1:8188');
         await engine.cancel();
         const urls = fetchStub.getCalls().map((c) => String(c.args[0]));
-        assert.ok(urls.some((u) => u.endsWith('/queue')));
+        assert.ok(!urls.some((u) => u.endsWith('/queue')), 'must not clear unrelated queued jobs');
         assert.ok(
             !urls.some((u) => u.endsWith('/interrupt')),
             'nothing running means nothing to interrupt',

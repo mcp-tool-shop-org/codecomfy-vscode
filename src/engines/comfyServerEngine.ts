@@ -548,6 +548,15 @@ export class ComfyServerEngine implements IGenerationEngine {
 
             this.currentPromptId = promptResponse.prompt_id;
 
+            // If cancel() fired while submitPrompt() was in flight and the
+            // server still accepted the prompt, remove/interrupt ONLY this
+            // prompt immediately so no orphaned GPU job is left running.
+            if (this.canceled) {
+                await this.deleteFromQueue(promptResponse.prompt_id);
+                await this.interruptPrompt(promptResponse.prompt_id);
+                return finish({ success: false, artifacts: [], error: 'Generation canceled.' });
+            }
+
             // Video generation can take much longer
             const timeoutMs = request.kind === 'video' ? 600000 : 300000;
             const pollStart = Date.now();
@@ -672,45 +681,76 @@ export class ComfyServerEngine implements IGenerationEngine {
     }
 
     /**
-     * Stop the current run — and stop the NEXT one from starting.
+     * Stop ONLY the current run without disturbing other jobs on a shared
+     * ComfyUI server.
      *
-     * `POST /interrupt` aborts only the job that is running; the server then
-     * immediately starts the next pending item. Through 1.3.0 CodeComfy called
-     * `/interrupt` alone, so a user who had queued work from the ComfyUI web
-     * UI would hit Cancel and watch the next job start.
+     * ORDER IS LOAD-BEARING:
+     *   1. Delete `submitted` from pending queue (`POST /queue` `{ delete: [id] }`)
+     *      so if it has not started yet it will never be promoted to running,
+     *      while leaving all other users' queued prompts untouched.
+     *   2. Interrupt `submitted` (`POST /interrupt` `{ prompt_id }`) in case it
+     *      is already executing.
      *
-     * ORDER IS LOAD-BEARING. The queue is cleared FIRST: clearing after the
-     * interrupt leaves a window in which the server has already promoted the
-     * next pending item to running, where a queue-clear can no longer touch it
-     * (`wipe_queue` / `delete_queue_item` affect pending entries only —
-     * server.py:982-994).
+     * When no prompt has been submitted yet (`submitted === null`), aborting
+     * `cancelController` cancels any in-flight `/prompt` HTTP request and
+     * `generate()` cleans up if the server had already accepted it.
      *
-     * Both calls are best-effort: cancel must never throw, because the caller
-     * is already tearing the run down.
+     * Both calls are best-effort: cancel must never throw.
      */
     async cancel(): Promise<void> {
         this.canceled = true;
         this.cancelController?.abort();
         const submitted = this.currentPromptId;
         this.activeEvents?.interrupt();
+
+        if (!submitted) {
+            return;
+        }
+
+        // 1. Remove ONLY our prompt from pending queue so it cannot start.
+        await this.deleteFromQueue(submitted);
+
+        // 2. Abort ONLY our prompt if it is already running.
+        await this.interruptPrompt(submitted);
+    }
+
+    /**
+     * Remove one specific pending prompt from the ComfyUI queue without
+     * wiping unrelated pending jobs on a shared server.
+     */
+    async deleteFromQueue(promptId: string): Promise<boolean> {
+        try {
+            const response = await fetch(`${this.serverUrl}/queue`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ delete: [promptId] }),
+                signal: AbortSignal.timeout(5000),
+            });
+            return response.ok;
+        } catch {
+            return false;
+        }
+    }
+
+    /**
+     * Request interruption of a specific prompt (best-effort).
+     */
+    private async interruptPrompt(promptId: string): Promise<boolean> {
         const cancelLog = this.logger.child('cancel');
-
-        // 1. Stop anything else from starting.
-        await this.clearQueue();
-
-        // 2. Abort what is running now.
-        if (submitted) {
-            try {
-                await fetch(`${this.serverUrl}/interrupt`, {
-                    method: 'POST',
-                    signal: AbortSignal.timeout(5000),
-                });
-            } catch (err) {
-                cancelLog.warn(
-                    'Interrupt request failed — the running job may continue on the server.',
-                    err instanceof Error ? err.message : String(err),
-                );
-            }
+        try {
+            const response = await fetch(`${this.serverUrl}/interrupt`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ prompt_id: promptId }),
+                signal: AbortSignal.timeout(5000),
+            });
+            return response.ok;
+        } catch (err) {
+            cancelLog.warn(
+                'Interrupt request failed — the running job may continue on the server.',
+                err instanceof Error ? err.message : String(err),
+            );
+            return false;
         }
     }
 
@@ -852,11 +892,15 @@ export class ComfyServerEngine implements IGenerationEngine {
             const requestBody = clientId
                 ? { ...workflow, client_id: clientId }
                 : workflow;
+            const timeoutSignal = AbortSignal.timeout(10000);
+            const signal = this.cancelController
+                ? AbortSignal.any([timeoutSignal, this.cancelController.signal])
+                : timeoutSignal;
             const response = await fetch(`${this.serverUrl}/prompt`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(requestBody),
-                signal: AbortSignal.timeout(10000),
+                signal,
             });
 
             if (!response.ok) {

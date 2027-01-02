@@ -75,24 +75,24 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 1,
       "assigned": 0,
-      "changed": 2,
+      "changed": 8,
       "moved": 0,
-      "parts": 1,
+      "parts": 3,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2027-01-02; 2 files changed content.",
+        "sentence": "Nothing structural changed since 2027-01-02; 1 file added and 8 changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "dba29f7a2a72b98b62a09f0f2c757b4c7ea7c97f",
-      "generatedAt": "2027-01-02T12:51:38.979Z"
+      "commit": "4963a496f8cfb830db317f9a7a3e52e50322b252",
+      "generatedAt": "2027-01-02T14:12:59.914Z"
     },
     "unchanged": true
   },
@@ -118,9 +118,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "4963a496f8cfb830db317f9a7a3e52e50322b252",
+  "commit": "7cfdf928b67b7c3321a2fbe83a726d18c348d0cd",
   "defaultBranch": "main",
-  "derived": "9 parts, mostly TypeScript (54 files), JavaScript (5), Astro (3) and CSS (2). Work enters through 4 doors; CI and Build and Release each reach 5 parts, and CI is followed because a pull request goes through it. It publishes to the VS Code Marketplace. It deploys a site to GitHub Pages.",
+  "derived": "9 parts, mostly TypeScript (55 files), JavaScript (5), Astro (3) and CSS (2). Work enters through 4 doors; CI and Build and Release each reach 5 parts, and CI is followed because a pull request goes through it. It publishes to the VS Code Marketplace. It deploys a site to GitHub Pages.",
   "doors": [
     {
       "builds": [
@@ -163,7 +163,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 30
+          "files": 31
         }
       ],
       "runs": [
@@ -173,7 +173,7 @@
         "test/unit/"
       ],
       "runsCount": 4,
-      "runsMore": 27,
+      "runsMore": 28,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -225,7 +225,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 30
+          "files": 31
         }
       ],
       "runs": [
@@ -324,11 +324,11 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-02T14:12:59.914Z",
+  "generatedAt": "2027-01-02T16:02:22.819Z",
   "limits": [
     "1 import could not be resolved: `test/helpers.ts` imports a path built at run time.",
     "2 writes and 6 reads use paths built at run time and are not named here.",
-    "18 writes and 46 reads go to a path their caller passes, not to this repository.",
+    "20 writes and 50 reads go to a path their caller passes, not to this repository.",
     "4 commands are built at run time and not followed.",
     "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
   ],
@@ -353,10 +353,10 @@
   "startNote": "CI runs no code this map can follow; it only checks code, so there is no path of files to read in order.",
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 33,
+  "testFiles": 34,
   "testedBy": {
     "scripts": 0,
-    "src": 25
+    "src": 26
   },
   "testedCodeParts": 2,
   "unnamedWrites": 2,

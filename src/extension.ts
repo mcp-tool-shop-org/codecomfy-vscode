@@ -3,7 +3,7 @@ import * as path from 'path';
 import * as fs from 'fs';
 import { spawn } from 'child_process';
 import { getConfig } from './config';
-import { JobRouter } from './router/jobRouter';
+import { JobRouter, recoverStaleRuns } from './router/jobRouter';
 import { ComfyServerEngine } from './engines/comfyServerEngine';
 import { getPresetRegistry } from './presets/registry';
 import { GenerationKind, JobRequestInput, JobRun, Preset, ProgressDetail } from './types';
@@ -234,6 +234,8 @@ export function activate(context: vscode.ExtensionContext) {
                 'presets',
             );
             getPresetRegistry().loadFromDirectory(userPresetDir, presetLogger);
+            const recoveryLogger = createChannelLogger('Recovery', outputChannel);
+            recoverStaleRuns(workspaceFolders[0].uri.fsPath, recoveryLogger);
         }
     } catch {
         // Activation must never fail because of user presets. Silent catch
@@ -1127,6 +1129,14 @@ function findNextGalleryExecutable(): string | undefined {
 }
 
 export function deactivate() {
+    // Cancel any active generation so reloading or closing the editor does not
+    // leave orphaned GPU jobs running on ComfyUI.
+    if (currentRouter) {
+        const routerToCancel = currentRouter;
+        currentRouter = null;
+        generationActive = false;
+        void routerToCancel.cancel();
+    }
     // Clear any pending idle timer before disposal so it can't fire
     // against a disposed statusBarItem after deactivate() returns.
     if (idleTimer !== undefined) {
