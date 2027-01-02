@@ -76,8 +76,8 @@ jobs:
           set -euo pipefail
           FILES="$(npx --no-install vsce ls --no-dependencies)"
           echo "$FILES"
-          if echo "$FILES" | grep -Eq '^(src/|test/|site/|atlas/|docs/|scripts/|coverage/|README\.[^m]|CLAUDE\.md|SCORECARD\.md|SHIP_GATE\.md|SECURITY\.md)'; then
-            echo "::error::VSIX package leaks excluded source or repository metadata files"
+          if echo "$FILES" | grep -Eq '(^(src/|test/|site/|atlas/|docs/|scripts/|coverage/|README\.[^m]|CLAUDE\.md|SCORECARD\.md|SHIP_GATE\.md|SECURITY\.md)|\.d\.ts$|\.map$)'; then
+            echo "::error::VSIX package leaks excluded source, declaration, sourcemap, or repository metadata files"
             exit 1
           fi
           npx --no-install vsce package --no-dependencies --out /tmp/codecomfy-verify.vsix

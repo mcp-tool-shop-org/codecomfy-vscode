@@ -1,5 +1,6 @@
 {
   "name": "codecomfy-vscode",
+  "private": true,
   "displayName": "CodeComfy — ComfyUI Generation",
   "description": "Drive ComfyUI from VS Code — image, video, audio, 3D, and image understanding. 27 verified workflows, with missing nodes and models named before anything runs.",
   "version": "1.4.2",

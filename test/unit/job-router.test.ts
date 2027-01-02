@@ -18,12 +18,22 @@ import * as assert from 'node:assert/strict';
 import * as crypto from 'crypto';
 import * as fs from 'fs';
 import * as path from 'path';
+import { Readable } from 'stream';
 import * as sinon from 'sinon';
 import { JobRouter } from '../../src/router/jobRouter';
+import { ComfyServerEngine } from '../../src/engines/comfyServerEngine';
+import { ComfyEventStream } from '../../src/engines/comfyEvents';
 import { Logger, createNullLogger } from '../../src/logging/logger';
 import { INDEX_SCHEMA_VERSION } from '../../src/types';
 import type { IGenerationEngine, Preset } from '../../src/types';
-import { makeTempDir, registerCleanup, cleanupTempPaths, playbackFetch } from '../helpers';
+import {
+    makeTempDir,
+    registerCleanup,
+    cleanupTempPaths,
+    stubFetch,
+    fakeResponse,
+    patchModule,
+} from '../helpers';
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -481,66 +491,96 @@ describe('JobRouter', () => {
         });
 
         // ───────────────────────────────────────────────────────────────
-        // FT-5 fixture-backed integration (F-904558-030 + F-904559-040)
+        // Full-stack router + ComfyServerEngine integration (offline HTTP)
         //
-        // These tests exercise the FULL pipeline:
-        //   submitPrompt → poll history → collect artifacts → update index
-        // using `playbackFetch()` from a recorded ComfyUI transcript.
-        //
-        // Gated `.skip` until Mike records the `hq-image` fixture locally
-        // (see test/fixtures/comfy/README.md). The scaffolding below is
-        // production-ready — flipping `.skip` → `.only`/enable once the
-        // fixture lands is sufficient to turn the tests on.
-        //
-        // This is where "engine.generate() actually calls fetch()" becomes
-        // observable; the Sinon-stub tests above cover the router's state
-        // machine but not the HTTP contract the engine assumes.
+        // Exercises the real JobRouter -> ComfyServerEngine pipeline:
+        //   /system_stats -> POST /prompt -> GET /history/<id> -> GET /view
+        //   -> write artifacts.json -> atomic index update -> status.json
+        // using stubFetch + Readable.toWeb() with zero network/WebSocket I/O.
         // ───────────────────────────────────────────────────────────────
 
-        describe('run() integration (fixture-backed)', () => {
-            // Intentionally SKIPPED. Remove `.skip` once
-            // `test/fixtures/comfy/hq-image/index.json` has a populated
-            // `sequence` array (Mike records this against his ComfyUI).
-            it.skip('end-to-end image generation transitions run to "succeeded"', async () => {
+        describe('run() integration (offline HTTP contract)', () => {
+            const hqImagePreset = JSON.parse(
+                fs.readFileSync(
+                    path.join(__dirname, '..', '..', '..', 'src', 'presets', 'hq-image.json'),
+                    'utf-8',
+                ),
+            ) as Preset;
+
+            const fakePngBytes = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+
+            function stubComfyHttpSuccess(promptId: string, filename: string) {
+                return stubFetch(async (url, init) => {
+                    const urlStr = String(url);
+                    const method = (init?.method ?? 'GET').toUpperCase();
+                    if (method === 'GET' && urlStr.endsWith('/system_stats')) {
+                        return fakeResponse({ jsonValue: { system: { os: 'test' }, devices: [] } });
+                    }
+                    if (method === 'POST' && urlStr.endsWith('/prompt')) {
+                        return fakeResponse({
+                            jsonValue: { prompt_id: promptId, number: 1, node_errors: {} },
+                        });
+                    }
+                    if (method === 'GET' && urlStr.endsWith(`/history/${promptId}`)) {
+                        return fakeResponse({
+                            jsonValue: {
+                                [promptId]: {
+                                    status: { status_str: 'success', completed: true },
+                                    outputs: {
+                                        '9': {
+                                            images: [{ filename, subfolder: '', type: 'output' }],
+                                        },
+                                    },
+                                },
+                            },
+                        });
+                    }
+                    if (method === 'GET' && urlStr.includes('/view?')) {
+                        return fakeResponse({
+                            status: 200,
+                            body: Readable.toWeb(Readable.from([fakePngBytes])),
+                            headers: { 'content-type': 'image/png' },
+                        });
+                    }
+                    return fakeResponse({ status: 404, text: `Unexpected request: ${method} ${urlStr}` });
+                });
+            }
+
+            it('end-to-end image generation transitions run to "succeeded"', async () => {
                 const ws = makeTempDir('codecomfy-jr-int-');
                 registerCleanup(ws);
 
-                const fixtureDir = path.join(__dirname, '..', '..', '..', 'test', 'fixtures', 'comfy', 'hq-image');
-                const stub = playbackFetch(fixtureDir);
+                const origConnect = ComfyEventStream.prototype.connect;
+                ComfyEventStream.prototype.connect = async () => false;
+                const stub = stubComfyHttpSuccess('prompt-e2e-1', 'codecomfy_00001_.png');
                 try {
-                    // Real engine; fetch replayed from fixture.
-                    const { ComfyServerEngine } = require('../../src/engines/comfyServerEngine');
-                    const engine = new ComfyServerEngine('http://localhost:8188');
-
+                    const engine = new ComfyServerEngine('http://127.0.0.1:9921');
                     const router = new JobRouter(ws, engine, { logger: createNullLogger('test') });
-
-                    const preset: Preset = {
-                        id: 'hq-image',
-                        name: 'HQ Image',
-                        kind: 'image',
-                        defaults: { width: 1024, height: 1024, steps: 25, cfg_scale: 7 },
-                        workflow: {
-                            // Populated from the real bundled preset at fixture record time.
-                        },
-                    };
 
                     const result = await router.run(
                         {
                             kind: 'image',
                             preset_id: 'hq-image',
-                            inputs: { prompt: 'fixture-driven test' },
+                            inputs: { prompt: 'offline integration test' },
                         },
-                        preset,
+                        hqImagePreset,
                     );
 
-                    assert.strictEqual(result.success, true);
-                    assert.ok(result.artifacts.length > 0, 'at least one artifact should land on disk');
+                    assert.strictEqual(result.success, true, `expected success, got: ${result.error}`);
+                    assert.strictEqual(result.artifacts.length, 1, 'one image artifact should land on disk');
 
-                    // All fixture entries must be consumed — catches drift in
-                    // the engine's HTTP sequence vs. the recorded protocol.
-                    assert.strictEqual(stub.remaining().length, 0, 'all fixture entries consumed');
+                    const artifactFullPath = path.join(ws, result.artifacts[0].path);
+                    assert.ok(fs.existsSync(artifactFullPath), 'artifact file should exist on disk');
+                    assert.deepStrictEqual(fs.readFileSync(artifactFullPath), fakePngBytes);
 
-                    // Run dir exists with status.json/request.json.
+                    // Verify HTTP contract call sequence.
+                    assert.strictEqual(stub.calls.length, 4);
+                    assert.ok(stub.calls[0].url.endsWith('/system_stats'));
+                    assert.ok(stub.calls[1].url.endsWith('/prompt'));
+                    assert.ok(stub.calls[2].url.endsWith('/history/prompt-e2e-1'));
+                    assert.ok(stub.calls[3].url.includes('/view?'));
+
+                    // Run dir exists with status.json, request.json, and artifacts.json.
                     const runsDir = path.join(ws, '.codecomfy', 'runs');
                     const runDirs = fs.readdirSync(runsDir);
                     assert.strictEqual(runDirs.length, 1);
@@ -548,31 +588,130 @@ describe('JobRouter', () => {
                         fs.readFileSync(path.join(runsDir, runDirs[0], 'status.json'), 'utf-8'),
                     );
                     assert.strictEqual(status.status, 'succeeded');
+                    assert.ok(fs.existsSync(path.join(runsDir, runDirs[0], 'request.json')));
+                    assert.ok(fs.existsSync(path.join(runsDir, runDirs[0], 'artifacts.json')));
 
-                    // Output index updated.
+                    // Output index updated with prompt provenance.
                     const indexPath = path.join(ws, '.codecomfy', 'outputs', 'index.json');
                     assert.ok(fs.existsSync(indexPath), 'output index should exist');
                     const index = JSON.parse(fs.readFileSync(indexPath, 'utf-8'));
-                    assert.ok(Array.isArray(index.items) && index.items.length > 0);
+                    assert.strictEqual(index.items.length, 1);
+                    assert.strictEqual(index.items[0].provenance.prompt, 'offline integration test');
+                    assert.strictEqual(index.items[0].provenance.preset_id, 'hq-image');
                 } finally {
                     stub.restore();
+                    ComfyEventStream.prototype.connect = origConnect;
                 }
             });
 
-            // Gated on the same fixture. Verifies that artifact collection
-            // + indexing + retention flow all thread correctly end-to-end.
-            it.skip('collected artifacts are atomically appended to the output index', async () => {
-                // Implementation shape matches the test above; the distinct
-                // assertion is that `outputs/index.json` is written via an
-                // atomic temp-rename. A partial write during a crash should
-                // not leave an unreadable index.
+            it('collected artifacts are atomically appended to the output index', async () => {
+                const ws = makeTempDir('codecomfy-jr-idx-');
+                registerCleanup(ws);
+
+                const origConnect = ComfyEventStream.prototype.connect;
+                ComfyEventStream.prototype.connect = async () => false;
+
+                const indexRenames: Array<{ from: string; to: string }> = [];
+                const origRename = fs.renameSync;
+                const renamePatch = patchModule<typeof import('fs')>(
+                    'fs',
+                    'renameSync',
+                    ((oldP: fs.PathLike, newP: fs.PathLike) => {
+                        const from = String(oldP);
+                        const to = String(newP);
+                        if (to.endsWith('index.json')) {
+                            indexRenames.push({ from, to });
+                        }
+                        return origRename(oldP, newP);
+                    }) as typeof fs.renameSync,
+                );
+
+                let stub = stubComfyHttpSuccess('prompt-idx-1', 'first_00001_.png');
+                try {
+                    const engine = new ComfyServerEngine('http://127.0.0.1:9922');
+                    const router = new JobRouter(ws, engine, { logger: createNullLogger('test') });
+
+                    const res1 = await router.run(
+                        { kind: 'image', preset_id: 'hq-image', inputs: { prompt: 'first prompt' } },
+                        hqImagePreset,
+                    );
+                    assert.strictEqual(res1.success, true, `run 1 failed: ${res1.error}`);
+
+                    stub.restore();
+                    stub = stubComfyHttpSuccess('prompt-idx-2', 'second_00001_.png');
+
+                    const res2 = await router.run(
+                        { kind: 'image', preset_id: 'hq-image', inputs: { prompt: 'second prompt' } },
+                        hqImagePreset,
+                    );
+                    assert.strictEqual(res2.success, true, `run 2 failed: ${res2.error}`);
+
+                    const outputsDir = path.join(ws, '.codecomfy', 'outputs');
+                    const indexPath = path.join(outputsDir, 'index.json');
+                    const index = JSON.parse(fs.readFileSync(indexPath, 'utf-8'));
+                    assert.strictEqual(index.items.length, 2, 'both runs should be appended to index.json');
+                    assert.strictEqual(index.items[0].provenance.prompt, 'first prompt');
+                    assert.strictEqual(index.items[1].provenance.prompt, 'second prompt');
+
+                    // Verify atomic temp-to-index rename occurred for each run and left no temp files.
+                    assert.strictEqual(indexRenames.length, 2);
+                    assert.ok(indexRenames.every((r) => r.from.includes('index.json.tmp.')));
+                    const leftoverTemps = fs.readdirSync(outputsDir).filter((f) => f.includes('.tmp.'));
+                    assert.deepStrictEqual(leftoverTemps, []);
+                } finally {
+                    stub.restore();
+                    renamePatch.restore();
+                    ComfyEventStream.prototype.connect = origConnect;
+                }
             });
 
-            // Error-path integration: fixture serves a 500 on /prompt, the
-            // router must set status=failed and surface the error message.
-            it.skip('propagates engine failure into status.json', async () => {
-                // Requires a fixture with a 500 /prompt response in the
-                // first slot. Mike records this as `hq-image-fail/`.
+            it('propagates engine failure into status.json', async () => {
+                const ws = makeTempDir('codecomfy-jr-fail-');
+                registerCleanup(ws);
+
+                const origConnect = ComfyEventStream.prototype.connect;
+                ComfyEventStream.prototype.connect = async () => false;
+                const stub = stubFetch(async (url, init) => {
+                    const urlStr = String(url);
+                    const method = (init?.method ?? 'GET').toUpperCase();
+                    if (method === 'GET' && urlStr.endsWith('/system_stats')) {
+                        return fakeResponse({ jsonValue: { system: { os: 'test' }, devices: [] } });
+                    }
+                    if (method === 'POST' && urlStr.endsWith('/prompt')) {
+                        return fakeResponse({ status: 500, text: 'Internal ComfyUI error' });
+                    }
+                    return fakeResponse({ status: 404 });
+                });
+                try {
+                    const engine = new ComfyServerEngine('http://127.0.0.1:9923');
+                    const router = new JobRouter(ws, engine, { logger: createNullLogger('test') });
+
+                    const result = await router.run(
+                        { kind: 'image', preset_id: 'hq-image', inputs: { prompt: 'will fail' } },
+                        hqImagePreset,
+                    );
+
+                    assert.strictEqual(result.success, false);
+                    assert.match(result.error ?? '', /500|Internal ComfyUI error/i);
+
+                    const runsDir = path.join(ws, '.codecomfy', 'runs');
+                    const runDirs = fs.readdirSync(runsDir);
+                    assert.strictEqual(runDirs.length, 1);
+
+                    const runDir = path.join(runsDir, runDirs[0]);
+                    const status = JSON.parse(fs.readFileSync(path.join(runDir, 'status.json'), 'utf-8'));
+                    assert.strictEqual(status.status, 'failed');
+                    assert.match(status.error ?? '', /500|Internal ComfyUI error/i);
+
+                    const stderrLog = fs.readFileSync(path.join(runDir, 'stderr.log'), 'utf-8');
+                    assert.match(stderrLog, /500|Internal ComfyUI error/i);
+
+                    const indexPath = path.join(ws, '.codecomfy', 'outputs', 'index.json');
+                    assert.strictEqual(fs.existsSync(indexPath), false, 'failed run must not create index.json');
+                } finally {
+                    stub.restore();
+                    ComfyEventStream.prototype.connect = origConnect;
+                }
             });
         });
 

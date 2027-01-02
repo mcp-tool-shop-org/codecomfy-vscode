@@ -691,21 +691,28 @@ describe('Wave G7 P2 remediation', () => {
     describe('CI, VSIX packaging, Node 22, coverage & Starlight a11y contracts', () => {
         it('enforces Node 22, blocking coverage, VSIX verification, PR site validation, and a11y overrides', () => {
             const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+            assert.strictEqual(pkg.private, true, 'root package.json must set private: true to prevent accidental npm publish');
             assert.strictEqual(
                 pkg.contributes.menus['view/item/context'][0].when,
                 'view == codecomfy.runHistory && viewItem == codecomfy.runHistory.run',
             );
 
             const vscodeignore = fs.readFileSync(path.join(ROOT, '.vscodeignore'), 'utf8');
-            for (const pattern of ['docs/**', 'scripts/**', 'README.*.md', 'CLAUDE.md', 'coverage/**']) {
+            for (const pattern of ['docs/**', 'scripts/**', 'README.*.md', 'CLAUDE.md', 'coverage/**', '!dist/**/*.js', 'dist/**/*.d.ts', 'dist/**/*.map']) {
                 assert.ok(vscodeignore.includes(pattern), `.vscodeignore missing ${pattern}`);
             }
+            assert.ok(
+                !/^!dist\/\*\*$/m.test(vscodeignore),
+                '.vscodeignore must not use broad !dist/** which re-includes .d.ts and .map files in vsce',
+            );
 
             const ci = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'ci.yml'), 'utf8');
             assert.ok(ci.includes('permissions: {}'));
             assert.ok(!ci.includes("node-version: '20'"), 'EOL Node 20 must not be pinned in ci.yml');
             assert.ok(ci.includes('--check-coverage'));
             assert.ok(ci.includes('vsce ls --no-dependencies'));
+            assert.ok(ci.includes('\\.d\\.ts$'), 'ci.yml VSIX check must reject .d.ts declarations');
+            assert.ok(ci.includes('\\.map$'), 'ci.yml VSIX check must reject .map sourcemaps');
             assert.ok(ci.includes('site-changes:'));
             assert.ok(ci.includes('site-check:'));
             assert.ok(ci.includes('${BASE_SHA}...${HEAD_SHA}'));

@@ -1,19 +1,15 @@
 # codecomfy-vscode: how it works
 
-Mapped at 2027-01-02 from commit 400cf11 by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit 7df60e5 by Atlas 1.28.0.
 
 ## What this is
 
-9 parts, mostly TypeScript (53 files), JavaScript (5), Astro (3) and CSS (2). Work enters through 5 doors; CI and Build and Release each reach 5 parts, and CI is followed because a pull request goes through it. It publishes to the VS Code Marketplace. It deploys a site to GitHub Pages. People install the codecomfy-vscode extension.
+9 parts, mostly TypeScript (53 files), JavaScript (5), Astro (3) and CSS (2). Work enters through 4 doors; CI and Build and Release each reach 5 parts, and CI is followed because a pull request goes through it. It publishes to the VS Code Marketplace. It deploys a site to GitHub Pages.
 
-## What changed since 2026-12-08 (a4b91dc)
+## What changed since 2027-01-02 (400cf11)
 
-- CI's push trigger now also names `site/**` and no longer names `site/astro.config.mjs`, `site/package-lock.json` and `site/package.json`.
-- CI now also runs site/astro.config.mjs and site/src/.
-- .github/workflows/ci.yml is now read by .github/workflows/ci.yml.
-- .github/workflows/pages.yml is now read by .github/workflows/ci.yml.
-- CLAUDE.md is now read by test/unit/wave-g7-remediation.test.ts.
-- 4 files added and 27 changed content, across 5 parts.
+- codecomfy-vscode (package.json) is no longer a package.
+- 5 files changed content, across 3 parts.
 
 ## What comes in
 
@@ -21,7 +17,6 @@ Mapped at 2027-01-02 from commit 400cf11 by Atlas 1.28.0.
 2. **Build and Release.** When a tag matching `v*` is pushed; or by hand. Runs test/register-vscode-stub.js and test/unit/; builds src/ and test/; checks eslint.config.mjs, scripts/ and site/.
 3. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`29 10 * * 0`), Sunday at 10:29 UTC; or by hand. Runs no file this map can see.
-5. **codecomfy-vscode** (the extension people install from the VS Code Marketplace). Loads src/extension.ts.
 
 ## What happens through CI
 
@@ -40,12 +35,10 @@ CI writes nothing this map can see.
 
 **OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
-**codecomfy-vscode** (the extension people install from the VS Code Marketplace) loads src/extension.ts.
-
 ## What breaks what
 
-- **src** is imported only from tests, by 1 part (test), and sits on the path of 3 doors.
 - **the site** is imported by no other part and sits on the path of 3 doors.
+- **src** is imported only from tests, by 1 part (test), and sits on the path of 2 doors.
 - **the repository root** is imported by no other part and sits on the path of 2 doors.
 - **scripts** is imported by no other part and sits on the path of 2 doors.
 - **test** is imported by no other part and sits on the path of 2 doors.
@@ -81,11 +74,7 @@ People write .github/, docs/, the repository root and site/. The data in assets/
 
 ## Where to start
 
-.github/workflows/ci.yml → src/extension.ts → src/presets/registry.ts → src/types/index.ts
-
-Read those in order to follow one pull request end to end.
-
-Beside the path, src/extension.ts also calls src/logging/logger.ts.
+CI runs no code this map can follow; it only checks code, so there is no path of files to read in order.
 
 ## What this map cannot see
 
