@@ -338,4 +338,53 @@ describe('pruneRuns', () => {
         assert.ok(!runDirExists(tmpDir, 'corrupt-old'));
         assert.ok(runDirExists(tmpDir, 'corrupt-new'));
     });
+
+    it('cleans up temp index file and reports error when renameSync fails', () => {
+        const now = new Date();
+        const oldDate = new Date(now.getTime() - 60 * 86_400_000);
+        createRunDir(tmpDir, 'old-run', oldDate);
+        writeIndex(tmpDir, ['old-run']);
+
+        const outputsDir = path.join(tmpDir, CODECOMFY_DIR, OUTPUTS_DIR);
+        const realFs = require('fs');
+        const originalRenameSync = realFs.renameSync;
+        const patch = patchModule<typeof import('fs')>('fs', 'renameSync', ((
+            oldP: fs.PathLike,
+            newP: fs.PathLike,
+        ) => {
+            if (String(oldP).includes('.tmp.')) {
+                const err = new Error('EACCES: locked') as NodeJS.ErrnoException;
+                err.code = 'EACCES';
+                throw err;
+            }
+            return originalRenameSync(oldP, newP);
+        }) as typeof fs.renameSync);
+
+        try {
+            const result = pruneRuns(tmpDir, { maxRuns: 0, maxAgeDays: 1, now });
+            assert.strictEqual(result.prunedRuns, 1);
+            assert.strictEqual(result.prunedIndexEntries, 0);
+            assert.strictEqual(result.errors.length, 1);
+            assert.match(result.errors[0], /Failed to prune index/);
+            const leftovers = fs.readdirSync(outputsDir).filter((f) => f.includes('.tmp.'));
+            assert.deepStrictEqual(leftovers, [], 'temp index file must be cleaned up after rename error');
+        } finally {
+            patch.restore();
+        }
+    });
+
+    it('reports error without throwing when index.json is missing items array', () => {
+        const now = new Date();
+        const oldDate = new Date(now.getTime() - 60 * 86_400_000);
+        createRunDir(tmpDir, 'old-run', oldDate);
+        const outputsDir = path.join(tmpDir, CODECOMFY_DIR, OUTPUTS_DIR);
+        fs.mkdirSync(outputsDir, { recursive: true });
+        fs.writeFileSync(path.join(outputsDir, INDEX_FILENAME), '{}');
+
+        const result = pruneRuns(tmpDir, { maxRuns: 0, maxAgeDays: 1, now });
+        assert.strictEqual(result.prunedRuns, 1);
+        assert.strictEqual(result.prunedIndexEntries, 0);
+        assert.strictEqual(result.errors.length, 1);
+        assert.match(result.errors[0], /missing items array/);
+    });
 });

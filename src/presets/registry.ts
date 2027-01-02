@@ -6,7 +6,7 @@
 
 import * as path from 'path';
 import * as fs from 'fs';
-import { Preset } from '../types';
+import { GenerationKind, Preset } from '../types';
 import { Logger } from '../logging/logger';
 
 // Import presets (bundled with extension)
@@ -86,7 +86,7 @@ export class PresetRegistry {
     /**
      * List presets by kind.
      */
-    listByKind(kind: 'image' | 'video'): Preset[] {
+    listByKind(kind: GenerationKind): Preset[] {
         return this.list().filter((p) => p.kind === kind);
     }
 
