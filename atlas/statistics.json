@@ -251,7 +251,7 @@
       },
       {
         "commits": 13,
-        "lines": 462,
+        "lines": 466,
         "path": "atlas/README.md"
       },
       {
@@ -261,17 +261,17 @@
       },
       {
         "commits": 13,
-        "lines": 1738,
+        "lines": 1755,
         "path": "atlas/page.json"
       },
       {
         "commits": 13,
-        "lines": 5180,
+        "lines": 5191,
         "path": "atlas/statistics.json"
       },
       {
         "commits": 13,
-        "lines": 10122,
+        "lines": 10141,
         "path": "atlas/structure.json"
       },
       {
@@ -426,7 +426,7 @@
       },
       {
         "commits": 7,
-        "lines": 932,
+        "lines": 927,
         "path": "src/extension.ts"
       },
       {
@@ -481,7 +481,7 @@
       },
       {
         "commits": 1,
-        "lines": 18,
+        "lines": 40,
         "path": "src/validation/inputs.ts"
       },
       {
@@ -536,7 +536,7 @@
       },
       {
         "commits": 1,
-        "lines": 108,
+        "lines": 211,
         "path": "test/unit/wave-g21-security.test.ts"
       },
       {
@@ -555,9 +555,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2027-01-02T12:51:38.979Z",
+  "generatedAt": "2027-01-02T14:12:59.914Z",
   "generatedFrom": {
-    "commit": "dba29f7a2a72b98b62a09f0f2c757b4c7ea7c97f"
+    "commit": "4963a496f8cfb830db317f9a7a3e52e50322b252"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -656,7 +656,7 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2027-01-02T07:39:15-05:00",
+    "headDate": "2027-01-02T07:57:48-05:00",
     "inScopeFiles": 126,
     "pinnedStart": null,
     "priorFloor": "fallen",
@@ -665,7 +665,7 @@
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-07-06T12:39:15.000Z",
+    "since": "2026-07-06T12:57:48.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

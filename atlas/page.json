@@ -77,22 +77,22 @@
     "fileCounts": {
       "added": 0,
       "assigned": 0,
-      "changed": 3,
+      "changed": 2,
       "moved": 0,
-      "parts": 2,
+      "parts": 1,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2027-01-02; 3 files changed content.",
+        "sentence": "Nothing structural changed since 2027-01-02; 2 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "3faa2c99da8f77f6403a77b81309f981196b85d9",
-      "generatedAt": "2027-01-02T12:36:56.103Z"
+      "commit": "dba29f7a2a72b98b62a09f0f2c757b4c7ea7c97f",
+      "generatedAt": "2027-01-02T12:51:38.979Z"
     },
     "unchanged": true
   },
@@ -118,7 +118,7 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "dba29f7a2a72b98b62a09f0f2c757b4c7ea7c97f",
+  "commit": "4963a496f8cfb830db317f9a7a3e52e50322b252",
   "defaultBranch": "main",
   "derived": "9 parts, mostly TypeScript (54 files), JavaScript (5), Astro (3) and CSS (2). Work enters through 4 doors; CI and Build and Release each reach 5 parts, and CI is followed because a pull request goes through it. It publishes to the VS Code Marketplace. It deploys a site to GitHub Pages.",
   "doors": [
@@ -324,7 +324,7 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-02T12:51:38.979Z",
+  "generatedAt": "2027-01-02T14:12:59.914Z",
   "limits": [
     "1 import could not be resolved: `test/helpers.ts` imports a path built at run time.",
     "2 writes and 6 reads use paths built at run time and are not named here.",
