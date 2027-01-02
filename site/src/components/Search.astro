@@ -1,0 +1,32 @@
+---
+/**
+ * WCAG 2.2 SC 2.5.3 (Label in Name) compliant Starlight Search override.
+ *
+ * Starlight's default Search trigger sets `aria-label="Search"` while revealing
+ * a visual `<kbd>Ctrl K</kbd>` shortcut inside the button via an inline script.
+ * Removing the inline `<kbd>` after Starlight's platform `aria-keyshortcuts`
+ * update keeps visible text ("Search") aligned with the accessible name while
+ * preserving Ctrl+K / Cmd+K and `aria-keyshortcuts`.
+ */
+import DefaultSearch from '@astrojs/starlight/components/Search.astro';
+---
+
+<DefaultSearch {...Astro.props}><slot /></DefaultSearch>
+
+<script is:inline>
+  (() => {
+    const openBtn = document.querySelector('site-search button[data-open-modal]');
+    if (!openBtn) return;
+    const shortcut = openBtn.querySelector('kbd');
+    if (shortcut) {
+      shortcut.setAttribute('aria-hidden', 'true');
+      shortcut.remove();
+    }
+  })();
+</script>
+
+<style is:global>
+  site-search button[data-open-modal] > kbd {
+    display: none !important;
+  }
+</style>

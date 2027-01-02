@@ -11,6 +11,7 @@ import {
     PROFILES,
     ProfileId,
     KbPreset,
+    findKbPreset,
     kbPresetsForProfile,
     requiredInputs,
     toEnginePreset,
@@ -51,6 +52,29 @@ function getCommonNextGalleryPaths(): string[] {
 let statusBarItem: vscode.StatusBarItem;
 let outputChannel: vscode.OutputChannel;
 let currentRouter: JobRouter | null = null;
+
+/**
+ * Resolve a preset by ID across both the bundled/user PresetRegistry and the
+ * 27-preset vendored KB registry so Run History re-runs work for all profiles.
+ */
+export function resolvePresetById(presetId: string): Preset | undefined {
+    const local = getPresetRegistry().get(presetId);
+    if (local) return local;
+    const kb = findKbPreset(presetId);
+    if (kb) return toEnginePreset(kb) as unknown as Preset;
+    return undefined;
+}
+
+function setStatusBar(text: string, accessibleLabel: string, tooltip?: string): void {
+    statusBarItem.text = text;
+    statusBarItem.accessibilityInformation = {
+        label: accessibleLabel,
+        role: 'status',
+    };
+    if (tooltip !== undefined) {
+        statusBarItem.tooltip = tooltip;
+    }
+}
 
 /** Short ISO timestamp for output-channel lines. */
 function ts(): string {
@@ -109,7 +133,8 @@ async function ensureComfyReachable(engine: ComfyServerEngine, url: string): Pro
 
     outputChannel.appendLine(`[${ts()}] Checking ComfyUI at ${url}...`);
     const prevStatus = statusBarItem.text;
-    statusBarItem.text = '$(pulse) CodeComfy: Checking ComfyUI...';
+    const prevA11y = statusBarItem.accessibilityInformation;
+    setStatusBar('$(pulse) CodeComfy: Checking ComfyUI...', 'CodeComfy: Checking ComfyUI server availability');
 
     try {
         const ok = await engine.isAvailable();
@@ -118,17 +143,18 @@ async function ensureComfyReachable(engine: ComfyServerEngine, url: string): Pro
             lastHealthOkAt = Date.now();
             lastHealthUrl = url;
             statusBarItem.text = prevStatus;
+            statusBarItem.accessibilityInformation = prevA11y;
             return { ok: true };
         }
         const message = `ComfyUI not reachable at ${url}. Start ComfyUI or update codecomfy.comfyuiUrl.`;
         outputChannel.appendLine(`[${ts()}] ✗ ${message}`);
-        statusBarItem.text = '$(error) CodeComfy: Not reachable';
+        setStatusBar('$(error) CodeComfy: Not reachable', `CodeComfy: ComfyUI not reachable at ${url}`, message);
         return { ok: false, message };
     } catch (err) {
         const detail = err instanceof Error ? err.message : String(err);
         const message = `ComfyUI health check failed: ${detail}`;
         outputChannel.appendLine(`[${ts()}] ✗ ${message}`);
-        statusBarItem.text = '$(error) CodeComfy: Not reachable';
+        setStatusBar('$(error) CodeComfy: Not reachable', `CodeComfy: ${message}`, message);
         return { ok: false, message };
     }
 }
@@ -185,7 +211,13 @@ export function activate(context: vscode.ExtensionContext) {
     context.subscriptions.push(outputChannel);
 
     statusBarItem = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 100);
-    statusBarItem.text = '$(sparkle) CodeComfy: Idle';
+    statusBarItem.name = 'CodeComfy Status';
+    statusBarItem.command = 'codecomfy.openOutputChannel';
+    setStatusBar(
+        '$(sparkle) CodeComfy: Idle',
+        'CodeComfy: Idle. Click to open CodeComfy output channel.',
+        'CodeComfy — Click to open output channel',
+    );
     statusBarItem.show();
     context.subscriptions.push(statusBarItem);
 
@@ -521,7 +553,7 @@ async function rerunJobCommand(runId?: string): Promise<void> {
         return;
     }
 
-    const preset = getPresetRegistry().get(originalRequest.preset_id);
+    const preset = resolvePresetById(originalRequest.preset_id);
     if (!preset) {
         vscode.window.showErrorMessage(
             `Cannot re-run ${runId}: preset "${originalRequest.preset_id}" is no longer loaded. ` +
@@ -903,8 +935,11 @@ async function cancelGenerationCommand(): Promise<void> {
     // Immediate synchronous UI feedback BEFORE awaiting the router
     // (UX F-256918-014). Without this, the status bar stays on
     // "Generating..." for seconds while the async cancel unwinds.
-    statusBarItem.text = '$(circle-slash) CodeComfy: Cancelling...';
-    statusBarItem.tooltip = 'Waiting for the active run to stop cleanly';
+    setStatusBar(
+        '$(circle-slash) CodeComfy: Cancelling...',
+        'CodeComfy: Cancelling generation',
+        'Waiting for the active run to stop cleanly',
+    );
     outputChannel.appendLine(`[${ts()}] ── CodeComfy · Cancel requested by user ──`);
 
     await currentRouter.cancel();
@@ -939,35 +974,49 @@ async function runGeneration(
     const onProgress = (run: JobRun, detail?: ProgressDetail) => {
         switch (run.status) {
             case 'queued':
-                statusBarItem.text = '$(loading~spin) CodeComfy: Queued...';
+                setStatusBar('$(loading~spin) CodeComfy: Queued...', 'CodeComfy: Generation queued');
                 break;
             case 'running': {
                 if (detail?.phase === 'downloading' && detail.frameTotal) {
-                    statusBarItem.text = `$(loading~spin) CodeComfy: Downloading frame ${detail.frameCurrent ?? '?'} / ${detail.frameTotal}`;
+                    setStatusBar(
+                        `$(loading~spin) CodeComfy: Downloading frame ${detail.frameCurrent ?? '?'} / ${detail.frameTotal}`,
+                        `CodeComfy: Downloading frame ${detail.frameCurrent ?? 'unknown'} of ${detail.frameTotal}`,
+                    );
                 } else if (detail?.phase === 'assembling') {
-                    statusBarItem.text = '$(loading~spin) CodeComfy: Assembling video (FFmpeg)';
+                    setStatusBar(
+                        '$(loading~spin) CodeComfy: Assembling video (FFmpeg)',
+                        'CodeComfy: Assembling video with FFmpeg',
+                    );
                 } else if (detail?.phase === 'generating' && detail.stepTotal) {
                     // Live sampler progress from the ComfyUI event socket.
                     const pct = Math.round(((detail.stepCurrent ?? 0) / detail.stepTotal) * 100);
-                    statusBarItem.text =
-                        `$(loading~spin) CodeComfy: Step ${detail.stepCurrent ?? 0} / ${detail.stepTotal} (${pct}%)`;
+                    setStatusBar(
+                        `$(loading~spin) CodeComfy: Step ${detail.stepCurrent ?? 0} / ${detail.stepTotal} (${pct}%)`,
+                        `CodeComfy: Generating step ${detail.stepCurrent ?? 0} of ${detail.stepTotal}, ${pct} percent`,
+                    );
                 } else if (detail?.frameTotal) {
-                    statusBarItem.text = `$(loading~spin) CodeComfy: Generating... (frame ${detail.frameCurrent ?? 0} / ${detail.frameTotal})`;
+                    setStatusBar(
+                        `$(loading~spin) CodeComfy: Generating... (frame ${detail.frameCurrent ?? 0} / ${detail.frameTotal})`,
+                        `CodeComfy: Generating frame ${detail.frameCurrent ?? 0} of ${detail.frameTotal}`,
+                    );
                 } else {
-                    statusBarItem.text = type === 'video'
-                        ? '$(loading~spin) CodeComfy: Generating video...'
-                        : '$(loading~spin) CodeComfy: Generating...';
+                    setStatusBar(
+                        type === 'video'
+                            ? '$(loading~spin) CodeComfy: Generating video...'
+                            : '$(loading~spin) CodeComfy: Generating...',
+                        type === 'video' ? 'CodeComfy: Generating video' : 'CodeComfy: Generating',
+                    );
                 }
                 break;
             }
             case 'succeeded':
-                statusBarItem.text = '$(check) CodeComfy: Done';
+                setStatusBar('$(check) CodeComfy: Done', 'CodeComfy: Generation succeeded');
                 break;
             case 'failed':
-                statusBarItem.text = '$(error) CodeComfy: Failed';
+                setStatusBar('$(error) CodeComfy: Failed', 'CodeComfy: Generation failed');
                 break;
             case 'canceled':
-                statusBarItem.text = '$(circle-slash) CodeComfy: Canceled';
+                setStatusBar('$(circle-slash) CodeComfy: Canceled', 'CodeComfy: Generation canceled');
                 break;
         }
     };
@@ -1042,7 +1091,11 @@ async function runGeneration(
             clearTimeout(idleTimer);
         }
         idleTimer = setTimeout(() => {
-            statusBarItem.text = '$(sparkle) CodeComfy: Idle';
+            setStatusBar(
+                '$(sparkle) CodeComfy: Idle',
+                'CodeComfy: Idle. Click to open CodeComfy output channel.',
+                'CodeComfy — Click to open output channel',
+            );
             idleTimer = undefined;
         }, 3000);
     }

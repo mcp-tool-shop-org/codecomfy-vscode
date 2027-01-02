@@ -37,7 +37,7 @@ export interface RunHistoryItem {
     runId: string | null;
     label: string;
     description?: string;
-    kind?: 'image' | 'video';
+    kind?: 'image' | 'video' | 'audio' | 'model3d' | 'text';
     createdAt?: string;
     status?: 'ok' | 'empty';
 }
@@ -131,6 +131,10 @@ export class RunHistoryProvider implements vscode.TreeDataProvider<RunHistoryIte
             const item = new vscode.TreeItem(element.label, vscode.TreeItemCollapsibleState.None);
             item.contextValue = 'codecomfy.runHistory.empty';
             item.tooltip = 'Run CodeComfy: Generate Image (HQ) or Generate Video (HQ) to populate history.';
+            item.accessibilityInformation = {
+                label: element.label,
+                role: 'listitem',
+            };
             return item;
         }
 
@@ -140,11 +144,20 @@ export class RunHistoryProvider implements vscode.TreeDataProvider<RunHistoryIte
         item.tooltip = element.createdAt
             ? `Run ${element.runId}\n${element.createdAt}`
             : `Run ${element.runId}`;
-        // Icon: video / image / generic
+        item.accessibilityInformation = {
+            label: `Run ${element.runId}, ${element.kind ?? 'image'}, ${element.description ?? ''}. Activate to re-run.`,
+            role: 'listitem',
+        };
         if (element.kind === 'video') {
-            item.iconPath = new vscode.ThemeIcon('file-media');
+            item.iconPath = new vscode.ThemeIcon('device-camera-video');
         } else if (element.kind === 'image') {
             item.iconPath = new vscode.ThemeIcon('file-media');
+        } else if (element.kind === 'audio') {
+            item.iconPath = new vscode.ThemeIcon('unmute');
+        } else if (element.kind === 'model3d') {
+            item.iconPath = new vscode.ThemeIcon('symbol-structure');
+        } else if (element.kind === 'text') {
+            item.iconPath = new vscode.ThemeIcon('file-text');
         } else {
             item.iconPath = new vscode.ThemeIcon('history');
         }
@@ -199,7 +212,11 @@ export class RunHistoryProvider implements vscode.TreeDataProvider<RunHistoryIte
         for (const [runId, arts] of byRun) {
             const first = arts[0];
             const created = first?.created_at ?? '';
-            const kind = (first?.type === 'video' ? 'video' : 'image') as 'image' | 'video';
+            const rawType = first?.type;
+            const kind: RunHistoryItem['kind'] =
+                rawType === 'video' || rawType === 'audio' || rawType === 'model3d' || rawType === 'text'
+                    ? rawType
+                    : 'image';
             const countSuffix = arts.length > 1 ? ` · ${arts.length} artifacts` : '';
             items.push({
                 runId,

@@ -137,7 +137,7 @@
       "view/item/context": [
         {
           "command": "codecomfy.rerunJob",
-          "when": "view == codecomfy.runHistory && viewItem == run"
+          "when": "view == codecomfy.runHistory && viewItem == codecomfy.runHistory.run"
         }
       ]
     },
@@ -213,7 +213,7 @@
     "@types/sinon": "^17.0.0",
     "@types/vscode": "^1.85.0",
     "@types/ws": "^8.18.2",
-    "@vscode/vsce": "^3.7.0",
+    "@vscode/vsce": "^4.1.1",
     "c8": "^10.1.3",
     "eslint": "^9.39.0",
     "fast-check": "^4.11.0",
@@ -225,10 +225,8 @@
   },
   "overrides": {
     "serialize-javascript": "^7.0.5",
-    "glob": "^14.0.7",
-    "minimatch": "^11.0.10",
-    "css-what": "8.1.0",
-    "domutils": "4.1.2",
-    "parse5": "8.1.1"
+    "glob": "^15.0.14",
+    "js-yaml": "^4.3.3",
+    "minimatch": "^11.0.10"
   }
 }

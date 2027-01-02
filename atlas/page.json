@@ -75,31 +75,64 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 3,
+      "added": 4,
       "assigned": 0,
-      "changed": 16,
+      "changed": 27,
       "moved": 0,
-      "parts": 4,
+      "parts": 5,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "door",
-        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`29 10 * * 0`), Sunday at 10:29 UTC; or by hand. It runs no file this map can see.",
+        "sentence": "CI's push trigger now also names `site/**` and no longer names `site/astro.config.mjs`, `site/package-lock.json` and `site/package.json`.",
         "subjects": [
-          ".github/workflows/scorecard.yml"
+          ".github/workflows/ci.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "CI now also runs site/astro.config.mjs and site/src/.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "site/astro.config.mjs",
+          "site/src/"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": ".github/workflows/ci.yml is now read by .github/workflows/ci.yml.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          ".github/workflows/ci.yml"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": ".github/workflows/pages.yml is now read by .github/workflows/ci.yml.",
+        "subjects": [
+          ".github/workflows/pages.yml",
+          ".github/workflows/ci.yml"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "CLAUDE.md is now read by test/unit/wave-g7-remediation.test.ts.",
+        "subjects": [
+          "CLAUDE.md",
+          "test/unit/wave-g7-remediation.test.ts"
         ]
       },
       {
         "kind": "counts",
-        "sentence": "3 files added and 16 changed content, across 4 parts.",
+        "sentence": "4 files added and 27 changed content, across 5 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "ded0014e7043733e99c959566596d361852c4d8b",
-      "generatedAt": "2026-12-05T18:16:02.631Z"
+      "commit": "a4b91dcddd0444f64fb59bca0252990b39861ef1",
+      "generatedAt": "2026-12-08T08:54:51.078Z"
     },
     "unchanged": false
   },
@@ -108,9 +141,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "a4b91dcddd0444f64fb59bca0252990b39861ef1",
+  "commit": "400cf11f02d6cca7769246e48f9cbb3142c2c17f",
   "defaultBranch": "main",
-  "derived": "9 parts, mostly TypeScript (51 files), JavaScript (5), CSS (2) and Astro (1). Work enters through 5 doors; CI and Build and Release each reach 5 parts, and CI is followed because a pull request goes through it. It publishes to the VS Code Marketplace. It deploys a site to GitHub Pages. People install the codecomfy-vscode extension.",
+  "derived": "9 parts, mostly TypeScript (53 files), JavaScript (5), Astro (3) and CSS (2). Work enters through 5 doors; CI and Build and Release each reach 5 parts, and CI is followed because a pull request goes through it. It publishes to the VS Code Marketplace. It deploys a site to GitHub Pages. People install the codecomfy-vscode extension.",
   "doors": [
     {
       "builds": [
@@ -143,7 +176,7 @@
         {
           "boundary": "site",
           "depth": 0,
-          "files": 6
+          "files": 9
         },
         {
           "boundary": "src",
@@ -153,20 +186,24 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 28
+          "files": 29
         }
       ],
       "runs": [
         "test/register-vscode-stub.js",
+        "site/astro.config.mjs",
+        "site/src/",
         "test/unit/"
       ],
-      "runsCount": 2,
-      "runsMore": 0,
-      "sends": [],
+      "runsCount": 4,
+      "runsMore": 26,
+      "sends": [
+        "uploads coverage to Codecov"
+      ],
       "stages": [],
       "triggers": [
         "on a pull request to main",
-        "on a push to main touching 11 paths",
+        "on a push to main touching 9 paths",
         "or by hand"
       ]
     },
@@ -201,7 +238,7 @@
         {
           "boundary": "site",
           "depth": 0,
-          "files": 6
+          "files": 9
         },
         {
           "boundary": "src",
@@ -211,7 +248,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 28
+          "files": 29
         }
       ],
       "runs": [
@@ -243,7 +280,7 @@
         {
           "boundary": "site",
           "depth": 0,
-          "files": 5
+          "files": 8
         }
       ],
       "runs": [
@@ -338,11 +375,11 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-08T08:54:51.078Z",
+  "generatedAt": "2027-01-02T05:51:00.561Z",
   "limits": [
     "1 import could not be resolved: `test/helpers.ts` imports a path built at run time.",
     "2 writes and 6 reads use paths built at run time and are not named here.",
-    "16 writes and 39 reads go to a path their caller passes, not to this repository.",
+    "18 writes and 45 reads go to a path their caller passes, not to this repository.",
     "4 commands are built at run time and not followed.",
     "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
   ],
@@ -379,10 +416,10 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 31,
+  "testFiles": 32,
   "testedBy": {
     "scripts": 0,
-    "src": 23
+    "src": 24
   },
   "testedCodeParts": 2,
   "unnamedWrites": 2,

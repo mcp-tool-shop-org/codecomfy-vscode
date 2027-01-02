@@ -1,0 +1,17 @@
+---
+/**
+ * Accessible Starlight MarkdownContent override.
+ *
+ * Wraps Markdown `<table>` elements at build time in keyboard-focusable
+ * `.st-table-wrap` group containers with unique heading-derived `aria-label`
+ * attributes and `scope="col"` column headers (WCAG 2.2 SC 2.1.1 / 1.4.10 / 1.3.1),
+ * working natively with Astro 7 without `@astrojs/markdown-remark`.
+ */
+import DefaultMarkdownContent from '@astrojs/starlight/components/MarkdownContent.astro';
+import { wrapAccessibleTablesHtml } from '@mcptoolshop/site-theme/accessible-tables';
+
+const rawHtml = await Astro.slots.render('default');
+const html = wrapAccessibleTablesHtml(rawHtml);
+---
+
+<DefaultMarkdownContent {...Astro.props}><Fragment set:html={html} /></DefaultMarkdownContent>

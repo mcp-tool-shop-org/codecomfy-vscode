@@ -14,6 +14,10 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'CodeComfy VS Code',
+      components: {
+        Search: './src/components/Search.astro',
+        MarkdownContent: './src/components/MarkdownContent.astro',
+      },
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/mcp-tool-shop-org/codecomfy-vscode' },
       ],

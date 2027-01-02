@@ -222,6 +222,25 @@ export const INJECTABLE_CLASS_TYPES: readonly string[] = Object.freeze([
 ]);
 
 
+/** Short TTL for cached preflight `/object_info` and `/models` responses. */
+const PREFLIGHT_CACHE_TTL_MS = 60_000;
+/** Bounded parallel download concurrency for multi-image batches and video frames. */
+const DOWNLOAD_CONCURRENCY = 4;
+
+interface CacheEntry<T> {
+    value: T;
+    expiresAt: number;
+}
+
+const classInfoCache = new Map<string, CacheEntry<boolean>>();
+const modelListCache = new Map<string, CacheEntry<string[]>>();
+
+/** Clear cached preflight `/object_info` and `/models` lookups. */
+export function clearPreflightCache(): void {
+    classInfoCache.clear();
+    modelListCache.clear();
+}
+
 export class ComfyServerEngine implements IGenerationEngine {
     readonly id = 'comfy-server';
     readonly name = 'ComfyUI Server';
@@ -235,6 +254,7 @@ export class ComfyServerEngine implements IGenerationEngine {
      */
     private readonly clientId: string = crypto.randomUUID();
     private activeEvents?: ComfyEventStream;
+    private cancelController: AbortController | null = null;
     private canceled = false;
     private logger: Logger;
     private overrides: WorkflowOverrides;
@@ -276,19 +296,40 @@ export class ComfyServerEngine implements IGenerationEngine {
      *
      * Uses the single-node form of `/object_info` rather than the full
      * catalog, which is multi-megabyte on a server with a normal custom-node
-     * load. A non-2xx or empty body means "not registered here".
+     * load. Returns:
+     *   - `true`  when the server returns a non-empty class schema
+     *   - `false` when the server confirms the class is absent (404 or empty `{}`)
+     *   - `null`  on transient network errors, timeouts, or 5xx/429 responses so
+     *             preflight skips the check rather than reporting a false missing node.
+     *
+     * Confirmed `true`/`false` answers are cached per server URL for 60s;
+     * transient `null` failures are never cached.
      */
-    async hasClass(classType: string): Promise<boolean> {
+    async hasClass(classType: string): Promise<boolean | null> {
+        const cacheKey = `${this.serverUrl}::${classType}`;
+        const now = Date.now();
+        const cached = classInfoCache.get(cacheKey);
+        if (cached && cached.expiresAt > now) {
+            return cached.value;
+        }
         try {
             const response = await fetch(
                 `${this.serverUrl}/object_info/${encodeURIComponent(classType)}`,
                 { signal: AbortSignal.timeout(5000) },
             );
-            if (!response.ok) return false;
+            if (response.status === 404) {
+                classInfoCache.set(cacheKey, { value: false, expiresAt: now + PREFLIGHT_CACHE_TTL_MS });
+                return false;
+            }
+            if (!response.ok) {
+                return null;
+            }
             const body = await response.json();
-            return !!body && typeof body === 'object' && Object.keys(body).length > 0;
+            const present = !!body && typeof body === 'object' && Object.keys(body).length > 0;
+            classInfoCache.set(cacheKey, { value: present, expiresAt: now + PREFLIGHT_CACHE_TTL_MS });
+            return present;
         } catch {
-            return false;
+            return null;
         }
     }
 
@@ -302,6 +343,12 @@ export class ComfyServerEngine implements IGenerationEngine {
      * the check.
      */
     async listModels(folder: string): Promise<string[] | null> {
+        const cacheKey = `${this.serverUrl}::${folder}`;
+        const now = Date.now();
+        const cached = modelListCache.get(cacheKey);
+        if (cached && cached.expiresAt > now) {
+            return cached.value;
+        }
         try {
             const response = await fetch(
                 `${this.serverUrl}/models/${encodeURIComponent(folder)}`,
@@ -310,7 +357,9 @@ export class ComfyServerEngine implements IGenerationEngine {
             if (!response.ok) return null;
             const body = await response.json();
             if (!Array.isArray(body)) return null;
-            return body.filter((f): f is string => typeof f === 'string');
+            const list = body.filter((f): f is string => typeof f === 'string');
+            modelListCache.set(cacheKey, { value: list, expiresAt: now + PREFLIGHT_CACHE_TTL_MS });
+            return list;
         } catch {
             return null;
         }
@@ -417,6 +466,7 @@ export class ComfyServerEngine implements IGenerationEngine {
         onProgress?: EngineProgressCallback,
     ): Promise<GenerationResult> {
         this.canceled = false;
+        this.cancelController = new AbortController();
 
         const generateStart = Date.now();
         const phaseBreakdown: NonNullable<CompletionMetadata['phase_breakdown']> = {};
@@ -543,7 +593,14 @@ export class ComfyServerEngine implements IGenerationEngine {
             }
 
             if (!history) {
-                history = await this.pollForCompletion(promptResponse.prompt_id, timeoutMs);
+                const remainingMs = Math.max(0, timeoutMs - (Date.now() - pollStart));
+                if (remainingMs > 0) {
+                    history = await this.pollForCompletion(promptResponse.prompt_id, remainingMs);
+                } else if (!this.canceled) {
+                    // Budget already spent waiting on the socket — check /history once
+                    // rather than starting a second full timeoutMs polling cycle.
+                    history = await this.fetchHistoryOnce(promptResponse.prompt_id);
+                }
             }
             phaseBreakdown.poll_ms = Date.now() - pollStart;
 
@@ -552,6 +609,10 @@ export class ComfyServerEngine implements IGenerationEngine {
                     return finish({ success: false, artifacts: [], error: 'Generation canceled.' });
                 }
                 return finish({ success: false, artifacts: [], error: 'Generation timed out or failed.' });
+            }
+
+            if (this.canceled) {
+                return finish({ success: false, artifacts: [], error: 'Generation canceled.' });
             }
 
             // Collect outputs based on kind.
@@ -574,6 +635,10 @@ export class ComfyServerEngine implements IGenerationEngine {
                 artifacts = await this.collectFiles(retrieval, request);
             }
             phaseBreakdown.download_ms = Date.now() - downloadStart;
+
+            if (this.canceled) {
+                return finish({ success: false, artifacts: [], error: 'Generation canceled.' });
+            }
 
             if (artifacts.length === 0) {
                 // Name the keys we looked under and what this graph's
@@ -601,6 +666,7 @@ export class ComfyServerEngine implements IGenerationEngine {
         } finally {
             this.currentPromptId = null;
             this.activeEvents = undefined;
+            this.cancelController = null;
             events.close();
         }
     }
@@ -624,6 +690,7 @@ export class ComfyServerEngine implements IGenerationEngine {
      */
     async cancel(): Promise<void> {
         this.canceled = true;
+        this.cancelController?.abort();
         const submitted = this.currentPromptId;
         this.activeEvents?.interrupt();
         const cancelLog = this.logger.child('cancel');
@@ -962,16 +1029,23 @@ export class ComfyServerEngine implements IGenerationEngine {
         retrieval: RetrievalResult,
         request: JobRequest,
     ): Promise<Artifact[]> {
-        const artifacts: Artifact[] = [];
         const outputDir = path.join(request.workspace_path, CODECOMFY_DIR, OUTPUTS_DIR);
         const collectLog = this.logger.child('collect');
 
-        let index = 0;
         let rejected = 0;
         let downloadFailed = 0;
 
-        for (const ref of retrieval.refs) {
-            index++;
+        interface PendingRef {
+            slot: number;
+            index: number;
+            safeName: string;
+            subfolder: string;
+            type: string;
+            kind: Artifact['type'];
+        }
+        const validRefs: PendingRef[] = [];
+        for (let i = 0; i < retrieval.refs.length; i++) {
+            const ref = retrieval.refs[i];
             let safeName: string;
             try {
                 safeName = sanitizeComfyFilename(ref.filename);
@@ -984,42 +1058,59 @@ export class ComfyServerEngine implements IGenerationEngine {
                 );
                 continue;
             }
+            validRefs.push({
+                slot: validRefs.length,
+                index: i + 1,
+                safeName,
+                subfolder: ref.subfolder,
+                type: ref.type,
+                kind: ref.kind,
+            });
+        }
 
+        if (validRefs.length > 0 || retrieval.inlineText.length > 0) {
             fs.mkdirSync(outputDir, { recursive: true });
+        }
 
-            const ext = path.extname(safeName) || defaultExtensionFor(ref.kind);
+        const downloadedSlots: Array<Artifact | undefined> = new Array(validRefs.length);
+        await this.runConcurrent(validRefs, DOWNLOAD_CONCURRENCY, async (entry) => {
+            if (this.canceled) return;
+            const ext = path.extname(entry.safeName) || defaultExtensionFor(entry.kind);
             const outputFilename =
                 `${Date.now()}_${crypto.randomBytes(4).toString('hex')}${ext}`;
             const outputPath = path.join(outputDir, outputFilename);
 
             const sizeBytes = await this.downloadToFile(
-                safeName, ref.subfolder, ref.type, outputPath,
-                { index, kind: ref.kind === 'image' ? 'image' : 'video' },
+                entry.safeName, entry.subfolder, entry.type, outputPath,
+                { index: entry.index, kind: entry.kind === 'image' ? 'image' : 'video' },
             );
             if (sizeBytes === null) {
-                downloadFailed++;
-                continue;
+                if (!this.canceled) downloadFailed++;
+                return;
             }
 
             const relativePath = path.join(CODECOMFY_DIR, OUTPUTS_DIR, outputFilename);
             const artifact: Artifact = {
-                type: ref.kind,
+                type: entry.kind,
                 path: relativePath.replace(/\\/g, '/'),
                 size_bytes: sizeBytes,
                 provenance: { seed: request.inputs.seed },
             };
-            if (ref.kind === 'video') {
+            if (entry.kind === 'video') {
                 artifact.meta = {
                     fps: request.inputs.fps,
                     duration_seconds: request.inputs.duration_seconds,
                 };
             }
-            artifacts.push(artifact);
-        }
+            downloadedSlots[entry.slot] = artifact;
+        });
+
+        const artifacts: Artifact[] = downloadedSlots.filter((a): a is Artifact => a !== undefined);
 
         // `SaveText` reports its result inline rather than as a file; persist it
         // so an inference run produces something the user can open.
         for (const { nodeId, text } of retrieval.inlineText) {
+            if (this.canceled) break;
             fs.mkdirSync(outputDir, { recursive: true });
             const outputFilename =
                 `${Date.now()}_${crypto.randomBytes(4).toString('hex')}_node${nodeId.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 64)}.txt`;
@@ -1074,7 +1165,6 @@ export class ComfyServerEngine implements IGenerationEngine {
      * Returns artifacts with type 'image' that the router will assemble into video.
      */
     private async collectFrames(history: ValidatedHistoryEntry, request: JobRequest): Promise<Artifact[]> {
-        const artifacts: Artifact[] = [];
         const framesDir = path.join(
             request.workspace_path,
             CODECOMFY_DIR,
@@ -1101,13 +1191,16 @@ export class ComfyServerEngine implements IGenerationEngine {
         let rejected = 0;
         let downloadFailed = 0;
 
-        // Download and save each frame (streamed to disk)
+        interface PendingFrame {
+            slot: number;
+            index: number;
+            safeName: string;
+            subfolder: string;
+            type: string;
+        }
+        const validFrames: PendingFrame[] = [];
         for (let i = 0; i < allImages.length; i++) {
             const img = allImages[i];
-
-            // Sanitise untrusted filename from ComfyUI response before any
-            // path.* / fs.* use. A compromised server could otherwise craft
-            // names like "../../etc/shadow.png" to escape the frames folder.
             let safeName: string;
             try {
                 safeName = sanitizeComfyFilename(img.filename);
@@ -1128,32 +1221,45 @@ export class ComfyServerEngine implements IGenerationEngine {
                 }
                 continue;
             }
-            const outputPath = path.join(framesDir, safeName);
+            validFrames.push({
+                slot: validFrames.length,
+                index: i + 1,
+                safeName,
+                subfolder: img.subfolder,
+                type: img.type,
+            });
+        }
+
+        const downloadedSlots: Array<Artifact | undefined> = new Array(validFrames.length);
+        await this.runConcurrent(validFrames, DOWNLOAD_CONCURRENCY, async (frame) => {
+            if (this.canceled) return;
+            const outputPath = path.join(framesDir, frame.safeName);
 
             const sizeBytes = await this.downloadToFile(
-                safeName, img.subfolder, img.type, outputPath,
-                { index: i + 1, total, kind: 'frame' },
+                frame.safeName, frame.subfolder, frame.type, outputPath,
+                { index: frame.index, total, kind: 'frame' },
             );
             if (sizeBytes === null) {
-                downloadFailed++;
-                continue;
+                if (!this.canceled) downloadFailed++;
+                return;
             }
 
-            // Relative path for artifact
             const relativePath = path.join(
                 CODECOMFY_DIR,
                 RUNS_DIR,
                 request.run_id,
                 'frames',
-                safeName
+                frame.safeName,
             );
 
-            artifacts.push({
+            downloadedSlots[frame.slot] = {
                 type: 'image', // Frames are images; router assembles into video
                 path: relativePath.replace(/\\/g, '/'),
                 size_bytes: sizeBytes,
-            });
-        }
+            };
+        });
+
+        const artifacts = downloadedSlots.filter((a): a is Artifact => a !== undefined);
 
         if (total > 0) {
             if (rejected > 0 || downloadFailed > 0) {
@@ -1189,7 +1295,10 @@ export class ComfyServerEngine implements IGenerationEngine {
         destPath: string,
         context?: DownloadContext,
     ): Promise<number | null> {
-        const tmpPath = `${destPath}.tmp.${Date.now()}`;
+        if (this.canceled) {
+            return null;
+        }
+        const tmpPath = `${destPath}.tmp.${Date.now()}.${crypto.randomBytes(2).toString('hex')}`;
         const downloadLog = this.logger.child('download');
         try {
             const params = new URLSearchParams({
@@ -1198,8 +1307,13 @@ export class ComfyServerEngine implements IGenerationEngine {
                 type: type || 'output',
             });
 
+            const timeoutSignal = AbortSignal.timeout(30000);
+            const signal = this.cancelController
+                ? AbortSignal.any([timeoutSignal, this.cancelController.signal])
+                : timeoutSignal;
+
             const response = await fetch(`${this.serverUrl}/view?${params}`, {
-                signal: AbortSignal.timeout(30000),
+                signal,
             });
             if (!response.ok) {
                 downloadLog.warn(
@@ -1218,7 +1332,12 @@ export class ComfyServerEngine implements IGenerationEngine {
             // Stream response body → temp file
             const nodeStream = Readable.fromWeb(response.body as ReadableStream<Uint8Array>);
             const fileStream = fs.createWriteStream(tmpPath);
-            await pipeline(nodeStream, fileStream);
+            await pipeline(nodeStream, fileStream, this.cancelController ? { signal: this.cancelController.signal } : undefined);
+
+            if (this.canceled) {
+                try { if (fs.existsSync(tmpPath)) fs.unlinkSync(tmpPath); } catch { /* ignore */ }
+                return null;
+            }
 
             // Atomic rename
             fs.renameSync(tmpPath, destPath);
@@ -1228,6 +1347,10 @@ export class ComfyServerEngine implements IGenerationEngine {
         } catch (err) {
             // Clean up partial temp file
             try { if (fs.existsSync(tmpPath)) fs.unlinkSync(tmpPath); } catch { /* ignore */ }
+
+            if (this.canceled) {
+                return null;
+            }
 
             // Classify and log — silent swallow is the original bug.
             const reason = classifyDownloadError(err);
@@ -1239,8 +1362,40 @@ export class ComfyServerEngine implements IGenerationEngine {
         }
     }
 
+    private async runConcurrent<T>(
+        items: T[],
+        concurrency: number,
+        worker: (item: T) => Promise<void>,
+    ): Promise<void> {
+        if (items.length === 0) return;
+        const limit = Math.max(1, Math.min(concurrency, items.length));
+        let cursor = 0;
+        const runners = Array.from({ length: limit }, async () => {
+            while (!this.canceled) {
+                const idx = cursor++;
+                if (idx >= items.length) break;
+                await worker(items[idx]);
+            }
+        });
+        await Promise.all(runners);
+    }
+
     private sleep(ms: number): Promise<void> {
-        return new Promise((resolve) => setTimeout(resolve, ms));
+        const signal = this.cancelController?.signal;
+        if (this.canceled || signal?.aborted) {
+            return Promise.resolve();
+        }
+        return new Promise((resolve) => {
+            const onAbort = (): void => {
+                clearTimeout(timer);
+                resolve();
+            };
+            const timer = setTimeout(() => {
+                signal?.removeEventListener('abort', onAbort);
+                resolve();
+            }, ms);
+            signal?.addEventListener('abort', onAbort, { once: true });
+        });
     }
 }
 

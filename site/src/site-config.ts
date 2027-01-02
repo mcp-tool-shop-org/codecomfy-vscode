@@ -1,12 +1,13 @@
-import type { SiteConfig } from '@mcptoolshop/site-theme';
+import type { DefaultSiteConfig } from '@mcptoolshop/site-theme';
 
-export const config: SiteConfig = {
+export const config: DefaultSiteConfig = {
   title: 'codecomfy-vscode',
   description: 'Drive ComfyUI from VS Code — image, video, audio, 3D, and image understanding. 27 verified workflows, with missing nodes and models named before anything runs.',
   logoBadge: 'CV',
   brandName: 'codecomfy-vscode',
   repoUrl: 'https://github.com/mcp-tool-shop-org/codecomfy-vscode',
-  npmUrl: 'https://www.npmjs.com/package/codecomfy-vscode',
+  packageUrl: 'https://www.npmjs.com/package/codecomfy-vscode',
+  packageLabel: 'npm',
   footerText: 'MIT Licensed — built by <a href="https://github.com/mcp-tool-shop-org" style="color:var(--color-muted);text-decoration:underline">mcp-tool-shop-org</a>',
 
   hero: {

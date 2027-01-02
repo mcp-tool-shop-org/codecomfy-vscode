@@ -130,12 +130,11 @@ async function maybeReportVersion(ffmpegPath: string, logger?: Logger): Promise<
     if (versionReportCache.has(ffmpegPath)) return;
 
     const version = await probeFfmpegVersion(ffmpegPath);
-    versionReportCache.set(ffmpegPath, version ?? 'unknown');
-
     if (!version) {
         logger.info(`FFmpeg detected at ${ffmpegPath} (version unknown — probe failed or output unparseable)`);
         return;
     }
+    versionReportCache.set(ffmpegPath, version);
 
     const major = parseMajorVersion(version);
     if (major !== null && major < 4) {
@@ -215,6 +214,13 @@ function parseMajorVersion(version: string): number | null {
     return Number.isFinite(n) ? n : null;
 }
 
+/** Default timeout for video assembly (ms). */
+export const DEFAULT_FFMPEG_VIDEO_TIMEOUT_MS = 120_000;
+/** Default timeout for thumbnail generation (ms). */
+export const DEFAULT_FFMPEG_THUMBNAIL_TIMEOUT_MS = 30_000;
+/** Maximum stderr characters retained per FFmpeg run to avoid unbounded memory growth. */
+const MAX_FFMPEG_STDERR_CHARS = 32_768;
+
 /**
  * Options for video assembly.
  */
@@ -229,6 +235,10 @@ export interface AssembleVideoOptions {
     fps: number;
     /** Optional: generate thumbnail */
     thumbnailPath?: string;
+    /** Optional timeout in milliseconds for video encoding (default 120s). */
+    timeoutMs?: number;
+    /** Optional abort signal to terminate FFmpeg cleanly on cancellation. */
+    signal?: AbortSignal;
 }
 
 /**
@@ -245,7 +255,19 @@ export interface AssembleVideoResult {
  * Assemble frames into MP4 video.
  */
 export async function assembleVideo(options: AssembleVideoOptions): Promise<AssembleVideoResult> {
-    const { ffmpegPath, framesDir, outputPath, fps, thumbnailPath } = options;
+    const {
+        ffmpegPath,
+        framesDir,
+        outputPath,
+        fps,
+        thumbnailPath,
+        timeoutMs = DEFAULT_FFMPEG_VIDEO_TIMEOUT_MS,
+        signal,
+    } = options;
+
+    if (signal?.aborted) {
+        return { success: false, error: 'Video assembly canceled.' };
+    }
 
     // Verify frames exist
     if (!fs.existsSync(framesDir)) {
@@ -282,7 +304,7 @@ export async function assembleVideo(options: AssembleVideoOptions): Promise<Asse
     ];
 
     // Run FFmpeg for video
-    const videoResult = await runFfmpeg(ffmpegPath, videoArgs);
+    const videoResult = await runFfmpeg(ffmpegPath, videoArgs, { timeoutMs, signal });
     if (!videoResult.success) {
         return { success: false, error: `Video assembly failed: ${videoResult.error}` };
     }
@@ -295,7 +317,7 @@ export async function assembleVideo(options: AssembleVideoOptions): Promise<Asse
     let finalThumbnailPath: string | undefined;
 
     // Generate thumbnail if requested
-    if (thumbnailPath) {
+    if (thumbnailPath && !signal?.aborted) {
         const thumbArgs = [
             '-y',
             '-i', outputPath,
@@ -304,7 +326,11 @@ export async function assembleVideo(options: AssembleVideoOptions): Promise<Asse
             thumbnailPath,
         ];
 
-        const thumbResult = await runFfmpeg(ffmpegPath, thumbArgs);
+        const thumbTimeoutMs = Math.min(timeoutMs, DEFAULT_FFMPEG_THUMBNAIL_TIMEOUT_MS);
+        const thumbResult = await runFfmpeg(ffmpegPath, thumbArgs, {
+            timeoutMs: thumbTimeoutMs,
+            signal,
+        });
         if (thumbResult.success && fs.existsSync(thumbnailPath)) {
             finalThumbnailPath = thumbnailPath;
         }
@@ -347,9 +373,18 @@ function renameFramesSequentially(framesDir: string, frames: string[]): { succes
 }
 
 /**
- * Run FFmpeg with arguments.
+ * Run FFmpeg with arguments, bounded timeout, abort support, and capped stderr tail.
  */
-function runFfmpeg(ffmpegPath: string, args: string[]): Promise<{ success: boolean; error?: string }> {
+function runFfmpeg(
+    ffmpegPath: string,
+    args: string[],
+    opts: { timeoutMs?: number; signal?: AbortSignal } = {},
+): Promise<{ success: boolean; error?: string }> {
+    const { timeoutMs = DEFAULT_FFMPEG_VIDEO_TIMEOUT_MS, signal } = opts;
+    if (signal?.aborted) {
+        return Promise.resolve({ success: false, error: 'FFmpeg canceled.' });
+    }
+
     return new Promise((resolve) => {
         const proc = spawn(ffmpegPath, args, {
             stdio: ['ignore', 'pipe', 'pipe'],
@@ -358,26 +393,83 @@ function runFfmpeg(ffmpegPath: string, args: string[]): Promise<{ success: boole
         });
 
         let stderr = '';
+        let settled = false;
+        let killEscalation: ReturnType<typeof setTimeout> | undefined;
+
+        const terminateProc = (): void => {
+            try {
+                proc.kill('SIGTERM');
+            } catch {
+                // Already exited
+            }
+            killEscalation = setTimeout(() => {
+                try {
+                    proc.kill('SIGKILL');
+                } catch {
+                    // Already exited
+                }
+            }, 5000);
+            killEscalation.unref?.();
+        };
+
+        const cleanup = (): void => {
+            if (timeout) clearTimeout(timeout);
+            if (killEscalation) clearTimeout(killEscalation);
+            if (signal && onAbort) {
+                signal.removeEventListener('abort', onAbort);
+            }
+        };
+
+        const finish = (res: { success: boolean; error?: string }): void => {
+            if (settled) return;
+            settled = true;
+            cleanup();
+            resolve(res);
+        };
+
+        const timeout: ReturnType<typeof setTimeout> | undefined = timeoutMs > 0
+            ? setTimeout(() => {
+                terminateProc();
+                finish({
+                    success: false,
+                    error: `FFmpeg timed out after ${Math.round(timeoutMs / 1000)}s`,
+                });
+            }, timeoutMs)
+            : undefined;
+
+        const onAbort: (() => void) | undefined = signal
+            ? (): void => {
+                terminateProc();
+                finish({ success: false, error: 'FFmpeg canceled.' });
+            }
+            : undefined;
+
+        if (signal && onAbort) {
+            signal.addEventListener('abort', onAbort, { once: true });
+        }
 
         proc.stderr?.on('data', (data) => {
             stderr += data.toString();
+            if (stderr.length > MAX_FFMPEG_STDERR_CHARS) {
+                stderr = stderr.slice(-MAX_FFMPEG_STDERR_CHARS);
+            }
         });
 
         proc.on('error', (err) => {
             const hint = ffmpegPath === 'ffmpeg'
                 ? 'Ensure FFmpeg is installed and on your system PATH, or set codecomfy.ffmpegPath to an absolute path.'
                 : `Tried to execute: ${ffmpegPath}`;
-            resolve({ success: false, error: `${err.message}. ${hint}` });
+            finish({ success: false, error: `${err.message}. ${hint}` });
         });
 
         proc.on('close', (code) => {
             if (code === 0) {
-                resolve({ success: true });
+                finish({ success: true });
             } else {
                 // Extract last few lines of stderr for error message
                 const lines = stderr.trim().split('\n');
                 const errorLines = lines.slice(-5).join('\n');
-                resolve({ success: false, error: `FFmpeg exited with code ${code}: ${errorLines}` });
+                finish({ success: false, error: `FFmpeg exited with code ${code}: ${errorLines}` });
             }
         });
     });

@@ -13,11 +13,11 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "0b5aa41af1c96978ee3304f6c5c67bba6741a7ffa6abe852a851e3e220920803",
+          "hash": "ac92b808dac3d37ebe799cbacc31215241dcc699e0265fa3cab6d7959aaecc78",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "add7afe8ab459529931bc542870fb663e728cffcf5b9cc5075f00b95f36e714c",
+          "hash": "220a74a072cf45098e3e33e8c7a0ba8e3fb40e2dc015f0af210f29181346b822",
           "path": ".github/workflows/pages.yml"
         },
         {
@@ -132,15 +132,15 @@
       "externals": 0,
       "files": [
         {
-          "hash": "f731d21bbde6589909e63a13f52a28ae9bb3fa253cffdf6564bdac16755bc2e5",
+          "hash": "e6ead671f22ba2f0893ae910e91f9ead053997f5143afe198280375f8363c6d6",
           "path": ".gitignore"
         },
         {
-          "hash": "23a37468c0da9c47ea00dc96ac562888a245b59e8dc7b3a933cbb70a6e838b4f",
+          "hash": "905aea7162afb330ec9f69877b360d01451b0c7529baafd4893c68fe4eebfe8b",
           "path": ".vscodeignore"
         },
         {
-          "hash": "4adf4a44fde1520292dc4323168ebc9dd98b120741105ff2e6a618b460c49dcb",
+          "hash": "38f50bab86ad6030ede5f1bdb9a7e0b401b2cffccf3c530f99a531f4d03d94c1",
           "path": "CHANGELOG.md"
         },
         {
@@ -176,7 +176,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "b195a00625e5cf4b9d9a9d8e3aea7160a8374511fd7b2b374dcb536039537132",
+          "hash": "8968fceebb6bbb5b67a312672220ca37b9ee6d041fc557034f7ff3772944c394",
           "path": "README.md"
         },
         {
@@ -200,7 +200,7 @@
           "path": "SHIP_GATE.md"
         },
         {
-          "hash": "9f91bbba79017a6500b410151b274281dc5875b2bd6aacd0653ddc56c8df60e9",
+          "hash": "4623674902140c4fb9f0bb5c90aea5727b278df51801acb8f3860430a7412d51",
           "importNames": [
             {
               "form": "import",
@@ -224,11 +224,11 @@
           "path": "eslint.config.mjs"
         },
         {
-          "hash": "beadaf737c1063f4317c2bf1953d8ab33224e49b649003051fc1429e12a4a4dd",
+          "hash": "dd9ec337a3efc17b3560324ab1eb45d7cf57faf5eeb0af5d20b5df88e6138344",
           "path": "package-lock.json"
         },
         {
-          "hash": "6ce4373cb17b0965435201a041626860bb2720a9949b184eed162d3338178501",
+          "hash": "387460c910597745325aaf3dba5aa94b90bff33ae6ba5cec389ea590f9dbeb7f",
           "path": "package.json"
         },
         {
@@ -322,7 +322,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "614cc03d6360af7f6af25aef51fefdd5c1b6c44d5758f9499c0d4992bd7d5eaf",
+          "hash": "8f5f7bb6fa8728d68b36cba6092051377372d4df2566d94e560da786fd770069",
           "importNames": [
             {
               "form": "import",
@@ -378,16 +378,80 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "c7c4430187f65ae5492eb9b95e4662ad80a1ec0e0a07c487461e14e709a3d466",
+          "hash": "42cced85fdad1b89b7d2a06c48613c56f9fbed7993d8412df92c17bafff2858b",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "17ed487ab5049bb52f8c5e35f77f21be7da639f1fb6a3fa70e9b02ffabfe7be6",
+          "hash": "f7edda3328941ed3f05777bae197ad6e903450bf1df6864d42f985bc1fd145d9",
           "path": "site/package.json"
         },
         {
           "hash": "806d58c844d9b74f1102d8d771c26c41089e13e896a3d999e2ccc0a1ed0a015a",
           "path": "site/src/assets/screenshot-treeview.png"
+        },
+        {
+          "hash": "e40cec6485276c79c6a9423dcf45a51d1e2274b6b5a307c9e75445c3d7eb585b",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 10,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight/components/MarkdownContent.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 11,
+              "names": [
+                {
+                  "name": "wrapAccessibleTablesHtml"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/accessible-tables",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40astrojs/starlight"
+            },
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/site-theme"
+            }
+          ],
+          "path": "site/src/components/MarkdownContent.astro"
+        },
+        {
+          "hash": "162d4923bfef0a7becac195418ada3878b4865cd056379cae5b3e90323ff6d85",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 11,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight/components/Search.astro",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40astrojs/starlight"
+            }
+          ],
+          "path": "site/src/components/Search.astro"
         },
         {
           "constantOnly": true,
@@ -463,7 +527,11 @@
           "path": "site/src/content/docs/handbook/usage.md"
         },
         {
-          "hash": "391533713539035d3c92282579d43de0f137067867fdb502d7eaea3c74601d2a",
+          "hash": "fc4b6213d414a9649901bf0f2e40b90ad89b14f1f8e95c5ac970094470286c75",
+          "path": "site/src/env.d.ts"
+        },
+        {
+          "hash": "3f2515cb5431e5df09ff5933bbb812faf68d6e0f7c94547c6fea634f4d8268e0",
           "importNames": [
             {
               "form": "import",
@@ -568,14 +636,14 @@
         },
         {
           "constantOnly": true,
-          "hash": "05efbf07534c96cfe692323be822d17b3b52e166af183d59211dfbae7dabf289",
+          "hash": "3a11171aeb1ea3aad6876d99ffe24ab7a550e13fb3094f3382317857b46f86bc",
           "importNames": [
             {
               "form": "import",
               "line": 1,
               "names": [
                 {
-                  "name": "SiteConfig",
+                  "name": "DefaultSiteConfig",
                   "type": true
                 }
               ],
@@ -597,7 +665,7 @@
           "path": "site/src/styles/global.css"
         },
         {
-          "hash": "2a311a0a90b692f20eb2577cd9d486b807b87c41b6ee478dd3341f94f43028da",
+          "hash": "18d3766a7baf48ae904deff36fbc5d5b7fb045db4c5de75729f12c299865f4ff",
           "path": "site/src/styles/starlight-custom.css"
         },
         {
@@ -635,7 +703,7 @@
           "exports": [
             "getConfig"
           ],
-          "hash": "ecbc3f66bac99374ed8010a37afd64e9ea64ff20d5f8c431e6c8e440a60f2d64",
+          "hash": "79d383157257ac327e938b1e7284802ec22d69ca4bb13f4ffb9421d9190cb8a6",
           "importNames": [
             {
               "form": "import",
@@ -666,25 +734,32 @@
             {
               "calls": [
                 {
-                  "line": 29,
+                  "line": 32,
                   "name": "validateExecutablePath",
                   "target": {
                     "file": "src/validation/paths.ts"
                   }
                 },
                 {
-                  "line": 44,
+                  "line": 47,
                   "name": "validateComfyUrl",
                   "target": {
                     "file": "src/validation/url.ts"
                   }
                 },
                 {
-                  "line": 44,
+                  "line": 47,
                   "name": "comfyuiUrl",
                   "passed": true,
                   "target": {
                     "file": "src/types/index.ts"
+                  }
+                },
+                {
+                  "line": 64,
+                  "name": "validateExecutablePath",
+                  "target": {
+                    "file": "src/validation/paths.ts"
                   }
                 }
               ],
@@ -715,15 +790,15 @@
             {
               "in": "close",
               "kind": "catch",
-              "line": 332
+              "line": 337
             },
             {
               "in": "handleMessage",
               "kind": "catch",
-              "line": 354
+              "line": 359
             }
           ],
-          "hash": "39afa376e1cab86b3b90d482333985f49fdcb65412a149ed0680846fecb0c157",
+          "hash": "15c9c8797cb12c6a0364a74933d219b7b9c7a4f6edc00dd95d5041fe588b8f03",
           "importsFiles": [
             "src/logging/logger.ts"
           ],
@@ -732,116 +807,122 @@
         {
           "exports": [
             "categorizeError",
+            "clearPreflightCache",
             "composeAvailabilityMessage"
           ],
           "failurePaths": [
             {
               "in": "hasClass",
               "kind": "catch",
-              "line": 289
+              "line": 331
             },
             {
               "in": "listModels",
               "kind": "catch",
-              "line": 313
+              "line": 363
             },
             {
               "in": "uploadFile",
               "kind": "catch",
-              "line": 371
+              "line": 421
             },
             {
               "in": "getAvailability",
               "kind": "catch",
-              "line": 395
+              "line": 445
             },
             {
               "in": "finish",
               "kind": "catch",
-              "line": 436
+              "line": 487
             },
             {
               "in": "generate",
               "kind": "catch",
-              "line": 592
+              "line": 660
             },
             {
               "in": "cancel",
               "kind": "catch",
-              "line": 635
+              "line": 708
             },
             {
               "in": "clearQueue",
               "kind": "catch",
-              "line": 661
+              "line": 734
             },
             {
               "in": "getQueueDepth",
               "kind": "catch",
-              "line": 686
+              "line": 759
             },
             {
               "in": "submitPrompt",
               "kind": "throw",
-              "line": 791
+              "line": 864
             },
             {
               "in": "submitPrompt",
               "kind": "catch",
-              "line": 796
+              "line": 869
             },
             {
               "in": "submitPrompt",
               "kind": "throw",
-              "line": 806
+              "line": 879
             },
             {
               "in": "submitPrompt",
               "kind": "throw",
-              "line": 808
+              "line": 881
             },
             {
               "in": "fetchHistoryOnce",
               "kind": "catch",
-              "line": 827
+              "line": 900
             },
             {
               "in": "pollForCompletion",
               "kind": "catch",
-              "line": 883
+              "line": 956
             },
             {
               "in": "pollForCompletion",
               "kind": "throw",
-              "line": 895
+              "line": 968
             },
             {
               "in": "collectFiles",
               "kind": "catch",
-              "line": 972
+              "line": 1052
             },
             {
               "in": "collectFiles",
               "kind": "catch",
-              "line": 1023
+              "line": 1120
             },
             {
               "in": "collectFrames",
               "kind": "catch",
-              "line": 1108
+              "line": 1207
             },
             {
               "in": "downloadToFile",
               "kind": "catch",
-              "line": 1222
+              "line": 1338
             },
             {
               "in": "downloadToFile",
               "kind": "catch",
-              "line": 1224
+              "line": 1347
+            },
+            {
+              "in": "downloadToFile",
+              "kind": "catch",
+              "line": 1349
             }
           ],
-          "hash": "d01634872067decaadf25ff231a1db9ad3d1d0101e79f605164afe1629815133",
+          "hash": "97b22785f73c5b73e0e135f016ee28753386c3919e0c994edc87ea0bb735c3d3",
           "importOrder": [
             "src/types/index.ts",
             "src/polling/backoff.ts",
@@ -970,20 +1051,30 @@
             {
               "in": "probeFfmpegVersion",
               "kind": "catch",
-              "line": 190
+              "line": 189
             },
             {
               "in": "renameFramesSequentially",
               "kind": "catch",
-              "line": 341
+              "line": 367
+            },
+            {
+              "in": "terminateProc",
+              "kind": "catch",
+              "line": 402
+            },
+            {
+              "in": "terminateProc",
+              "kind": "catch",
+              "line": 408
             },
             {
               "in": "cleanupPartialVideo",
               "kind": "catch",
-              "line": 397
+              "line": 489
             }
           ],
-          "hash": "70d7d5892ec46c71a242ae8f54cbf6af23601e461763cc1dfb00910b08a2bf87",
+          "hash": "7458b30531261d56b9e77a0d60ef8809e03eac34150daa31c855d8e48b0409f6",
           "importsFiles": [
             "src/logging/logger.ts"
           ],
@@ -995,7 +1086,7 @@
           "exports": [
             "preflightPreset"
           ],
-          "hash": "5f5cb3636e90e31d0c74f2a2fd7e8801cd50713e93ae38d8d1bbfb08f1f46593",
+          "hash": "f15d58863ee30dd86e66e4b14abdcc864b88c1f380aa52a37f06d11ab42b040d",
           "importsFiles": [
             "src/profiles/registry.ts"
           ],
@@ -1004,19 +1095,19 @@
             {
               "calls": [
                 {
-                  "line": 96,
+                  "line": 101,
                   "name": "hasClass",
                   "target": null
                 },
                 {
-                  "line": 101,
+                  "line": 110,
                   "name": "packInfo",
                   "target": {
                     "file": "src/profiles/registry.ts"
                   }
                 },
                 {
-                  "line": 124,
+                  "line": 133,
                   "name": "listModels",
                   "target": null
                 }
@@ -1064,46 +1155,47 @@
           "entryRule": 3,
           "exports": [
             "activate",
-            "deactivate"
+            "deactivate",
+            "resolvePresetById"
           ],
           "failurePaths": [
             {
               "in": "ensureComfyReachable",
               "kind": "catch",
-              "line": 127
+              "line": 153
             },
             {
               "in": "activate",
               "kind": "catch",
-              "line": 206
+              "line": 238
             },
             {
               "in": "openGalleryCommand",
               "kind": "catch",
-              "line": 278
+              "line": 310
             },
             {
               "in": "rerunJobCommand",
               "kind": "catch",
-              "line": 734
+              "line": 550
             },
             {
               "in": "newPresetFromHQCommand",
               "kind": "catch",
-              "line": 854
+              "line": 669
             },
             {
               "in": "newPresetFromHQCommand",
               "kind": "catch",
-              "line": 865
+              "line": 680
             },
             {
               "in": "runGeneration",
               "kind": "catch",
-              "line": 1246
+              "line": 1079
             }
           ],
-          "hash": "85289552392140c06e07dde82f1b1315fe6da2cf362ab4e6e174d5e7a0104e4c",
+          "hash": "125fe949768cd13dc3587f22af1cec47652d6b90d4b2d7c845f522f7f3f1d81f",
           "importNames": [
             {
               "form": "import",
@@ -1143,7 +1235,37 @@
             {
               "calls": [
                 {
-                  "line": 115,
+                  "line": 61,
+                  "name": "getPresetRegistry",
+                  "target": {
+                    "file": "src/presets/registry.ts"
+                  }
+                },
+                {
+                  "line": 63,
+                  "name": "findKbPreset",
+                  "target": {
+                    "file": "src/profiles/registry.ts"
+                  }
+                },
+                {
+                  "branch": "kb",
+                  "line": 64,
+                  "name": "toEnginePreset",
+                  "target": {
+                    "file": "src/profiles/registry.ts"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "resolvePresetById"
+            },
+            {
+              "calls": [
+                {
+                  "line": 140,
                   "name": "isAvailable",
                   "target": null
                 }
@@ -1156,14 +1278,14 @@
             {
               "calls": [
                 {
-                  "line": 196,
+                  "line": 228,
                   "name": "createChannelLogger",
                   "target": {
                     "file": "src/logging/logger.ts"
                   }
                 },
                 {
-                  "line": 204,
+                  "line": 236,
                   "name": "getPresetRegistry",
                   "target": {
                     "file": "src/presets/registry.ts"
@@ -1178,48 +1300,85 @@
             {
               "calls": [
                 {
-                  "line": 293,
+                  "line": 1109,
                   "name": "getConfig",
                   "target": {
                     "file": "src/config.ts"
-                  }
+                  },
+                  "via": "findNextGalleryExecutable"
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "openGalleryCommand"
+            },
+            {
+              "calls": [
+                {
+                  "line": 349,
+                  "name": "getConfig",
+                  "target": {
+                    "file": "src/config.ts"
+                  },
+                  "via": "customWorkflowCommand"
                 },
                 {
-                  "line": 115,
+                  "line": 351,
+                  "name": "getPresetRegistry",
+                  "target": {
+                    "file": "src/presets/registry.ts"
+                  },
+                  "via": "customWorkflowCommand"
+                },
+                {
+                  "line": 140,
                   "name": "isAvailable",
                   "target": null,
                   "via": "ensureComfyReachable"
                 },
                 {
-                  "line": 319,
+                  "line": 457,
                   "name": "validatePrompt",
                   "target": {
                     "file": "src/validation/inputs.ts"
-                  }
+                  },
+                  "via": "promptGenerationInputs"
                 },
                 {
-                  "line": 345,
+                  "line": 463,
+                  "name": "getConfig",
+                  "target": {
+                    "file": "src/config.ts"
+                  },
+                  "via": "promptGenerationInputs"
+                },
+                {
+                  "line": 478,
                   "name": "parseSeed",
                   "target": {
                     "file": "src/validation/inputs.ts"
-                  }
+                  },
+                  "via": "promptGenerationInputs"
                 },
                 {
-                  "line": 352,
-                  "name": "getPresetRegistry",
+                  "line": 496,
+                  "name": "validateVideoLimits",
                   "target": {
-                    "file": "src/presets/registry.ts"
-                  }
+                    "file": "src/validation/video.ts"
+                  },
+                  "via": "promptGenerationInputs"
                 },
                 {
-                  "line": 359,
+                  "line": 405,
                   "name": "createChannelLogger",
                   "target": {
                     "file": "src/logging/logger.ts"
-                  }
+                  },
+                  "via": "customWorkflowCommand"
                 },
                 {
-                  "line": 1195,
+                  "line": 1030,
                   "name": "run",
                   "target": null,
                   "via": "runGeneration"
@@ -1233,55 +1392,69 @@
             {
               "calls": [
                 {
-                  "line": 398,
+                  "line": 349,
                   "name": "getConfig",
                   "target": {
                     "file": "src/config.ts"
-                  }
+                  },
+                  "via": "customWorkflowCommand"
                 },
                 {
-                  "line": 115,
+                  "line": 351,
+                  "name": "getPresetRegistry",
+                  "target": {
+                    "file": "src/presets/registry.ts"
+                  },
+                  "via": "customWorkflowCommand"
+                },
+                {
+                  "line": 140,
                   "name": "isAvailable",
                   "target": null,
                   "via": "ensureComfyReachable"
                 },
                 {
-                  "line": 420,
+                  "line": 457,
                   "name": "validatePrompt",
                   "target": {
                     "file": "src/validation/inputs.ts"
-                  }
-                },
-                {
-                  "line": 446,
-                  "name": "parseSeed",
-                  "target": {
-                    "file": "src/validation/inputs.ts"
-                  }
+                  },
+                  "via": "promptGenerationInputs"
                 },
                 {
                   "line": 463,
-                  "name": "getPresetRegistry",
+                  "name": "getConfig",
                   "target": {
-                    "file": "src/presets/registry.ts"
-                  }
-                },
-                {
-                  "line": 471,
-                  "name": "validateVideoLimits",
-                  "target": {
-                    "file": "src/validation/video.ts"
-                  }
+                    "file": "src/config.ts"
+                  },
+                  "via": "promptGenerationInputs"
                 },
                 {
                   "line": 478,
+                  "name": "parseSeed",
+                  "target": {
+                    "file": "src/validation/inputs.ts"
+                  },
+                  "via": "promptGenerationInputs"
+                },
+                {
+                  "line": 496,
+                  "name": "validateVideoLimits",
+                  "target": {
+                    "file": "src/validation/video.ts"
+                  },
+                  "via": "promptGenerationInputs"
+                },
+                {
+                  "line": 405,
                   "name": "createChannelLogger",
                   "target": {
                     "file": "src/logging/logger.ts"
-                  }
+                  },
+                  "via": "customWorkflowCommand"
                 },
                 {
-                  "line": 1195,
+                  "line": 1030,
                   "name": "run",
                   "target": null,
                   "via": "runGeneration"
@@ -1295,27 +1468,27 @@
             {
               "calls": [
                 {
-                  "line": 536,
+                  "line": 349,
                   "name": "getConfig",
                   "target": {
                     "file": "src/config.ts"
                   }
                 },
                 {
-                  "line": 538,
+                  "line": 351,
                   "name": "getPresetRegistry",
                   "target": {
                     "file": "src/presets/registry.ts"
                   }
                 },
                 {
-                  "line": 115,
+                  "line": 140,
                   "name": "isAvailable",
                   "target": null,
                   "via": "ensureComfyReachable"
                 },
                 {
-                  "line": 641,
+                  "line": 457,
                   "name": "validatePrompt",
                   "target": {
                     "file": "src/validation/inputs.ts"
@@ -1323,7 +1496,15 @@
                   "via": "promptGenerationInputs"
                 },
                 {
-                  "line": 662,
+                  "line": 463,
+                  "name": "getConfig",
+                  "target": {
+                    "file": "src/config.ts"
+                  },
+                  "via": "promptGenerationInputs"
+                },
+                {
+                  "line": 478,
                   "name": "parseSeed",
                   "target": {
                     "file": "src/validation/inputs.ts"
@@ -1331,7 +1512,7 @@
                   "via": "promptGenerationInputs"
                 },
                 {
-                  "line": 680,
+                  "line": 496,
                   "name": "validateVideoLimits",
                   "target": {
                     "file": "src/validation/video.ts"
@@ -1339,14 +1520,14 @@
                   "via": "promptGenerationInputs"
                 },
                 {
-                  "line": 588,
+                  "line": 405,
                   "name": "createChannelLogger",
                   "target": {
                     "file": "src/logging/logger.ts"
                   }
                 },
                 {
-                  "line": 1195,
+                  "line": 1030,
                   "name": "run",
                   "target": null,
                   "via": "runGeneration"
@@ -1360,21 +1541,28 @@
             {
               "calls": [
                 {
-                  "line": 641,
+                  "line": 457,
                   "name": "validatePrompt",
                   "target": {
                     "file": "src/validation/inputs.ts"
                   }
                 },
                 {
-                  "line": 662,
+                  "line": 463,
+                  "name": "getConfig",
+                  "target": {
+                    "file": "src/config.ts"
+                  }
+                },
+                {
+                  "line": 478,
                   "name": "parseSeed",
                   "target": {
                     "file": "src/validation/inputs.ts"
                   }
                 },
                 {
-                  "line": 680,
+                  "line": 496,
                   "name": "validateVideoLimits",
                   "target": {
                     "file": "src/validation/video.ts"
@@ -1389,34 +1577,52 @@
             {
               "calls": [
                 {
-                  "line": 740,
+                  "line": 61,
                   "name": "getPresetRegistry",
                   "target": {
                     "file": "src/presets/registry.ts"
-                  }
+                  },
+                  "via": "resolvePresetById"
                 },
                 {
-                  "line": 749,
+                  "line": 63,
+                  "name": "findKbPreset",
+                  "target": {
+                    "file": "src/profiles/registry.ts"
+                  },
+                  "via": "resolvePresetById"
+                },
+                {
+                  "branch": "kb",
+                  "line": 64,
+                  "name": "toEnginePreset",
+                  "target": {
+                    "file": "src/profiles/registry.ts"
+                  },
+                  "via": "resolvePresetById"
+                },
+                {
+                  "line": 565,
                   "name": "getConfig",
                   "target": {
                     "file": "src/config.ts"
                   }
                 },
                 {
-                  "line": 115,
+                  "line": 140,
                   "name": "isAvailable",
                   "target": null,
                   "via": "ensureComfyReachable"
                 },
                 {
-                  "line": 761,
+                  "line": 577,
                   "name": "createChannelLogger",
                   "target": {
                     "file": "src/logging/logger.ts"
                   }
                 },
                 {
-                  "line": 1195,
+                  "line": 1030,
                   "name": "run",
                   "target": null,
                   "via": "runGeneration"
@@ -1430,21 +1636,21 @@
             {
               "calls": [
                 {
-                  "line": 825,
+                  "line": 640,
                   "name": "getPresetRegistry",
                   "target": {
                     "file": "src/presets/registry.ts"
                   }
                 },
                 {
-                  "line": 863,
+                  "line": 678,
                   "name": "createChannelLogger",
                   "target": {
                     "file": "src/logging/logger.ts"
                   }
                 },
                 {
-                  "line": 864,
+                  "line": 679,
                   "name": "getPresetRegistry",
                   "target": {
                     "file": "src/presets/registry.ts"
@@ -1459,21 +1665,21 @@
             {
               "calls": [
                 {
-                  "line": 892,
+                  "line": 707,
                   "name": "getConfig",
                   "target": {
                     "file": "src/config.ts"
                   }
                 },
                 {
-                  "line": 893,
+                  "line": 708,
                   "name": "createChannelLogger",
                   "target": {
                     "file": "src/logging/logger.ts"
                   }
                 },
                 {
-                  "line": 897,
+                  "line": 712,
                   "name": "map",
                   "target": {
                     "file": "src/profiles/registry.ts"
@@ -1481,7 +1687,7 @@
                 },
                 {
                   "branch": "profileId === 'metadata'",
-                  "line": 1049,
+                  "line": 864,
                   "name": "readPngWorkflow",
                   "target": {
                     "file": "src/profiles/metadata.ts"
@@ -1489,34 +1695,34 @@
                   "via": "readPngWorkflowCommand"
                 },
                 {
-                  "line": 914,
+                  "line": 729,
                   "name": "kbPresetsForProfile",
                   "target": {
                     "file": "src/profiles/registry.ts"
                   }
                 },
                 {
-                  "line": 115,
+                  "line": 140,
                   "name": "isAvailable",
                   "target": null,
                   "via": "ensureComfyReachable"
                 },
                 {
-                  "line": 952,
+                  "line": 767,
                   "name": "preflightPreset",
                   "target": {
                     "file": "src/engines/preflight.ts"
                   }
                 },
                 {
-                  "line": 972,
+                  "line": 787,
                   "name": "requiredInputs",
                   "target": {
                     "file": "src/profiles/registry.ts"
                   }
                 },
                 {
-                  "line": 987,
+                  "line": 802,
                   "name": "uploadFile",
                   "receiver": "ComfyServerEngine",
                   "target": {
@@ -1524,14 +1730,14 @@
                   }
                 },
                 {
-                  "line": 1021,
+                  "line": 836,
                   "name": "toEnginePreset",
                   "target": {
                     "file": "src/profiles/registry.ts"
                   }
                 },
                 {
-                  "line": 1195,
+                  "line": 1030,
                   "name": "run",
                   "target": null,
                   "via": "runGeneration"
@@ -1545,7 +1751,7 @@
             {
               "calls": [
                 {
-                  "line": 1049,
+                  "line": 864,
                   "name": "readPngWorkflow",
                   "target": {
                     "file": "src/profiles/metadata.ts"
@@ -1560,14 +1766,14 @@
             {
               "calls": [
                 {
-                  "line": 1076,
+                  "line": 891,
                   "name": "getConfig",
                   "target": {
                     "file": "src/config.ts"
                   }
                 },
                 {
-                  "line": 1079,
+                  "line": 894,
                   "name": "getQueueDepth",
                   "receiver": "ComfyServerEngine",
                   "target": {
@@ -1575,7 +1781,7 @@
                   }
                 },
                 {
-                  "line": 1104,
+                  "line": 919,
                   "name": "clearQueue",
                   "receiver": "ComfyServerEngine",
                   "target": {
@@ -1591,7 +1797,7 @@
             {
               "calls": [
                 {
-                  "line": 1195,
+                  "line": 1030,
                   "name": "run",
                   "target": null
                 }
@@ -1600,6 +1806,21 @@
               "invokedAtTopLevel": false,
               "isDefaultExport": false,
               "name": "runGeneration"
+            },
+            {
+              "calls": [
+                {
+                  "line": 1109,
+                  "name": "getConfig",
+                  "target": {
+                    "file": "src/config.ts"
+                  }
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "findNextGalleryExecutable"
             }
           ]
         },
@@ -1854,7 +2075,8 @@
         {
           "exports": [
             "createEmptyIndex",
-            "pruneRuns"
+            "pruneRuns",
+            "pruneRunsAsync"
           ],
           "failurePaths": [
             {
@@ -1901,9 +2123,54 @@
               "in": "pruneIndexEntries",
               "kind": "catch",
               "line": 315
+            },
+            {
+              "in": "pruneRunsAsync",
+              "kind": "catch",
+              "line": 341
+            },
+            {
+              "in": "pruneRunsAsync",
+              "kind": "catch",
+              "line": 366
+            },
+            {
+              "in": "pruneRunsAsync",
+              "kind": "catch",
+              "line": 383
+            },
+            {
+              "in": "listRunsAsync",
+              "kind": "catch",
+              "line": 441
+            },
+            {
+              "in": "getRunTimestampAsync",
+              "kind": "catch",
+              "line": 462
+            },
+            {
+              "in": "getRunTimestampAsync",
+              "kind": "catch",
+              "line": 467
+            },
+            {
+              "in": "walk",
+              "kind": "catch",
+              "line": 481
+            },
+            {
+              "in": "walk",
+              "kind": "catch",
+              "line": 495
+            },
+            {
+              "in": "pruneIndexEntriesAsync",
+              "kind": "catch",
+              "line": 524
             }
           ],
-          "hash": "ed23b854cf20afa4c969de29e695e3281a88772fd138ad5da952dee0a65c17c2",
+          "hash": "78763dd94c3b75760238f7077f3bda649023b3fe991f5a29ccae9066dfd1e74d",
           "importOrder": [
             "src/types/index.ts",
             "src/logging/logger.ts"
@@ -1919,45 +2186,45 @@
             {
               "in": "run",
               "kind": "catch",
-              "line": 209
+              "line": 210
             },
             {
               "in": "run",
               "kind": "catch",
-              "line": 221
+              "line": 222
             },
             {
               "in": "run",
               "kind": "catch",
-              "line": 226
+              "line": 227
             },
             {
               "in": "cancel",
               "kind": "catch",
-              "line": 264
+              "line": 266
             },
             {
               "in": "handleFailure",
               "kind": "catch",
-              "line": 411
+              "line": 420
             },
             {
               "in": "updateIndex",
               "kind": "catch",
-              "line": 468
+              "line": 477
             },
             {
               "in": "atomicRenameWithRetry",
               "kind": "catch",
-              "line": 553
+              "line": 561
             },
             {
               "in": "atomicRenameWithRetry",
               "kind": "catch",
-              "line": 576
+              "line": 578
             }
           ],
-          "hash": "343a6e34cf19933d252175dc04cc512e0724a06470cd67a9a6719cd26df1a38b",
+          "hash": "41323c96725e320acec1256b3c03197c8d867bbb9c6b0f61ffba1ae15b109a74",
           "importOrder": [
             "src/types/index.ts",
             "src/engines/ffmpeg.ts",
@@ -1989,10 +2256,10 @@
             {
               "in": "readRuns",
               "kind": "catch",
-              "line": 179
+              "line": 192
             }
           ],
-          "hash": "9cd122f53b42a782ce5d6a83efa3ad53449f1fa6dce4bada229f8e120f47287c",
+          "hash": "2201893e7908c970627bf83ac372ee9343c1366097be9d86a9d86dcf84ccb0e7",
           "importNames": [
             {
               "form": "import",
@@ -2019,7 +2286,7 @@
           "path": "src/runHistoryProvider.ts"
         },
         {
-          "hash": "c4eaf2a9b0719bb00441b098faab8f3c1fe7fd94afe2bb192fa750bddd3b5032",
+          "hash": "4ba5ea19821b707c154743e995b3ab05f16ab8bf113a5f2b0913f23f5db2c862",
           "path": "src/types/index.ts"
         },
         {
@@ -2080,20 +2347,20 @@
       "origin": "mixed",
       "outsidePlaces": [
         {
-          "reads": 35,
+          "reads": 41,
           "where": [
             "caller"
           ],
-          "writes": 16
+          "writes": 18
         }
       ],
-      "outsideReads": 35,
-      "outsideWrites": 16,
+      "outsideReads": 41,
+      "outsideWrites": 18,
       "role": "code",
       "testRunners": [
         "mocha"
       ],
-      "testedBy": 23,
+      "testedBy": 24,
       "unresolvedSites": 0
     },
     {
@@ -2135,7 +2402,7 @@
           "exports": [
             "_makeExtensionContext"
           ],
-          "hash": "4d70da83c92de1cb2f43789c92f2237ef284c613b68f289e7806cf0e70202b33",
+          "hash": "316d48b50970f6498690c567cf47941c46fbf7b51fff27d2c3a1f7fa20e18933",
           "path": "test/stubs/vscode.ts"
         },
         {
@@ -2236,7 +2503,7 @@
           "path": "test/unit/error-categorization.test.ts"
         },
         {
-          "hash": "0116948479df4617e0845ef93aed315ea2d0102cc3638133a175289a0a704a50",
+          "hash": "6c8c00c498e9be421d0ccc8e552a31c53a3d642ec65bcd89b7637ba4f6b9cbbc",
           "importNames": [
             {
               "form": "import",
@@ -2249,20 +2516,42 @@
               "purl": "pkg:npm/%40types/vscode",
               "specifier": "vscode",
               "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 290,
+              "names": [
+                {
+                  "name": "WebSocketServer"
+                }
+              ],
+              "purl": "pkg:npm/ws",
+              "specifier": "ws",
+              "typeOnly": false
             }
           ],
           "importOrder": [
             "test/helpers.ts",
-            "src/extension.ts"
+            "src/extension.ts",
+            "src/profiles/registry.ts",
+            "src/config.ts",
+            "src/presets/registry.ts"
           ],
           "importsFiles": [
+            "src/config.ts",
             "src/extension.ts",
+            "src/presets/registry.ts",
+            "src/profiles/registry.ts",
             "test/helpers.ts"
           ],
           "packages": [
             {
               "manifest": "package.json",
               "purl": "pkg:npm/%40types/vscode"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/ws"
             }
           ],
           "path": "test/unit/extension.test.ts"
@@ -2555,6 +2844,62 @@
           "path": "test/unit/validation-video.test.ts"
         },
         {
+          "hash": "a7f353c55f60de019435426ad0f9d5bc874778638d8c0d2792db7e0204f756c9",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 20,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40types/vscode",
+              "specifier": "vscode",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "src/engines/ffmpeg.ts",
+            "src/engines/preflight.ts",
+            "src/engines/comfyEvents.ts",
+            "src/engines/comfyServerEngine.ts",
+            "src/logging/logger.ts",
+            "src/pruning/pruner.ts",
+            "src/router/jobRouter.ts",
+            "src/runHistoryProvider.ts",
+            "src/extension.ts",
+            "src/profiles/registry.ts",
+            "src/types/index.ts",
+            "test/helpers.ts"
+          ],
+          "importsFiles": [
+            "src/engines/comfyEvents.ts",
+            "src/engines/comfyServerEngine.ts",
+            "src/engines/ffmpeg.ts",
+            "src/engines/preflight.ts",
+            "src/extension.ts",
+            "src/logging/logger.ts",
+            "src/profiles/registry.ts",
+            "src/pruning/pruner.ts",
+            "src/router/jobRouter.ts",
+            "src/runHistoryProvider.ts",
+            "src/types/index.ts",
+            "test/helpers.ts"
+          ],
+          "names": [
+            "site/astro.config.mjs",
+            "site/src/env.d.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/%40types/vscode"
+            }
+          ],
+          "path": "test/unit/wave-g7-remediation.test.ts"
+        },
+        {
           "hash": "14c45da65f9d329b5ad1da07453b01f68e078638eeb995a7598902b38a7c75a5",
           "importsFiles": [
             "src/engines/workflowInjection.ts",
@@ -2592,17 +2937,17 @@
           "dir": "",
           "job": "quality-gates",
           "programs": [
-            "npx"
+            "npm"
           ],
-          "step": "Atlas check"
+          "step": "Install dependencies"
         },
         {
           "dir": "",
           "job": "quality-gates",
           "programs": [
-            "npm"
+            "npx"
           ],
-          "step": "Install dependencies"
+          "step": "Atlas check"
         },
         {
           "dir": "",
@@ -2624,7 +2969,7 @@
           "dir": "",
           "job": "quality-gates",
           "programs": [
-            "npm"
+            "npx"
           ],
           "step": "Run tests"
         },
@@ -2638,12 +2983,75 @@
         },
         {
           "dir": "",
+          "job": "quality-gates",
+          "programs": [
+            "echo",
+            "grep",
+            "npx"
+          ],
+          "step": "Verify VSIX package contents"
+        },
+        {
+          "dir": "",
           "job": "dep-audit",
           "programs": [
             "npm"
           ],
-          "step": "Audit production dependencies (fail on HIGH+)"
+          "step": "Audit extension tooling including dev dependencies"
+        },
+        {
+          "dir": "",
+          "job": "dep-audit",
+          "programs": [
+            "npm"
+          ],
+          "step": "Audit documentation site"
+        },
+        {
+          "dir": "",
+          "job": "site-changes",
+          "programs": [
+            "echo",
+            "git",
+            "grep"
+          ],
+          "step": "Check if site or site workflows changed"
+        },
+        {
+          "dir": "site",
+          "job": "site-check",
+          "programs": [
+            "npm"
+          ],
+          "step": "Install site dependencies"
+        },
+        {
+          "dir": "site",
+          "job": "site-check",
+          "programs": [
+            "npm"
+          ],
+          "step": "Audit site dependencies"
+        },
+        {
+          "dir": "site",
+          "job": "site-check",
+          "programs": [
+            "npm"
+          ],
+          "step": "Type-check site"
+        },
+        {
+          "dir": "site",
+          "job": "site-check",
+          "programs": [
+            "npm"
+          ],
+          "step": "Build site"
         }
+      ],
+      "conditional": [
+        "site-check"
       ],
       "elsewhere": [],
       "file": ".github/workflows/ci.yml",
@@ -2671,20 +3079,9 @@
                   "range": ">=22.0.0 <23.0.0-0"
                 }
               ],
-              "step": "Set up Node for the Atlas check",
-              "uses": "actions/setup-node",
-              "version": "22"
-            },
-            {
-              "ranges": [
-                {
-                  "from": "20",
-                  "range": ">=20.0.0 <21.0.0-0"
-                }
-              ],
               "step": "Setup Node.js",
               "uses": "actions/setup-node",
-              "version": "20"
+              "version": "22"
             }
           ]
         },
@@ -2707,13 +3104,74 @@
             {
               "ranges": [
                 {
-                  "from": "20",
-                  "range": ">=20.0.0 <21.0.0-0"
+                  "from": "22",
+                  "range": ">=22.0.0 <23.0.0-0"
                 }
               ],
               "step": "1",
               "uses": "actions/setup-node",
-              "version": "20"
+              "version": "22"
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "name": "site-changes",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "name": "site-check",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "22",
+                  "range": ">=22.0.0 <23.0.0-0"
+                }
+              ],
+              "step": "1",
+              "uses": "actions/setup-node",
+              "version": "22"
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "name": "codecov",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
             }
           ]
         }
@@ -2721,13 +3179,22 @@
       "landings": [],
       "mentions": [
         {
+          "job": "site-changes",
+          "path": ".github/workflows/ci.yml"
+        },
+        {
+          "job": "site-changes",
+          "path": ".github/workflows/pages.yml"
+        },
+        {
           "job": "quality-gates",
           "path": "tsconfig.test.json"
         }
       ],
       "name": "CI",
       "permissions": [
-        "contents:read"
+        "contents:read",
+        "id-token:write"
       ],
       "pushes": false,
       "reach": [
@@ -2744,7 +3211,7 @@
         {
           "boundary": "site",
           "depth": 0,
-          "files": 6
+          "files": 9
         },
         {
           "boundary": "src",
@@ -2754,7 +3221,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 28
+          "files": 29
         }
       ],
       "readers": [],
@@ -2781,6 +3248,21 @@
           "path": "site/",
           "runKind": "checks",
           "via": "eslint eslint.config.mjs"
+        },
+        {
+          "job": "site-check",
+          "matched": true,
+          "path": "site/astro.config.mjs",
+          "runKind": "executes",
+          "via": "astro build"
+        },
+        {
+          "directory": true,
+          "job": "site-check",
+          "matched": true,
+          "path": "site/src/",
+          "runKind": "executes",
+          "via": "astro build"
         },
         {
           "built": true,
@@ -2814,7 +3296,7 @@
           "via": "eslint eslint.config.mjs"
         }
       ],
-      "runsCount": 7,
+      "runsCount": 9,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -2829,7 +3311,8 @@
       "stages": [],
       "tests": [
         {
-          "files": 25,
+          "coverage": true,
+          "files": 26,
           "job": "quality-gates",
           "runner": "mocha",
           "step": "Run tests",
@@ -2856,9 +3339,7 @@
             "eslint.config.mjs",
             "package-lock.json",
             "package.json",
-            "site/astro.config.mjs",
-            "site/package-lock.json",
-            "site/package.json",
+            "site/**",
             "src/**",
             "test/**",
             "tsconfig*.json"
@@ -2870,7 +3351,10 @@
       ],
       "uses": [
         "actions/checkout",
-        "actions/setup-node"
+        "actions/download-artifact",
+        "actions/setup-node",
+        "actions/upload-artifact",
+        "codecov/codecov-action"
       ],
       "usesWorkflowToken": false
     },
@@ -2884,6 +3368,22 @@
             "npm"
           ],
           "step": "Install site dependencies"
+        },
+        {
+          "dir": "site",
+          "job": "build",
+          "programs": [
+            "npm"
+          ],
+          "step": "Audit site dependencies"
+        },
+        {
+          "dir": "site",
+          "job": "build",
+          "programs": [
+            "npm"
+          ],
+          "step": "Type-check site"
         },
         {
           "dir": "site",
@@ -2959,7 +3459,7 @@
         {
           "boundary": "site",
           "depth": 0,
-          "files": 5
+          "files": 8
         }
       ],
       "readers": [],
@@ -3151,6 +3651,158 @@
       ],
       "elsewhere": [],
       "file": ".github/workflows/publish.yml",
+      "findings": [
+        {
+          "job": "build",
+          "lines": [
+            {
+              "file": ".github/workflows/publish.yml",
+              "line": 24
+            },
+            {
+              "file": ".github/workflows/publish.yml",
+              "line": 70
+            },
+            {
+              "file": "package-lock.json",
+              "line": 1197
+            }
+          ],
+          "package": "@vscode/vsce",
+          "pinnedBy": {
+            "step": "Setup Node.js",
+            "version": "20"
+          },
+          "pins": [
+            "20"
+          ],
+          "requires": ">= 22",
+          "rule": "D1",
+          "step": "Package VSIX",
+          "tool": "vsce package",
+          "version": "4.1.1"
+        },
+        {
+          "job": "publish_marketplace",
+          "lines": [
+            {
+              "file": ".github/workflows/publish.yml",
+              "line": 161
+            },
+            {
+              "file": ".github/workflows/publish.yml",
+              "line": 170
+            },
+            {
+              "file": "package-lock.json",
+              "line": 1197
+            }
+          ],
+          "package": "@vscode/vsce",
+          "pinnedBy": {
+            "step": "Setup Node.js",
+            "version": "20"
+          },
+          "pins": [
+            "20"
+          ],
+          "requires": ">= 22",
+          "rule": "D1",
+          "step": "Package VSIX",
+          "tool": "vsce package",
+          "version": "4.1.1"
+        },
+        {
+          "job": "publish_marketplace",
+          "lines": [
+            {
+              "file": ".github/workflows/publish.yml",
+              "line": 161
+            },
+            {
+              "file": ".github/workflows/publish.yml",
+              "line": 173
+            },
+            {
+              "file": "package-lock.json",
+              "line": 1197
+            }
+          ],
+          "package": "@vscode/vsce",
+          "pinnedBy": {
+            "step": "Setup Node.js",
+            "version": "20"
+          },
+          "pins": [
+            "20"
+          ],
+          "requires": ">= 22",
+          "rule": "D1",
+          "step": "Publish to VS Code Marketplace",
+          "tool": "vsce publish",
+          "version": "4.1.1"
+        },
+        {
+          "job": "publish_marketplace",
+          "lines": [
+            {
+              "file": ".github/workflows/publish.yml",
+              "line": 161
+            },
+            {
+              "file": ".github/workflows/publish.yml",
+              "line": 173
+            },
+            {
+              "file": "package-lock.json",
+              "line": 1197
+            }
+          ],
+          "package": "@vscode/vsce",
+          "pinnedBy": {
+            "step": "Setup Node.js",
+            "version": "20"
+          },
+          "pins": [
+            "20"
+          ],
+          "requires": ">= 22",
+          "rule": "D1",
+          "step": "Publish to VS Code Marketplace",
+          "tool": "vsce verify-pat",
+          "version": "4.1.1"
+        },
+        {
+          "job": "release",
+          "lines": [
+            {
+              "file": ".github/workflows/publish.yml",
+              "line": 86
+            },
+            {
+              "file": ".github/workflows/publish.yml",
+              "line": 95
+            },
+            {
+              "file": "package-lock.json",
+              "line": 1197
+            }
+          ],
+          "package": "@vscode/vsce",
+          "pinnedBy": {
+            "step": "Setup Node.js",
+            "version": "20"
+          },
+          "pins": [
+            "20"
+          ],
+          "requires": ">= 22",
+          "rule": "D1",
+          "step": "Package VSIX",
+          "tool": "vsce package",
+          "version": "4.1.1"
+        }
+      ],
       "gated": [
         {
           "jobs": [
@@ -3311,7 +3963,7 @@
         {
           "boundary": "site",
           "depth": 0,
-          "files": 6
+          "files": 9
         },
         {
           "boundary": "src",
@@ -3321,7 +3973,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 28
+          "files": 29
         }
       ],
       "readers": [],
@@ -3399,7 +4051,7 @@
       "stages": [],
       "tests": [
         {
-          "files": 25,
+          "files": 26,
           "job": "build",
           "runner": "mocha",
           "step": "Run tests",
@@ -3553,10 +4205,30 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "a4b91dcddd0444f64fb59bca0252990b39861ef1",
-    "tracked": 116
+    "commit": "400cf11f02d6cca7769246e48f9cbb3142c2c17f",
+    "tracked": 120
   },
   "landings": [
+    {
+      "readers": [
+        {
+          "by": ".github/workflows/ci.yml",
+          "confidence": "config"
+        }
+      ],
+      "target": ".github/workflows/ci.yml",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/workflows/ci.yml",
+          "confidence": "config"
+        }
+      ],
+      "target": ".github/workflows/pages.yml",
+      "writers": []
+    },
     {
       "readers": [
         {
@@ -3565,6 +4237,18 @@
         }
       ],
       "target": "CHANGELOG.md",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "test/unit/wave-g7-remediation.test.ts",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "CLAUDE.md",
       "writers": []
     },
     {
@@ -3683,14 +4367,14 @@
       "path": "package.json",
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "1.4.1"
+      "version": "1.4.2"
     },
     {
       "name": "site",
       "path": "site/package.json",
       "private": true,
       "role": "installed",
-      "roleFrom": "door Deploy site to GitHub Pages, job build, step Install site dependencies: npm ci in site",
+      "roleFrom": "door CI, job site-check, step Install site dependencies: npm ci in site",
       "version": "0.0.1"
     }
   ],
@@ -3740,10 +4424,30 @@
       "field": "devDependencies",
       "kind": "registry",
       "manifest": "package.json",
+      "name": "@types/ws",
+      "purl": "pkg:npm/%40types/ws",
+      "range": "^8.18.2",
+      "version": "8.18.2",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
       "name": "@vscode/vsce",
       "purl": "pkg:npm/%40vscode/vsce",
-      "range": "^3.7.0",
-      "version": "3.9.2",
+      "range": "^4.1.1",
+      "version": "4.1.1",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "c8",
+      "purl": "pkg:npm/c8",
+      "range": "^10.1.3",
+      "version": "10.1.3",
       "versionFrom": "package-lock.json"
     },
     {
@@ -3807,6 +4511,16 @@
       "versionFrom": "package-lock.json"
     },
     {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "ws",
+      "purl": "pkg:npm/ws",
+      "range": "^8.23.4",
+      "version": "8.23.4",
+      "versionFrom": "package-lock.json"
+    },
+    {
       "field": "dependencies",
       "kind": "registry",
       "manifest": "site/package.json",
@@ -3822,8 +4536,8 @@
       "manifest": "site/package.json",
       "name": "@mcptoolshop/site-theme",
       "purl": "pkg:npm/%40mcptoolshop/site-theme",
-      "range": "^2.2.0",
-      "version": "2.2.0",
+      "range": "2.4.3",
+      "version": "2.4.3",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -3842,8 +4556,8 @@
       "manifest": "site/package.json",
       "name": "astro",
       "purl": "pkg:npm/astro",
-      "range": "^7.3.3",
-      "version": "7.4.13",
+      "range": "^7.4.14",
+      "version": "7.5.5",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -3855,12 +4569,32 @@
       "range": "^4.2.0",
       "version": "4.3.3",
       "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "@astrojs/check",
+      "purl": "pkg:npm/%40astrojs/check",
+      "range": "^0.9.4",
+      "version": "0.9.12",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "typescript",
+      "purl": "pkg:npm/typescript",
+      "range": "^5.8.3",
+      "version": "5.9.3",
+      "versionFrom": "site/package-lock.json"
     }
   ],
   "packageFacts": 1,
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 31,
+  "testFiles": 32,
   "unassigned": []
 }

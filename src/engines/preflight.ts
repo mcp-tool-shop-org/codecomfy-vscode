@@ -67,8 +67,13 @@ const INPUT_TO_FOLDER: Readonly<Record<string, string>> = Object.freeze({
 });
 
 export interface PreflightDeps {
-    /** Resolves to true when the server can execute this class. */
-    hasClass(classType: string): Promise<boolean>;
+    /**
+     * Resolves to true when the server can execute this class, false when the
+     * server confirms the class is absent, or null on a transient network/server
+     * error (in which case the node check is skipped rather than misreported as
+     * a missing node).
+     */
+    hasClass(classType: string): Promise<boolean | null>;
     /**
      * Lists filenames in a model folder, or null when the server does not
      * support the lookup (in which case the model check is skipped).
@@ -96,7 +101,11 @@ export async function preflightPreset(
         classTypes.map(async (c) => [c, await deps.hasClass(c)] as const),
     );
     for (const [classType, present] of presence) {
-        if (present) continue;
+        if (present === true) continue;
+        if (present === null) {
+            skipped.push(`node check for ${classType} (transient server or network error)`);
+            continue;
+        }
         const pack = preset.requires.packs.find((p) => {
             const info = packInfo(p);
             const nodes = info?.nodes;
