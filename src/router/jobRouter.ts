@@ -604,3 +604,51 @@ export class JobRouter {
             .substring(0, 16);
     }
 }
+
+/**
+ * Recover stale `running` or `queued` run status files left on disk after an
+ * editor reload or crash by marking them `failed` with a clear reason.
+ * Returns the number of stale runs transitioned.
+ */
+export function recoverStaleRuns(workspacePath: string, logger?: Logger): number {
+    const runsDir = path.join(workspacePath, CODECOMFY_DIR, RUNS_DIR);
+    if (!fs.existsSync(runsDir)) {
+        return 0;
+    }
+    let entries: fs.Dirent[];
+    try {
+        entries = fs.readdirSync(runsDir, { withFileTypes: true });
+    } catch {
+        return 0;
+    }
+
+    let recovered = 0;
+    const finishedAt = new Date().toISOString();
+    for (const entry of entries) {
+        if (!entry.isDirectory()) continue;
+        const statusPath = path.join(runsDir, entry.name, 'status.json');
+        if (!fs.existsSync(statusPath)) continue;
+        try {
+            const raw = fs.readFileSync(statusPath, 'utf-8');
+            const parsed = JSON.parse(raw) as Partial<JobRun>;
+            if (parsed.status !== 'running' && parsed.status !== 'queued') {
+                continue;
+            }
+            const next: JobRun = {
+                run_id: typeof parsed.run_id === 'string' && parsed.run_id ? parsed.run_id : entry.name,
+                status: 'failed',
+                started_at: parsed.started_at,
+                ended_at: finishedAt,
+                error: 'Interrupted by editor reload or crash.',
+            };
+            const tmpPath = `${statusPath}.tmp.${process.pid}.${Date.now()}`;
+            fs.writeFileSync(tmpPath, JSON.stringify(next, null, 2));
+            fs.renameSync(tmpPath, statusPath);
+            recovered++;
+            logger?.warn(`Recovered stale ${parsed.status} run "${next.run_id}" on startup.`);
+        } catch {
+            // Corrupt or unreadable status file — leave untouched rather than failing activation.
+        }
+    }
+    return recovered;
+}

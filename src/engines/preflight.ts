@@ -20,6 +20,7 @@
  */
 
 import { KbPreset, packInfo } from '../profiles/registry';
+import { ApiWorkflow, collectModelReferences } from './workflowInjection';
 
 export interface MissingNode {
     classType: string;
@@ -48,7 +49,18 @@ export interface PreflightResult {
 }
 
 /**
- * Model folder for each known loader input. Mirrors ComfyUI's
+ * Node-class-specific model folder overrides where an input name alone is
+ * ambiguous across ComfyUI loaders (e.g. `CLIPVisionLoader.clip_name` lives in
+ * `clip_vision/`, not `text_encoders/`, and `ADE_LoadAnimateDiffModel.model_name`
+ * lives in `animatediff_models/`, not `upscale_models/`).
+ */
+const CLASS_INPUT_TO_FOLDER: Readonly<Record<string, Readonly<Record<string, string>>>> = Object.freeze({
+    CLIPVisionLoader: Object.freeze({ clip_name: 'clip_vision' }),
+    ADE_LoadAnimateDiffModel: Object.freeze({ model_name: 'animatediff_models' }),
+});
+
+/**
+ * Fallback model folder for each known loader input. Mirrors ComfyUI's
  * `folder_paths` naming; used to tell the user where to put a file and to pick
  * the right `/models/{folder}` listing.
  */
@@ -60,11 +72,27 @@ const INPUT_TO_FOLDER: Readonly<Record<string, string>> = Object.freeze({
     clip_name: 'text_encoders',
     clip_name1: 'text_encoders',
     clip_name2: 'text_encoders',
+    clip_name3: 'text_encoders',
+    clip_name4: 'text_encoders',
     control_net_name: 'controlnet',
     style_model_name: 'style_models',
     gligen_name: 'gligen',
     model_name: 'upscale_models',
 });
+
+/** Resolve the ComfyUI `models/<folder>` for a `(classType, input)` loader pair. */
+export function resolveModelFolder(classType: string, input: string): string | undefined {
+    if (Object.prototype.hasOwnProperty.call(CLASS_INPUT_TO_FOLDER, classType)) {
+        const byClass = CLASS_INPUT_TO_FOLDER[classType];
+        if (Object.prototype.hasOwnProperty.call(byClass, input)) {
+            return byClass[input];
+        }
+    }
+    if (Object.prototype.hasOwnProperty.call(INPUT_TO_FOLDER, input)) {
+        return INPUT_TO_FOLDER[input];
+    }
+    return undefined;
+}
 
 export interface PreflightDeps {
     /**
@@ -119,10 +147,35 @@ export async function preflightPreset(
     }
 
     // --- models --------------------------------------------------------
-    const byFolder = new Map<string, typeof preset.requires.models>();
+    // Merge precomputed `requires.models` with direct graph scanning so numbered
+    // keys such as `DualCLIPLoader.clip_name1` / `clip_name2` are always checked.
+    const mergedModels: Array<{ nodeId: string; classType: string; input: string; file: string }> = [];
+    const seenModelKeys = new Set<string>();
     for (const ref of preset.requires.models) {
-        if (!Object.prototype.hasOwnProperty.call(INPUT_TO_FOLDER, ref.input)) continue;
-        const folder = INPUT_TO_FOLDER[ref.input];
+        const key = `${ref.nodeId}\0${ref.classType}\0${ref.input}\0${ref.file}`;
+        if (!seenModelKeys.has(key)) {
+            seenModelKeys.add(key);
+            mergedModels.push(ref);
+        }
+    }
+    if (preset.workflow && typeof preset.workflow === 'object') {
+        for (const ref of collectModelReferences(preset.workflow as ApiWorkflow)) {
+            const key = `${ref.nodeId}\0${ref.classType}\0${ref.input}\0${ref.value}`;
+            if (!seenModelKeys.has(key)) {
+                seenModelKeys.add(key);
+                mergedModels.push({
+                    nodeId: ref.nodeId,
+                    classType: ref.classType,
+                    input: ref.input,
+                    file: ref.value,
+                });
+            }
+        }
+    }
+
+    const byFolder = new Map<string, typeof mergedModels>();
+    for (const ref of mergedModels) {
+        const folder = resolveModelFolder(ref.classType, ref.input);
         if (!folder) continue;
         const list = byFolder.get(folder) ?? [];
         list.push(ref);

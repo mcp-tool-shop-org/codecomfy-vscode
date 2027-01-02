@@ -366,24 +366,32 @@ export function injectRequest(
 
     // ---- Model overrides ------------------------------------------------
     if (overrides.checkpoint) {
-        let applied = 0;
-        for (const [, node] of Object.entries(workflow)) {
-            if (node.class_type === 'CheckpointLoaderSimple' && node.inputs) {
-                node.inputs.ckpt_name = overrides.checkpoint;
-                applied++;
-                injected++;
-            }
-        }
-        if (applied === 0) {
-            // The v1.1.0 silent no-op, now loud. Split-stack graphs load their
-            // weights through UNETLoader + CLIPLoader + VAELoader, so there is
-            // no single "checkpoint" for the setting to override.
+        if (request.kind !== 'image') {
             warnings.push(
-                `codecomfy.defaultCheckpoint is set to "${overrides.checkpoint}" but this ` +
-                'workflow has no CheckpointLoaderSimple node — it loads weights through a ' +
-                'split stack (UNETLoader / CLIPLoader / VAELoader). The override was NOT ' +
-                'applied. Edit the model filenames in the preset JSON instead.',
+                `codecomfy.defaultCheckpoint ("${overrides.checkpoint}") only applies to ` +
+                `image workflows and was NOT applied to this ${request.kind} preset to ` +
+                'preserve its model recipe.',
             );
+        } else {
+            let applied = 0;
+            for (const [, node] of Object.entries(workflow)) {
+                if (node.class_type === 'CheckpointLoaderSimple' && node.inputs) {
+                    node.inputs.ckpt_name = overrides.checkpoint;
+                    applied++;
+                    injected++;
+                }
+            }
+            if (applied === 0) {
+                // The v1.1.0 silent no-op, now loud. Split-stack graphs load their
+                // weights through UNETLoader + CLIPLoader + VAELoader, so there is
+                // no single "checkpoint" for the setting to override.
+                warnings.push(
+                    `codecomfy.defaultCheckpoint is set to "${overrides.checkpoint}" but this ` +
+                    'workflow has no CheckpointLoaderSimple node — it loads weights through a ' +
+                    'split stack (UNETLoader / CLIPLoader / VAELoader). The override was NOT ' +
+                    'applied. Edit the model filenames in the preset JSON instead.',
+                );
+            }
         }
     }
 
@@ -447,9 +455,17 @@ function legacyInject(
             injected++;
         } else if (cls === 'CheckpointLoaderSimple') {
             if (overrides.checkpoint) {
-                inputs.ckpt_name = overrides.checkpoint;
+                if (request.kind === 'image') {
+                    inputs.ckpt_name = overrides.checkpoint;
+                    injected++;
+                } else {
+                    warnings.push(
+                        `codecomfy.defaultCheckpoint ("${overrides.checkpoint}") only applies to ` +
+                        `image workflows and was NOT applied to this ${request.kind} preset to ` +
+                        'preserve its model recipe.',
+                    );
+                }
             }
-            injected++;
         }
     }
 
@@ -469,11 +485,11 @@ export function collectModelReferences(
         const inputs = node?.inputs;
         if (!inputs) continue;
         for (const [input, value] of Object.entries(inputs)) {
-            if (!input.endsWith('_name') || typeof value !== 'string') continue;
+            if (!/_name\d*$/.test(input) || typeof value !== 'string') continue;
             // Not every `*_name` is a file on disk: `sampler_name` is an
             // enumerated algorithm, not something in models/. `type` on
             // DualCLIPLoader is a mode and is filtered by the `_name` suffix
-            // already.
+            // already, while numbered keys like `clip_name1`/`clip_name2` are kept.
             if (NON_MODEL_NAME_INPUTS.has(input)) continue;
             out.push({
                 nodeId,

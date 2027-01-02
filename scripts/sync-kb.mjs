@@ -104,7 +104,7 @@ function collectModels(graph) {
     for (const [nodeId, node] of Object.entries(graph)) {
         const inputs = node?.inputs ?? {};
         for (const [input, value] of Object.entries(inputs)) {
-            if (!input.endsWith('_name') || typeof value !== 'string') continue;
+            if (!/_name\d*$/.test(input) || typeof value !== 'string') continue;
             if (input === 'sampler_name') continue;
             models.push({ nodeId, classType: node.class_type, input, file: value });
         }
@@ -160,10 +160,22 @@ function build(sourceRoot) {
         });
     }
 
+    const packNodesByPack = {};
+    for (const [cls, pack] of Object.entries(nodes.pack_nodes ?? {})) {
+        if (!packNodesByPack[pack]) packNodesByPack[pack] = [];
+        packNodesByPack[pack].push(cls);
+    }
+    for (const list of Object.values(packNodesByPack)) list.sort();
+
     const packMeta = {};
     for (const preset of presets) {
         for (const pack of preset.requires.packs) {
-            if (!packMeta[pack]) packMeta[pack] = nodes.packs?.[pack] ?? {};
+            if (!packMeta[pack]) {
+                packMeta[pack] = {
+                    ...(nodes.packs?.[pack] ?? {}),
+                    ...(packNodesByPack[pack] ? { nodes: packNodesByPack[pack] } : {}),
+                };
+            }
         }
     }
 
